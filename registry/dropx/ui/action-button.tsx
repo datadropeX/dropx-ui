@@ -54,6 +54,7 @@ function ActionButton({ action, state: given, onStateChange, fold = false, pendi
   const [scope, animate] = useAnimate<HTMLButtonElement>();
   const inner = React.useRef<HTMLSpanElement>(null);
   const [width, setWidth] = React.useState<number>();
+  const [height, setHeight] = React.useState(40);
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
   const alive = React.useRef(true);
   const busy = state === 'pending';
@@ -72,10 +73,13 @@ function ActionButton({ action, state: given, onStateChange, fold = false, pendi
   React.useLayoutEffect(() => {
     const element = inner.current;
     if (!element) return;
-    const watch = new ResizeObserver(() => setWidth(element.offsetWidth));
+    const watch = new ResizeObserver(() => {
+      setWidth(element.offsetWidth);
+      if (scope.current) setHeight(scope.current.offsetHeight);
+    });
     watch.observe(element);
     return () => watch.disconnect();
-  }, [state]);
+  }, [state, scope]);
 
   React.useEffect(() => {
     if (reduce || !scope.current) return;
@@ -138,7 +142,7 @@ function ActionButton({ action, state: given, onStateChange, fold = false, pendi
         className="relative inline-flex h-full items-center justify-center"
         initial={false}
         // As wide as it is high, which makes the circle.
-        animate={{ width: folded ? (scope.current?.offsetHeight ?? 40) : (width ?? 'auto') }}
+        animate={{ width: folded ? height : (width ?? 'auto') }}
         transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 32 }}
       >
         {/* Holds the width until the first measure. */}

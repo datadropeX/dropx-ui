@@ -6,7 +6,7 @@ import { cn } from '@/registry/dropx/lib/utils';
 type Board = {
   box: React.RefObject<HTMLDivElement | null>;
   nodes: React.RefObject<Map<string, HTMLElement>>;
-  /** Goes up when a node arrives, leaves or the board changes size. */
+  /** Goes up when a node arrives or leaves. */
   version: number;
   refresh: () => void;
 };
@@ -22,13 +22,6 @@ function BeamGroup({ className, children, ...props }: React.ComponentProps<'div'
   const box = React.useRef<HTMLDivElement>(null);
   const nodes = React.useRef(new Map<string, HTMLElement>());
   const [version, refresh] = React.useReducer((n: number) => n + 1, 0);
-  React.useEffect(() => {
-    if (!box.current) return;
-    const observer = new ResizeObserver(refresh);
-    observer.observe(box.current);
-    nodes.current.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
   const board = React.useMemo(() => ({ box, nodes, version, refresh }), [version]);
   return (
     <BoardContext.Provider value={board}>
@@ -120,8 +113,16 @@ function Beam({ from, to, shape = 'curve', bend = 40, color = 'brand', duration 
   const { box, nodes, version } = useBoard('Beam');
   const [path, setPath] = React.useState('');
   React.useLayoutEffect(() => {
-    const [a, b] = [nodes.current.get(from), nodes.current.get(to)];
-    setPath(a && b && box.current ? route(a.getBoundingClientRect(), b.getBoundingClientRect(), box.current.getBoundingClientRect(), shape, bend) : '');
+    const board = box.current;
+    if (!board) return;
+    // Runs once at the start, then each time the board or any node changes size.
+    const observer = new ResizeObserver(() => {
+      const [a, b] = [nodes.current.get(from), nodes.current.get(to)];
+      setPath(a && b ? route(a.getBoundingClientRect(), b.getBoundingClientRect(), board.getBoundingClientRect(), shape, bend) : '');
+    });
+    observer.observe(board);
+    nodes.current.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
   }, [box, nodes, version, from, to, shape, bend]);
   if (!path) return null;
 

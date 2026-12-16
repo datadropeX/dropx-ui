@@ -97,8 +97,8 @@ function NumberInput({
         onKeyDown={(e) => {
           onKeyDown?.(e);
           if (e.defaultPrevented) return;
-          if (e.key === 'ArrowUp') (e.preventDefault(), commit(step));
-          if (e.key === 'ArrowDown') (e.preventDefault(), commit(-step));
+          if (e.key === 'ArrowUp') { e.preventDefault(); commit(step); }
+          if (e.key === 'ArrowDown') { e.preventDefault(); commit(-step); }
           if (e.key === 'Enter' && draft !== null) commit();
         }}
         className={cn('bg-transparent text-center font-semibold tabular-nums outline-none', size === 'lg' ? 'w-14 text-lg' : 'w-10 text-sm')}

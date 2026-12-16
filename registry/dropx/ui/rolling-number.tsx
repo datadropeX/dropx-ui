@@ -62,20 +62,17 @@ function RollingNumber({ value, from, format, locale = 'en-US', prefix, suffix, 
   const seen = useInView(root, { once: true, amount: 0.6 });
   const shown = from !== undefined && !seen ? from : value;
   const [last, setLast] = React.useState({ value: shown, up: true });
-  if (last.value !== shown) setLast({ value: shown, up: shown > last.value });
   const [flash, setFlash] = React.useState(false);
-  const first = React.useRef(true);
+  if (last.value !== shown) {
+    setLast({ value: shown, up: shown > last.value });
+    setFlash(tint);
+  }
 
   React.useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    if (!tint) return;
-    setFlash(true);
+    if (!flash) return;
     const timer = setTimeout(() => setFlash(false), 700);
     return () => clearTimeout(timer);
-  }, [shown, tint]);
+  }, [shown, flash]);
 
   const formatKey = JSON.stringify(format);
   const { text, glyphs, finalText } = React.useMemo(() => {
