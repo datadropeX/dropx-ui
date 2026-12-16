@@ -1,0 +1,1175 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "dropx",
+  "homepage": "https://ui.datadropx.net",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "category": "Actions",
+      "description": "Raised keys that press down, in 14 looks with sheen, moving light, pill shape and a loading state.",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "motion-button",
+      "type": "registry:ui",
+      "title": "Motion Button",
+      "category": "Motion",
+      "description": "A button with a motion of its own: ripple, flood fill, magnet, rolling letters or sparks.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/motion-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "Action Button",
+      "category": "Motion",
+      "description": "Give it a promise. It waits, then draws a check, or turns red, shakes and offers another try.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/action-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "Hold Button",
+      "category": "Motion",
+      "description": "Press and hold to confirm. Colour floods in, or a line runs round the edge, and letting go undoes it.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/hold-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slide-button",
+      "type": "registry:ui",
+      "title": "Slide Button",
+      "category": "Motion",
+      "description": "Slide the knob across to pay or accept. It waits for the answer and slides back when that fails.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/slide-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "motion-field",
+      "type": "registry:ui",
+      "title": "Motion Field",
+      "category": "Motion",
+      "description": "A text field with a floating label, a line of light from the click, and errors you can feel.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/motion-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password Field",
+      "category": "Motion",
+      "description": "A password field with a blinking eye, a strength meter and rules that tick themselves off.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/password-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-input",
+      "type": "registry:ui",
+      "title": "Code Input",
+      "category": "Motion",
+      "description": "One-time codes in boxes. Digits pop in, wrong codes shake and clear, right ones ripple green.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/code-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rolling-number",
+      "type": "registry:ui",
+      "title": "Rolling Number",
+      "category": "Motion",
+      "description": "A number whose digits roll to the new value, in any currency, in English or Bangla digits.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/rolling-number.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "category": "Forms",
+      "description": "A text field with a soft focus glow and icon slots, in inset, outline, soft, raised, underline and beam looks.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dropx/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "category": "Forms",
+      "description": "A toggle with a pearl thumb that stretches when pressed, with icons, sizes and a glow look.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "category": "Forms",
+      "description": "A checkbox whose tick draws itself, round or square, plus a selectable card.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "category": "Forms",
+      "description": "Text for a field, with a required mark, a hint and a greyed-out state.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "category": "Forms",
+      "description": "A multi-line field that grows with its text, with a character count and a row for buttons, like a chat box.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dropx/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "category": "Forms",
+      "description": "A pick-one list with icons and second lines in the menu, and six trigger looks.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "category": "Forms",
+      "description": "Pick one option, as dots, cards, chips or colour swatches.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "category": "Forms",
+      "description": "Drag a pearl thumb along a track, with marks, a value bubble and a thick bar size.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "category": "Forms",
+      "description": "A quantity field with pressable minus and plus keys, in pill, outline and plain looks.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dropx/ui/number-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "category": "Display",
+      "description": "Small labels for status and counts, with a live dot, a remove button and moving light.",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "category": "Display",
+      "description": "Profile pictures with coloured initials, a status dot, rings and stacked groups.",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "category": "Display",
+      "description": "Key caps for shortcuts that can light up when the real key is pressed.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dropx/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "category": "Display",
+      "description": "A table for orders, invoices and lists, with sorting, a sticky header, density and five frames.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dropx/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "category": "Feedback",
+      "description": "Bars, steps and rings for uploads and goals, with stripes and a looping mode.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "category": "Feedback",
+      "description": "Placeholders while content loads, with shimmer, pulse and text lines.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dropx/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "category": "Feedback",
+      "description": "A message box for info, success, warning or error, from quiet outline to solid and page banner.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "category": "Feedback",
+      "description": "Pop-up messages you can swipe away, with Undo, a timer, a loading-to-done promise and four looks.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "category": "Layout",
+      "description": "Surfaces with layered depth: bezel, beam, glass, brand and more, with a light that follows the pointer.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "category": "Layout",
+      "description": "A line between content, dashed, faded, grooved or in brand colour, with an optional label.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "category": "Layout",
+      "description": "Expandable rows for FAQs, plain, boxed, as separate cards or in a machined frame.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:ui",
+      "title": "Tilt Card",
+      "category": "Effects",
+      "description": "A card that tilts toward the pointer in 3D, with floating layers and rainbow foil.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/tilt-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "lens",
+      "type": "registry:ui",
+      "title": "Lens",
+      "category": "Effects",
+      "description": "A magnifying glass over photos, small print or live components, round or square, following the pointer or fixed.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/lens.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "globe",
+      "type": "registry:ui",
+      "title": "Globe",
+      "category": "Effects",
+      "description": "A dotted globe you can drag, with markers, labels and arcs of light. No 3D library needed.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dropx/ui/globe.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-beam",
+      "type": "registry:ui",
+      "title": "Animated Beam",
+      "category": "Effects",
+      "description": "Light that runs between named nodes, curved, straight or in steps. Good for showing how things connect.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dropx/ui/animated-beam.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dock",
+      "type": "registry:ui",
+      "title": "Dock",
+      "category": "Effects",
+      "description": "A bar of icons that swell as the pointer passes, with names, counts and an open mark.",
+      "dependencies": [
+        "motion",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/dock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal",
+      "type": "registry:ui",
+      "title": "Text Reveal",
+      "category": "Effects",
+      "description": "Text that arrives word by word or letter by letter, on load, on view or with the scroll. Safe for Bangla.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/text-reveal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spotlight",
+      "type": "registry:ui",
+      "title": "Spotlight",
+      "category": "Effects",
+      "description": "A section lit by a light that follows the pointer, as a soft pool, a glowing grid or a stage lamp.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/spotlight.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "category": "Navigation",
+      "description": "Tabs with a marker that glides to the active one, as a pill, line, keys or a vertical list.",
+      "dependencies": [
+        "radix-ui",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "category": "Navigation",
+      "description": "Shows where the page sits, with four looks and three separator marks.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "category": "Navigation",
+      "description": "Page numbers with previous and next keys, or a compact counter, or dots.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dropx/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "category": "Overlays",
+      "description": "A modal that swings in with a little 3D tilt, in five sizes, with an icon slot and glass or beam looks.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "category": "Overlays",
+      "description": "Short hints that float in from the trigger, with an arrow and keyboard shortcut.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "category": "Overlays",
+      "description": "A floating menu with icons, second lines, shortcuts, checks, single choice and sub-menus.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "category": "Overlays",
+      "description": "A floating panel for small forms, details or product tours, in light, dark and glass looks.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "category": "Overlays",
+      "description": "A panel that slides in from any side, like a cart drawer, floating, flush or glass.",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navbar-menu",
+      "type": "registry:block",
+      "title": "Navbar",
+      "category": "Website",
+      "description": "A site header with a product menu on wide screens and a full menu on phones.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/navbar-menu.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/navbar-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-product",
+      "type": "registry:block",
+      "title": "Product hero",
+      "category": "Website",
+      "description": "A hero that shows the product itself: a small order screen visitors can click through.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/hero-product.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-product.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-signup",
+      "type": "registry:block",
+      "title": "Signup hero",
+      "category": "Website",
+      "description": "A hero with one job, to collect an email. It checks the address and says what happens next.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/hero-signup.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-signup.tsx"
+        }
+      ]
+    },
+    {
+      "name": "logo-cloud",
+      "type": "registry:block",
+      "title": "Customer logos",
+      "category": "Website",
+      "description": "Customer names on a quiet grid. Each one opens its story.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/logo-cloud.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/logo-cloud.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-bento",
+      "type": "registry:block",
+      "title": "Feature grid",
+      "category": "Website",
+      "description": "Five features, each shown with a piece of the real screen.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/feature-bento.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/feature-bento.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-tabs",
+      "type": "registry:block",
+      "title": "Feature tabs",
+      "category": "Website",
+      "description": "Four features across the top, with the real screen for the one you pick.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/feature-tabs.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/feature-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "how-it-works",
+      "type": "registry:block",
+      "title": "How it works",
+      "category": "Website",
+      "description": "Steps down the page with what people will see in each. The heading stays in view.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/how-it-works.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/how-it-works.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stats-row",
+      "type": "registry:block",
+      "title": "Numbers",
+      "category": "Website",
+      "description": "Four numbers that roll up when they come into view, each with the fact behind it.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/stats-row.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/stats-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing-toggle",
+      "type": "registry:block",
+      "title": "Pricing",
+      "category": "Website",
+      "description": "Three plans in one panel, with prices that roll between monthly and yearly.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/pricing-toggle.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pricing-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing-compare",
+      "type": "registry:block",
+      "title": "Plan comparison",
+      "category": "Website",
+      "description": "Every plan against every feature. On phones it shows one plan at a time.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/pricing-compare.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pricing-compare.tsx"
+        }
+      ]
+    },
+    {
+      "name": "testimonials-grid",
+      "type": "registry:block",
+      "title": "Customer stories",
+      "category": "Website",
+      "description": "One story with its results, and three short ones beside it.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/testimonials-grid.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/testimonials-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq-split",
+      "type": "registry:block",
+      "title": "FAQ",
+      "category": "Website",
+      "description": "Questions on one side, and real ways to reach a person on the other.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/faq-split.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/faq-split.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-form",
+      "type": "registry:block",
+      "title": "Contact form",
+      "category": "Website",
+      "description": "A form that checks each field, beside the phone, address and opening hours.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/contact-form.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/contact-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cta-panel",
+      "type": "registry:block",
+      "title": "Call to action",
+      "category": "Website",
+      "description": "The last ask on the page, with the three worries people have answered under it.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/cta-panel.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/cta-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer-newsletter",
+      "type": "registry:block",
+      "title": "Footer",
+      "category": "Website",
+      "description": "Link columns, a newsletter box, a phone number and the ways to pay.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/footer-newsletter.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/footer-newsletter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-grid",
+      "type": "registry:block",
+      "title": "Product grid",
+      "category": "Shop",
+      "description": "Products with categories, sorting, saved items and a cart counter that work.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/product-grid.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/product-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-detail",
+      "type": "registry:block",
+      "title": "Product page",
+      "category": "Shop",
+      "description": "Pictures, colour, size, quantity, and the delivery facts people look for before they buy.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/product-detail.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/product-detail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkout-summary",
+      "type": "registry:block",
+      "title": "Checkout",
+      "category": "Shop",
+      "description": "Address, delivery, payment and a discount code on one page, with a total that keeps up.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/checkout-summary.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/checkout-summary.tsx"
+        }
+      ]
+    },
+    {
+      "name": "order-tracking",
+      "type": "registry:block",
+      "title": "Order tracking",
+      "category": "Shop",
+      "description": "Where a parcel is now, who carries it, and what is inside.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/order-tracking.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/order-tracking.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-shell",
+      "type": "registry:block",
+      "title": "Dashboard",
+      "category": "Daily work",
+      "description": "What needs doing today, how the week goes against the last one, and the latest orders.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/dashboard-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/dashboard-shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "orders-table",
+      "type": "registry:block",
+      "title": "Order list",
+      "category": "Daily work",
+      "description": "Tabs, search, sorting and pages. Pick many orders and pack or ship them with one press.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/orders-table.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/orders-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "booking-slots",
+      "type": "registry:block",
+      "title": "Booking",
+      "category": "Daily work",
+      "description": "Pick a day, pick a time, done. For clinics, salons, studios and home visits.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/booking-slots.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/booking-slots.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:block",
+      "title": "Quick search",
+      "category": "Daily work",
+      "description": "Ctrl K opens a list of people, orders and things to do, all from the keyboard.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/command-palette.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/command-palette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "invoice",
+      "type": "registry:block",
+      "title": "Invoice",
+      "category": "Money",
+      "description": "An invoice that adds itself up, saves as a PDF, and can be paid from the screen.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/invoice.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/invoice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "billing-plan",
+      "type": "registry:block",
+      "title": "Plan and bills",
+      "category": "Money",
+      "description": "The plan, what is used up, how it is paid, and every bill.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/billing-plan.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/billing-plan.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-split",
+      "type": "registry:block",
+      "title": "Sign in",
+      "category": "Account",
+      "description": "Email and password, a passkey or a phone code, with a customer’s words beside it.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/sign-in-split.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/sign-in-split.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-members",
+      "type": "registry:block",
+      "title": "Team",
+      "category": "Account",
+      "description": "Invite people, give each one a role, and see who has not joined yet.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/team-members.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/team-members.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-profile",
+      "type": "registry:block",
+      "title": "Settings",
+      "category": "Account",
+      "description": "Shop settings with a save bar that shows up when something changed, and can undo it.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/settings-profile.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/settings-profile.tsx"
+        }
+      ]
+    }
+  ]
+}

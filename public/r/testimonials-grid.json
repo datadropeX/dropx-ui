@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials-grid",
+  "type": "registry:block",
+  "title": "Customer stories",
+  "description": "One story with its results, and three short ones beside it.",
+  "dependencies": [
+    "dropx-icons"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json",
+    "https://ui.datadropx.net/r/avatar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/blocks/testimonials-grid.tsx",
+      "type": "registry:component",
+      "target": "components/blocks/testimonials-grid.tsx",
+      "content": "import * as React from 'react';\nimport { ArrowRight, Quote } from 'dropx-icons/react';\nimport { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';\nimport { cn } from '@/lib/utils';\n\ntype Review = { quote: string; name: string; role: string; photo?: string };\n\ntype TestimonialsGridProps = {\n  className?: string;\n  title?: string;\n  main?: Review & { results: { value: string; label: string }[]; href: string };\n  reviews?: Review[];\n};\n\nconst defaultMain: NonNullable<TestimonialsGridProps['main']> = {\n  quote: 'We used to copy every order from Messenger into a notebook. Now it arrives packed and labelled, and I go home at seven.',\n  name: 'Nusrat Jahan',\n  role: 'Owner, Tara Home',\n  results: [{ value: '3 hours', label: 'saved each day' }, { value: '41%', label: 'fewer returns' }],\n  href: '#story',\n};\n\nconst defaultReviews: Review[] = [\n  { quote: 'Setup took one evening. The first order came the next morning.', name: 'Tanvir Ahmed', role: 'Owner, Megh Bags' },\n  { quote: 'Customers stopped calling to ask where their parcel is. The SMS tells them.', name: 'Mitu Akter', role: 'Support, Upohar' },\n  { quote: 'The cash report fixed a mess we had for two years. It took a week.', name: 'Imran Hossain', role: 'Accounts, Nodi Mart' },\n];\n\nfunction Person({ name, role, photo }: Review) {\n  return (\n    <figcaption className=\"flex items-center gap-3\">\n      <Avatar ring=\"none\">{photo && <AvatarImage src={photo} alt=\"\" />}<AvatarFallback name={name} /></Avatar>\n      <span className=\"text-sm\"><span className=\"block font-medium\">{name}</span><span className=\"text-muted-foreground\">{role}</span></span>\n    </figcaption>\n  );\n}\n\n/** One customer story with its results, and three short ones beside it. */\nexport function TestimonialsGrid({ className, title = 'Shop owners, in their words', main = defaultMain, reviews = defaultReviews }: TestimonialsGridProps) {\n  return (\n    <section className={cn('bg-background px-6 py-20 sm:py-24', className)}>\n      <div className=\"mx-auto max-w-6xl\">\n        <h2 className=\"text-3xl font-semibold tracking-tight sm:text-4xl\">{title}</h2>\n        <div className=\"mt-10 grid gap-x-14 gap-y-4 lg:grid-cols-[1.35fr_1fr]\">\n          <figure className=\"flex flex-col rounded-3xl bg-muted p-7 sm:p-10\">\n            <Quote size={34} variant=\"solid\" />\n            <blockquote className=\"mt-6 text-2xl leading-snug font-medium tracking-tight text-balance sm:text-[2rem]\">{main.quote}</blockquote>\n            <div className=\"mt-8 mb-10\"><Person {...main} /></div>\n            <div className=\"mt-auto flex flex-wrap items-end justify-between gap-x-10 gap-y-5 border-t border-foreground/10 pt-6\">\n              <dl className=\"flex gap-10\">\n                {main.results.map(({ value, label }) => (\n                  <div key={label} className=\"flex flex-col-reverse\"><dt className=\"text-sm text-muted-foreground\">{label}</dt><dd className=\"text-2xl font-semibold tracking-tight\">{value}</dd></div>\n                ))}\n              </dl>\n              <a href={main.href} className=\"group flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline\">Read the story <ArrowRight size={15} className=\"transition-transform group-hover:translate-x-0.5\" /></a>\n            </div>\n          </figure>\n          <div className=\"grid divide-y\">\n            {reviews.map((review) => (\n              <figure key={review.name} className=\"flex flex-col justify-center gap-5 py-7\">\n                <blockquote className=\"text-lg leading-relaxed\">{review.quote}</blockquote>\n                <Person {...review} />\n              </figure>\n            ))}\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "Website"
+  }
+}

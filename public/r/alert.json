@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert",
+  "description": "A message box for info, success, warning or error, from quiet outline to solid and page banner.",
+  "dependencies": [
+    "class-variance-authority",
+    "dropx-icons"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/ui/alert.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { Close } from 'dropx-icons/react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst alertVariants = cva(\n  'relative grid w-full grid-cols-[0_1fr] items-start gap-y-1 px-4 py-3.5 text-sm has-[>svg]:grid-cols-[2rem_1fr] [&>svg]:size-5 [&>svg]:translate-y-px',\n  {\n    variants: {\n      variant: {\n        default: '[--tone:var(--foreground)]',\n        brand: '[--tone:var(--brand)]',\n        info: '[--tone:var(--brand)]',\n        success: '[--tone:var(--success)]',\n        warning: '[--tone:var(--warning)]',\n        destructive: '[--tone:var(--destructive)]',\n      },\n      look: {\n        soft: 'rounded-xl border border-[color-mix(in_oklab,var(--tone)_22%,var(--border))] bg-[color-mix(in_oklab,var(--tone)_6%,var(--card))] shadow-dx-1 [&>svg]:text-[color:var(--tone)]!',\n        outline: 'rounded-xl border bg-card [&>svg]:text-[color:var(--tone)]!',\n        solid:\n          'rounded-xl bg-[color-mix(in_oklab,var(--tone)_72%,black)] text-white shadow-dx-key dark:bg-[color-mix(in_oklab,var(--tone)_52%,black)] [&_[data-slot=alert-description]]:text-white/90',\n        raised: 'rounded-2xl bg-card shadow-dx-2 [&>svg]:text-[color:var(--tone)]!',\n        /** Full width with square ends, for the top of a page. */\n        banner: 'border-y border-[color-mix(in_oklab,var(--tone)_22%,var(--border))] bg-[color-mix(in_oklab,var(--tone)_8%,var(--card))] [&>svg]:text-[color:var(--tone)]!',\n      },\n    },\n    compoundVariants: [\n      { variant: 'default', look: 'soft', className: 'border-border bg-card' },\n      { variant: 'default', look: 'solid', className: 'bg-primary text-primary-foreground dark:bg-primary [&_[data-slot=alert-description]]:text-primary-foreground/80' },\n    ],\n    defaultVariants: { variant: 'default', look: 'soft' },\n  },\n);\n\ntype AlertProps = React.ComponentProps<'div'> &\n  VariantProps<typeof alertVariants> & {\n    /** Adds a close button that calls this. Hide the alert yourself. */\n    onDismiss?: () => void;\n  };\n\nfunction Alert({ className, variant, look, onDismiss, children, ...props }: AlertProps) {\n  return (\n    <div\n      data-slot=\"alert\"\n      role={variant === 'destructive' || variant === 'warning' ? 'alert' : 'status'}\n      className={cn(alertVariants({ variant, look }), onDismiss && 'pr-12', className)}\n      {...props}\n    >\n      {children}\n      {onDismiss && (\n        <button\n          type=\"button\"\n          aria-label=\"Dismiss\"\n          onClick={onDismiss}\n          className=\"absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-md opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/40\"\n        >\n          <Close className=\"size-4\" strokeWidth={2} />\n        </button>\n      )}\n    </div>\n  );\n}\n\nfunction AlertTitle({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"alert-title\" className={cn('col-start-2 font-semibold tracking-tight', className)} {...props} />;\n}\n\nfunction AlertDescription({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"alert-description\" className={cn('col-start-2 text-muted-foreground [&_p]:leading-relaxed', className)} {...props} />;\n}\n\n/** Optional row of buttons under the description. */\nfunction AlertActions({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"alert-actions\" className={cn('col-start-2 mt-2 flex flex-wrap gap-2', className)} {...props} />;\n}\n\nexport { Alert, AlertTitle, AlertDescription, AlertActions };\n"
+    }
+  ],
+  "meta": {
+    "category": "Feedback"
+  }
+}

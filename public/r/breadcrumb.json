@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "type": "registry:ui",
+  "title": "Breadcrumb",
+  "description": "Shows where the page sits, with four looks and three separator marks.",
+  "dependencies": [
+    "radix-ui",
+    "dropx-icons"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/ui/breadcrumb.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { Slot } from 'radix-ui';\nimport { ChevronRight } from 'dropx-icons/react';\nimport { cn } from '@/lib/utils';\n\nfunction Breadcrumb(props: React.ComponentProps<'nav'>) {\n  return <nav aria-label=\"Breadcrumb\" data-slot=\"breadcrumb\" {...props} />;\n}\n\nconst listLooks = {\n  plain: '',\n  boxed: 'w-fit rounded-xl bg-card px-2.5 py-1.5 shadow-dx-1',\n  /** No fills. The page you are on is only darker. */\n  quiet:\n    '[&_[data-slot=breadcrumb-link]]:px-0 [&_[data-slot=breadcrumb-link]]:hover:bg-transparent [&_[data-slot=breadcrumb-page]]:bg-transparent [&_[data-slot=breadcrumb-page]]:px-0 [&_[data-slot=breadcrumb-page]]:text-foreground',\n  pills: '[&_[data-slot=breadcrumb-link]]:rounded-full [&_[data-slot=breadcrumb-link]]:bg-secondary [&_[data-slot=breadcrumb-link]]:px-3 [&_[data-slot=breadcrumb-link]]:py-1 [&_[data-slot=breadcrumb-page]]:rounded-full [&_[data-slot=breadcrumb-page]]:px-3 [&_[data-slot=breadcrumb-page]]:py-1',\n};\n\ntype BreadcrumbListProps = React.ComponentProps<'ol'> & { variant?: keyof typeof listLooks; size?: 'sm' | 'md' | 'lg' };\n\nfunction BreadcrumbList({ className, variant = 'plain', size = 'md', ...props }: BreadcrumbListProps) {\n  return (\n    <ol\n      data-slot=\"breadcrumb-list\"\n      className={cn(\n        'flex flex-wrap items-center gap-1.5 font-medium text-muted-foreground',\n        { sm: 'text-xs', md: 'text-sm', lg: 'text-base' }[size],\n        listLooks[variant],\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction BreadcrumbItem({ className, ...props }: React.ComponentProps<'li'>) {\n  return <li data-slot=\"breadcrumb-item\" className={cn('inline-flex items-center gap-1.5 [&_svg]:size-4', className)} {...props} />;\n}\n\nfunction BreadcrumbLink({ asChild, className, ...props }: React.ComponentProps<'a'> & { asChild?: boolean }) {\n  const Comp = asChild ? Slot.Root : 'a';\n  return (\n    <Comp\n      data-slot=\"breadcrumb-link\"\n      className={cn('inline-flex items-center gap-1.5 rounded-md px-1 py-0.5 transition-colors hover:bg-muted hover:text-foreground', className)}\n      {...props}\n    />\n  );\n}\n\nfunction BreadcrumbPage({ className, ...props }: React.ComponentProps<'span'>) {\n  return (\n    <span\n      data-slot=\"breadcrumb-page\"\n      aria-current=\"page\"\n      className={cn('inline-flex items-center gap-1.5 rounded-md bg-accent px-2 py-0.5 text-accent-foreground', className)}\n      {...props}\n    />\n  );\n}\n\ntype BreadcrumbSeparatorProps = React.ComponentProps<'li'> & { mark?: 'chevron' | 'slash' | 'dot' };\n\n/** Put any icon inside to use it instead of a mark. */\nfunction BreadcrumbSeparator({ children, className, mark = 'chevron', ...props }: BreadcrumbSeparatorProps) {\n  return (\n    <li data-slot=\"breadcrumb-separator\" role=\"presentation\" aria-hidden className={cn('text-border [&>svg]:size-4', className)} {...props}>\n      {children ??\n        {\n          chevron: <ChevronRight className=\"text-muted-foreground/60!\" strokeWidth={2} />,\n          slash: <span className=\"px-0.5 text-muted-foreground/60\">/</span>,\n          dot: <span className=\"mx-1 block size-1 rounded-full bg-muted-foreground/50\" />,\n        }[mark]}\n    </li>\n  );\n}\n\nfunction BreadcrumbEllipsis({ className, ...props }: React.ComponentProps<'span'>) {\n  return (\n    <span data-slot=\"breadcrumb-ellipsis\" role=\"presentation\" className={cn('grid size-7 place-items-center', className)} {...props}>\n      …<span className=\"sr-only\">More</span>\n    </span>\n  );\n}\n\nexport { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis };\n"
+    }
+  ],
+  "meta": {
+    "category": "Navigation"
+  }
+}

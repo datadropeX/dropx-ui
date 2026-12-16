@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-signup",
+  "type": "registry:block",
+  "title": "Signup hero",
+  "description": "A hero with one job, to collect an email. It checks the address and says what happens next.",
+  "dependencies": [
+    "dropx-icons",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json",
+    "https://ui.datadropx.net/r/action-button.json",
+    "https://ui.datadropx.net/r/input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/blocks/hero-signup.tsx",
+      "type": "registry:component",
+      "target": "components/blocks/hero-signup.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { motion } from 'motion/react';\nimport { Check, Mail, PaymentSuccess, TakaSign } from 'dropx-icons/react';\nimport { ActionButton } from '@/components/ui/action-button';\nimport { Input } from '@/components/ui/input';\nimport { cn } from '@/lib/utils';\n\ntype HeroSignupProps = {\n  className?: string;\n  title?: string;\n  text?: string;\n  points?: string[];\n  /** Runs with the email. Throw to show the error state. */\n  onSignup?: (email: string) => unknown;\n};\n\nconst wait = () => new Promise((done) => setTimeout(done, 1100));\n\nconst receipt = [\n  ['From', 'Nusrat Jahan'],\n  ['For', 'Wedding cake, 3 kg'],\n  ['Paid with', 'bKash'],\n  ['Into your bank', 'Tomorrow, 10 AM'],\n];\n\n/** A hero with one job: collect an email. The receipt beside it shows what people get. */\nexport function HeroSignup({\n  className,\n  title = 'Send a link. Get paid.',\n  text = 'Type the amount, share the link on WhatsApp, and the money lands in your bank the next morning. No website needed.',\n  points = ['Free until your first payment', '1.5% for each payment', 'No monthly fee'],\n  onSignup = wait,\n}: HeroSignupProps) {\n  const [email, setEmail] = React.useState('');\n  const [error, setError] = React.useState('');\n\n  async function submit() {\n    if (!/^\\S+@\\S+\\.\\S+$/.test(email)) {\n      setError('Enter an email like you@shop.com');\n      throw new Error('email');\n    }\n    await onSignup(email);\n  }\n\n  return (\n    <section className={cn('bg-background px-6 py-16 sm:py-24', className)}>\n      <div className=\"mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20\">\n        <div>\n          <h1 className=\"text-5xl leading-[1.02] font-semibold tracking-[-0.04em] text-balance sm:text-7xl\">{title}</h1>\n          <p className=\"mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground\">{text}</p>\n          <form className=\"mt-8 max-w-lg\" noValidate onSubmit={(event) => event.preventDefault()}>\n            <div className=\"flex flex-col gap-2 sm:flex-row\">\n              <Input\n                size=\"lg\"\n                type=\"email\"\n                autoComplete=\"email\"\n                aria-label=\"Email\"\n                aria-invalid={!!error}\n                aria-describedby=\"hero-signup-note\"\n                placeholder=\"you@shop.com\"\n                startAdornment={<Mail />}\n                value={email}\n                onChange={(event) => { setEmail(event.target.value); setError(''); }}\n              />\n              <ActionButton size=\"lg\" type=\"submit\" action={submit} pendingText=\"Sending\" successText=\"Check your inbox\" errorText=\"Check the email\">Get my link</ActionButton>\n            </div>\n            <p id=\"hero-signup-note\" aria-live=\"polite\" className={cn('mt-2.5 text-sm', error ? 'text-destructive' : 'text-muted-foreground')}>{error || 'We send one email with your link. That is all.'}</p>\n          </form>\n          <ul className=\"mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium\">\n            {points.map((point) => <li key={point} className=\"flex items-center gap-2\"><Check size={16} strokeWidth={2} /> {point}</li>)}\n          </ul>\n        </div>\n\n        <div className=\"grid place-items-center rounded-[2rem] bg-muted px-6 py-14 sm:py-20\">\n          <motion.div className=\"w-full max-w-xs rounded-3xl border bg-card p-6 shadow-[0_24px_48px_-28px_rgb(13_14_17/0.3)]\" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.2, 0.9, 0.3, 1] }}>\n            <span className=\"grid size-12 place-items-center rounded-2xl bg-success/12 text-success\"><PaymentSuccess size={26} /></span>\n            <p className=\"mt-5 text-sm text-muted-foreground\">Payment received</p>\n            <p className=\"mt-1 flex items-center text-4xl font-semibold tracking-tight tabular-nums\"><TakaSign size={34} strokeWidth={2} title=\"Taka\" className=\"-mr-0.5 -ml-1.5\" />4,500</p>\n            <dl className=\"mt-6 grid gap-3 border-t border-dashed pt-5 text-sm\">\n              {receipt.map(([label, value]) => (\n                <div key={label} className=\"flex justify-between gap-4\"><dt className=\"text-muted-foreground\">{label}</dt><dd className=\"text-right font-medium\">{value}</dd></div>\n              ))}\n            </dl>\n          </motion.div>\n        </div>\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "Website"
+  }
+}

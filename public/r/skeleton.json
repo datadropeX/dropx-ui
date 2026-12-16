@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "Placeholders while content loads, with shimmer, pulse and text lines.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/ui/skeleton.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nconst looks = {\n  shimmer:\n    'bg-[linear-gradient(90deg,var(--muted)_25%,color-mix(in_oklab,var(--muted)_55%,var(--card))_50%,var(--muted)_75%)] bg-[length:200%_100%] animate-dx-shimmer',\n  pulse: 'animate-pulse bg-secondary',\n  /** The sweep takes your brand colour. Good while AI is writing. */\n  brand:\n    'bg-[linear-gradient(90deg,var(--muted)_25%,color-mix(in_oklab,var(--brand)_30%,var(--muted))_50%,var(--muted)_75%)] bg-[length:200%_100%] animate-dx-shimmer',\n  still: 'bg-secondary',\n};\n\ntype SkeletonProps = React.ComponentProps<'div'> & { variant?: keyof typeof looks };\n\nfunction Skeleton({ className, variant = 'shimmer', ...props }: SkeletonProps) {\n  return <div data-slot=\"skeleton\" aria-hidden className={cn('rounded-lg motion-reduce:animate-none', looks[variant], className)} {...props} />;\n}\n\nconst widths = ['w-full', 'w-11/12', 'w-full', 'w-4/5'];\n\n/** A paragraph of lines. The last one is short, like real text. */\nfunction SkeletonText({ lines = 3, variant, className, ...props }: SkeletonProps & { lines?: number }) {\n  return (\n    <div data-slot=\"skeleton-text\" aria-hidden className={cn('grid w-full gap-2.5', className)} {...props}>\n      {Array.from({ length: lines }, (_, i) => (\n        <Skeleton key={i} variant={variant} className={cn('h-3.5 rounded-md', i === lines - 1 && lines > 1 ? 'w-3/5' : widths[i % widths.length])} />\n      ))}\n    </div>\n  );\n}\n\nexport { Skeleton, SkeletonText };\n"
+    }
+  ],
+  "meta": {
+    "category": "Feedback"
+  }
+}

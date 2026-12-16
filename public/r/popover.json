@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "A floating panel for small forms, details or product tours, in light, dark and glass looks.",
+  "dependencies": [
+    "radix-ui",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/ui/popover.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { Popover as PopoverPrimitive } from 'radix-ui';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nfunction Popover(props: React.ComponentProps<typeof PopoverPrimitive.Root>) {\n  return <PopoverPrimitive.Root data-slot=\"popover\" {...props} />;\n}\n\nfunction PopoverTrigger(props: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {\n  return <PopoverPrimitive.Trigger data-slot=\"popover-trigger\" {...props} />;\n}\n\nfunction PopoverAnchor(props: React.ComponentProps<typeof PopoverPrimitive.Anchor>) {\n  return <PopoverPrimitive.Anchor data-slot=\"popover-anchor\" {...props} />;\n}\n\nconst popoverVariants = cva(\n  'z-50 max-w-[calc(100vw-1rem)] rounded-xl outline-none origin-(--radix-popover-content-transform-origin) data-[state=open]:animate-dx-pop-in data-[state=closed]:animate-dx-fade-out motion-reduce:animate-none',\n  {\n    variants: {\n      variant: {\n        default: 'border bg-popover text-popover-foreground shadow-dx-3',\n        glass: 'border border-(--dx-glass-border) bg-popover/75 text-popover-foreground shadow-dx-3 backdrop-blur-2xl backdrop-saturate-150',\n        bezel: 'bg-popover text-popover-foreground shadow-dx-bezel',\n        /** Dark on a light page, light on a dark one. For tips and tours. */\n        invert: 'bg-primary text-primary-foreground shadow-dx-3 [&_[data-slot=popover-description]]:text-primary-foreground/75',\n      },\n      size: { sm: 'w-56 p-3 text-[13px]', md: 'w-72 p-4', lg: 'w-96 p-5', auto: 'w-auto p-2' },\n    },\n    defaultVariants: { variant: 'default', size: 'md' },\n  },\n);\n\nfunction PopoverContent({\n  className,\n  variant,\n  size,\n  align = 'center',\n  sideOffset = 8,\n  arrow = false,\n  children,\n  ...props\n}: React.ComponentProps<typeof PopoverPrimitive.Content> & VariantProps<typeof popoverVariants> & { arrow?: boolean }) {\n  return (\n    <PopoverPrimitive.Portal>\n      <PopoverPrimitive.Content\n        data-slot=\"popover-content\"\n        align={align}\n        sideOffset={sideOffset}\n        className={cn(popoverVariants({ variant, size }), className)}\n        {...props}\n      >\n        {children}\n        {arrow && <PopoverPrimitive.Arrow className={cn(variant === 'invert' ? 'fill-primary' : 'fill-popover drop-shadow-[0_1px_0_var(--border)]')} width={14} height={7} />}\n      </PopoverPrimitive.Content>\n    </PopoverPrimitive.Portal>\n  );\n}\n\nfunction PopoverTitle({ className, ...props }: React.ComponentProps<'p'>) {\n  return <p data-slot=\"popover-title\" className={cn('text-sm font-semibold', className)} {...props} />;\n}\n\nfunction PopoverDescription({ className, ...props }: React.ComponentProps<'p'>) {\n  return <p data-slot=\"popover-description\" className={cn('mt-1 text-sm text-muted-foreground', className)} {...props} />;\n}\n\nfunction PopoverClose(props: React.ComponentProps<typeof PopoverPrimitive.Close>) {\n  return <PopoverPrimitive.Close data-slot=\"popover-close\" {...props} />;\n}\n\nexport { Popover, PopoverTrigger, PopoverContent, PopoverTitle, PopoverDescription, PopoverClose, PopoverAnchor };\n"
+    }
+  ],
+  "meta": {
+    "category": "Overlays"
+  }
+}

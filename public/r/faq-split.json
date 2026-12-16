@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq-split",
+  "type": "registry:block",
+  "title": "FAQ",
+  "description": "Questions on one side, and real ways to reach a person on the other.",
+  "dependencies": [
+    "dropx-icons"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json",
+    "https://ui.datadropx.net/r/accordion.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/blocks/faq-split.tsx",
+      "type": "registry:component",
+      "target": "components/blocks/faq-split.tsx",
+      "content": "import * as React from 'react';\nimport { ArrowUpRight, Chat, Mail, Phone, type DropXIcon } from 'dropx-icons/react';\nimport { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';\nimport { cn } from '@/lib/utils';\n\ntype FaqSplitProps = {\n  className?: string;\n  title?: string;\n  questions?: { question: string; answer: string }[];\n  contacts?: { label: string; value: string; href: string; icon: DropXIcon }[];\n};\n\nconst defaultQuestions = [\n  { question: 'Do I need a trade licence to start?', answer: 'No. You can sell and take cash on delivery right away. Card payments need a trade licence, and we help you with the form.' },\n  { question: 'When does the money reach my bank?', answer: 'Sales from one day are sent the next working morning. You see each transfer, with the orders in it, under Payments.' },\n  { question: 'What happens when a customer returns something?', answer: 'Mark the order as returned. The stock goes back up and the refund goes to the same wallet or card the customer paid with.' },\n  { question: 'Can I bring my old products and customers?', answer: 'Yes. Upload a spreadsheet, or send us a photo of your notebook and we type it in for you. It takes about a day.' },\n  { question: 'What if I stop paying?', answer: 'Your shop moves to the free plan. Nothing is deleted, and you can download your orders and customers whenever you like.' },\n];\n\nconst defaultContacts = [\n  { label: 'Call', value: '9 AM to 11 PM', href: 'tel:+8800000000000', icon: Phone },\n  { label: 'WhatsApp', value: 'Answers in about 5 minutes', href: '#whatsapp', icon: Chat },\n  { label: 'Email', value: 'help@shopfront.example', href: 'mailto:help@shopfront.example', icon: Mail },\n];\n\n/** Questions on one side, and real ways to reach a person on the other. */\nexport function FaqSplit({ className, title = 'Questions shops ask us first', questions = defaultQuestions, contacts = defaultContacts }: FaqSplitProps) {\n  return (\n    <section className={cn('bg-background px-6 py-20 sm:py-24', className)}>\n      <div className=\"mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20\">\n        <div>\n          <h2 className=\"text-3xl font-semibold tracking-tight text-balance sm:text-4xl\">{title}</h2>\n          <p className=\"mt-8 font-medium\">Not here? Ask a person.</p>\n          <ul className=\"mt-3 border-t\">\n            {contacts.map(({ label, value, href, icon: Icon }) => (\n              <li key={label}>\n                <a href={href} className=\"group flex items-center gap-3.5 border-b py-4 outline-none focus-visible:bg-muted\">\n                  <Icon size={20} />\n                  <span className=\"flex-1\"><span className=\"block font-medium\">{label}</span><span className=\"text-sm text-muted-foreground\">{value}</span></span>\n                  <ArrowUpRight size={17} className=\"opacity-40 transition-opacity group-hover:opacity-100\" />\n                </a>\n              </li>\n            ))}\n          </ul>\n        </div>\n        <Accordion type=\"single\" collapsible defaultValue=\"0\" className=\"border-t\">\n          {questions.map(({ question, answer }, i) => (\n            <AccordionItem key={question} value={String(i)}>\n              <AccordionTrigger className=\"py-5 text-lg\">{question}</AccordionTrigger>\n              <AccordionContent className=\"max-w-xl pb-6 text-base\">{answer}</AccordionContent>\n            </AccordionItem>\n          ))}\n        </Accordion>\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "Website"
+  }
+}

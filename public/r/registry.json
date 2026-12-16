@@ -1,0 +1,511 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "dropx",
+  "homepage": "https://ui.datadropx.net",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Raised keys that press down, in 14 looks with sheen, moving light, pill shape and a loading state.",
+      "category": "Actions"
+    },
+    {
+      "name": "motion-button",
+      "type": "registry:ui",
+      "title": "Motion Button",
+      "description": "A button with a motion of its own: ripple, flood fill, magnet, rolling letters or sparks.",
+      "category": "Motion"
+    },
+    {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "Action Button",
+      "description": "Give it a promise. It waits, then draws a check, or turns red, shakes and offers another try.",
+      "category": "Motion"
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "Hold Button",
+      "description": "Press and hold to confirm. Colour floods in, or a line runs round the edge, and letting go undoes it.",
+      "category": "Motion"
+    },
+    {
+      "name": "slide-button",
+      "type": "registry:ui",
+      "title": "Slide Button",
+      "description": "Slide the knob across to pay or accept. It waits for the answer and slides back when that fails.",
+      "category": "Motion"
+    },
+    {
+      "name": "motion-field",
+      "type": "registry:ui",
+      "title": "Motion Field",
+      "description": "A text field with a floating label, a line of light from the click, and errors you can feel.",
+      "category": "Motion"
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password Field",
+      "description": "A password field with a blinking eye, a strength meter and rules that tick themselves off.",
+      "category": "Motion"
+    },
+    {
+      "name": "code-input",
+      "type": "registry:ui",
+      "title": "Code Input",
+      "description": "One-time codes in boxes. Digits pop in, wrong codes shake and clear, right ones ripple green.",
+      "category": "Motion"
+    },
+    {
+      "name": "rolling-number",
+      "type": "registry:ui",
+      "title": "Rolling Number",
+      "description": "A number whose digits roll to the new value, in any currency, in English or Bangla digits.",
+      "category": "Motion"
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A text field with a soft focus glow and icon slots, in inset, outline, soft, raised, underline and beam looks.",
+      "category": "Forms"
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A toggle with a pearl thumb that stretches when pressed, with icons, sizes and a glow look.",
+      "category": "Forms"
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A checkbox whose tick draws itself, round or square, plus a selectable card.",
+      "category": "Forms"
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Text for a field, with a required mark, a hint and a greyed-out state.",
+      "category": "Forms"
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line field that grows with its text, with a character count and a row for buttons, like a chat box.",
+      "category": "Forms"
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A pick-one list with icons and second lines in the menu, and six trigger looks.",
+      "category": "Forms"
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Pick one option, as dots, cards, chips or colour swatches.",
+      "category": "Forms"
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Drag a pearl thumb along a track, with marks, a value bubble and a thick bar size.",
+      "category": "Forms"
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "description": "A quantity field with pressable minus and plus keys, in pill, outline and plain looks.",
+      "category": "Forms"
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Small labels for status and counts, with a live dot, a remove button and moving light.",
+      "category": "Display"
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Profile pictures with coloured initials, a status dot, rings and stacked groups.",
+      "category": "Display"
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Key caps for shortcuts that can light up when the real key is pressed.",
+      "category": "Display"
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A table for orders, invoices and lists, with sorting, a sticky header, density and five frames.",
+      "category": "Display"
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Bars, steps and rings for uploads and goals, with stripes and a looping mode.",
+      "category": "Feedback"
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Placeholders while content loads, with shimmer, pulse and text lines.",
+      "category": "Feedback"
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message box for info, success, warning or error, from quiet outline to solid and page banner.",
+      "category": "Feedback"
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Pop-up messages you can swipe away, with Undo, a timer, a loading-to-done promise and four looks.",
+      "category": "Feedback"
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Surfaces with layered depth: bezel, beam, glass, brand and more, with a light that follows the pointer.",
+      "category": "Layout"
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A line between content, dashed, faded, grooved or in brand colour, with an optional label.",
+      "category": "Layout"
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Expandable rows for FAQs, plain, boxed, as separate cards or in a machined frame.",
+      "category": "Layout"
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:ui",
+      "title": "Tilt Card",
+      "description": "A card that tilts toward the pointer in 3D, with floating layers and rainbow foil.",
+      "category": "Effects"
+    },
+    {
+      "name": "lens",
+      "type": "registry:ui",
+      "title": "Lens",
+      "description": "A magnifying glass over photos, small print or live components, round or square, following the pointer or fixed.",
+      "category": "Effects"
+    },
+    {
+      "name": "globe",
+      "type": "registry:ui",
+      "title": "Globe",
+      "description": "A dotted globe you can drag, with markers, labels and arcs of light. No 3D library needed.",
+      "category": "Effects"
+    },
+    {
+      "name": "animated-beam",
+      "type": "registry:ui",
+      "title": "Animated Beam",
+      "description": "Light that runs between named nodes, curved, straight or in steps. Good for showing how things connect.",
+      "category": "Effects"
+    },
+    {
+      "name": "dock",
+      "type": "registry:ui",
+      "title": "Dock",
+      "description": "A bar of icons that swell as the pointer passes, with names, counts and an open mark.",
+      "category": "Effects"
+    },
+    {
+      "name": "text-reveal",
+      "type": "registry:ui",
+      "title": "Text Reveal",
+      "description": "Text that arrives word by word or letter by letter, on load, on view or with the scroll. Safe for Bangla.",
+      "category": "Effects"
+    },
+    {
+      "name": "spotlight",
+      "type": "registry:ui",
+      "title": "Spotlight",
+      "description": "A section lit by a light that follows the pointer, as a soft pool, a glowing grid or a stage lamp.",
+      "category": "Effects"
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabs with a marker that glides to the active one, as a pill, line, keys or a vertical list.",
+      "category": "Navigation"
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Shows where the page sits, with four looks and three separator marks.",
+      "category": "Navigation"
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page numbers with previous and next keys, or a compact counter, or dots.",
+      "category": "Navigation"
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal that swings in with a little 3D tilt, in five sizes, with an icon slot and glass or beam looks.",
+      "category": "Overlays"
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Short hints that float in from the trigger, with an arrow and keyboard shortcut.",
+      "category": "Overlays"
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "A floating menu with icons, second lines, shortcuts, checks, single choice and sub-menus.",
+      "category": "Overlays"
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A floating panel for small forms, details or product tours, in light, dark and glass looks.",
+      "category": "Overlays"
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel that slides in from any side, like a cart drawer, floating, flush or glass.",
+      "category": "Overlays"
+    },
+    {
+      "name": "navbar-menu",
+      "type": "registry:block",
+      "title": "Navbar",
+      "description": "A site header with a product menu on wide screens and a full menu on phones.",
+      "category": "Website"
+    },
+    {
+      "name": "hero-product",
+      "type": "registry:block",
+      "title": "Product hero",
+      "description": "A hero that shows the product itself: a small order screen visitors can click through.",
+      "category": "Website"
+    },
+    {
+      "name": "hero-signup",
+      "type": "registry:block",
+      "title": "Signup hero",
+      "description": "A hero with one job, to collect an email. It checks the address and says what happens next.",
+      "category": "Website"
+    },
+    {
+      "name": "logo-cloud",
+      "type": "registry:block",
+      "title": "Customer logos",
+      "description": "Customer names on a quiet grid. Each one opens its story.",
+      "category": "Website"
+    },
+    {
+      "name": "feature-bento",
+      "type": "registry:block",
+      "title": "Feature grid",
+      "description": "Five features, each shown with a piece of the real screen.",
+      "category": "Website"
+    },
+    {
+      "name": "feature-tabs",
+      "type": "registry:block",
+      "title": "Feature tabs",
+      "description": "Four features across the top, with the real screen for the one you pick.",
+      "category": "Website"
+    },
+    {
+      "name": "how-it-works",
+      "type": "registry:block",
+      "title": "How it works",
+      "description": "Steps down the page with what people will see in each. The heading stays in view.",
+      "category": "Website"
+    },
+    {
+      "name": "stats-row",
+      "type": "registry:block",
+      "title": "Numbers",
+      "description": "Four numbers that roll up when they come into view, each with the fact behind it.",
+      "category": "Website"
+    },
+    {
+      "name": "pricing-toggle",
+      "type": "registry:block",
+      "title": "Pricing",
+      "description": "Three plans in one panel, with prices that roll between monthly and yearly.",
+      "category": "Website"
+    },
+    {
+      "name": "pricing-compare",
+      "type": "registry:block",
+      "title": "Plan comparison",
+      "description": "Every plan against every feature. On phones it shows one plan at a time.",
+      "category": "Website"
+    },
+    {
+      "name": "testimonials-grid",
+      "type": "registry:block",
+      "title": "Customer stories",
+      "description": "One story with its results, and three short ones beside it.",
+      "category": "Website"
+    },
+    {
+      "name": "faq-split",
+      "type": "registry:block",
+      "title": "FAQ",
+      "description": "Questions on one side, and real ways to reach a person on the other.",
+      "category": "Website"
+    },
+    {
+      "name": "contact-form",
+      "type": "registry:block",
+      "title": "Contact form",
+      "description": "A form that checks each field, beside the phone, address and opening hours.",
+      "category": "Website"
+    },
+    {
+      "name": "cta-panel",
+      "type": "registry:block",
+      "title": "Call to action",
+      "description": "The last ask on the page, with the three worries people have answered under it.",
+      "category": "Website"
+    },
+    {
+      "name": "footer-newsletter",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "Link columns, a newsletter box, a phone number and the ways to pay.",
+      "category": "Website"
+    },
+    {
+      "name": "product-grid",
+      "type": "registry:block",
+      "title": "Product grid",
+      "description": "Products with categories, sorting, saved items and a cart counter that work.",
+      "category": "Shop"
+    },
+    {
+      "name": "product-detail",
+      "type": "registry:block",
+      "title": "Product page",
+      "description": "Pictures, colour, size, quantity, and the delivery facts people look for before they buy.",
+      "category": "Shop"
+    },
+    {
+      "name": "checkout-summary",
+      "type": "registry:block",
+      "title": "Checkout",
+      "description": "Address, delivery, payment and a discount code on one page, with a total that keeps up.",
+      "category": "Shop"
+    },
+    {
+      "name": "order-tracking",
+      "type": "registry:block",
+      "title": "Order tracking",
+      "description": "Where a parcel is now, who carries it, and what is inside.",
+      "category": "Shop"
+    },
+    {
+      "name": "dashboard-shell",
+      "type": "registry:block",
+      "title": "Dashboard",
+      "description": "What needs doing today, how the week goes against the last one, and the latest orders.",
+      "category": "Daily work"
+    },
+    {
+      "name": "orders-table",
+      "type": "registry:block",
+      "title": "Order list",
+      "description": "Tabs, search, sorting and pages. Pick many orders and pack or ship them with one press.",
+      "category": "Daily work"
+    },
+    {
+      "name": "booking-slots",
+      "type": "registry:block",
+      "title": "Booking",
+      "description": "Pick a day, pick a time, done. For clinics, salons, studios and home visits.",
+      "category": "Daily work"
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:block",
+      "title": "Quick search",
+      "description": "Ctrl K opens a list of people, orders and things to do, all from the keyboard.",
+      "category": "Daily work"
+    },
+    {
+      "name": "invoice",
+      "type": "registry:block",
+      "title": "Invoice",
+      "description": "An invoice that adds itself up, saves as a PDF, and can be paid from the screen.",
+      "category": "Money"
+    },
+    {
+      "name": "billing-plan",
+      "type": "registry:block",
+      "title": "Plan and bills",
+      "description": "The plan, what is used up, how it is paid, and every bill.",
+      "category": "Money"
+    },
+    {
+      "name": "sign-in-split",
+      "type": "registry:block",
+      "title": "Sign in",
+      "description": "Email and password, a passkey or a phone code, with a customer’s words beside it.",
+      "category": "Account"
+    },
+    {
+      "name": "team-members",
+      "type": "registry:block",
+      "title": "Team",
+      "description": "Invite people, give each one a role, and see who has not joined yet.",
+      "category": "Account"
+    },
+    {
+      "name": "settings-profile",
+      "type": "registry:block",
+      "title": "Settings",
+      "description": "Shop settings with a save bar that shows up when something changed, and can undo it.",
+      "category": "Account"
+    }
+  ]
+}

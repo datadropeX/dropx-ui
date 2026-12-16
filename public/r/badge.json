@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "Small labels for status and counts, with a live dot, a remove button and moving light.",
+  "dependencies": [
+    "radix-ui",
+    "class-variance-authority",
+    "dropx-icons"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/ui/badge.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { Slot } from 'radix-ui';\nimport { Close } from 'dropx-icons/react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst badgeVariants = cva(\n  'inline-flex w-fit shrink-0 items-center whitespace-nowrap font-medium transition-colors [&>svg]:pointer-events-none',\n  {\n    variants: {\n      variant: {\n        default: 'bg-primary text-primary-foreground shadow-dx-key',\n        brand: 'dx-brand-gradient text-brand-foreground shadow-dx-brand',\n        soft: 'bg-secondary text-secondary-foreground',\n        outline: 'bg-card text-foreground shadow-dx-1',\n        accent: 'bg-accent text-accent-foreground',\n        success: 'bg-success/12 text-success',\n        warning: 'bg-warning/14 text-warning',\n        destructive: 'bg-destructive/12 text-destructive',\n        info: 'bg-info/12 text-info',\n        'success-solid': 'bg-[color-mix(in_oklab,var(--success)_78%,black)] text-white dark:bg-[color-mix(in_oklab,var(--success)_58%,black)]',\n        'destructive-solid': 'bg-[color-mix(in_oklab,var(--destructive)_78%,black)] text-white dark:bg-[color-mix(in_oklab,var(--destructive)_58%,black)]',\n        beam: 'dx-beam-border animate-dx-beam text-foreground motion-reduce:animate-none',\n        sheen: 'dx-sheen bg-primary text-primary-foreground shadow-dx-key dark:after:mix-blend-multiply dark:after:invert',\n        glass: 'dx-glass border text-foreground shadow-dx-1',\n      },\n      size: { sm: 'gap-1 px-2 py-px text-[11px] [&>svg]:size-3', md: 'gap-1.5 px-2.5 py-0.5 text-xs [&>svg]:size-3.5', lg: 'gap-1.5 px-3 py-1 text-sm [&>svg]:size-4' },\n      shape: { pill: 'rounded-full', square: 'rounded-md' },\n    },\n    defaultVariants: { variant: 'soft', size: 'md', shape: 'pill' },\n  },\n);\n\ntype BadgeProps = React.ComponentProps<'span'> &\n  VariantProps<typeof badgeVariants> & {\n    asChild?: boolean;\n    /** Adds a small status dot before the text. Set pulse for a live dot. */\n    dot?: boolean | 'pulse';\n    /** Adds a cross that calls this. Use it for filters and tags. Not used with asChild. */\n    onRemove?: () => void;\n  };\n\nfunction Badge({ className, variant, size, shape, asChild = false, dot, onRemove, children, ...props }: BadgeProps) {\n  const Comp = asChild ? Slot.Root : 'span';\n  return (\n    <Comp data-slot=\"badge\" className={cn(badgeVariants({ variant, size, shape }), className)} {...props}>\n      {dot && (\n        <span className=\"relative flex size-1.5\" aria-hidden>\n          {dot === 'pulse' && (\n            <span className=\"absolute inline-flex size-full animate-ping rounded-full bg-current opacity-60\" />\n          )}\n          <span className=\"relative inline-flex size-1.5 rounded-full bg-current\" />\n        </span>\n      )}\n      <Slot.Slottable>{children}</Slot.Slottable>\n      {onRemove && !asChild && (\n        <button\n          type=\"button\"\n          aria-label={typeof children === 'string' ? `Remove ${children}` : 'Remove'}\n          onClick={onRemove}\n          className=\"relative -mr-1 grid size-4 place-items-center rounded-full opacity-60 outline-none transition-opacity after:absolute after:-inset-1.5 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3\"\n        >\n          <Close strokeWidth={2.5} />\n        </button>\n      )}\n    </Comp>\n  );\n}\n\nexport { Badge, badgeVariants };\n"
+    }
+  ],
+  "meta": {
+    "category": "Display"
+  }
+}

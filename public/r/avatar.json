@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "Profile pictures with coloured initials, a status dot, rings and stacked groups.",
+  "dependencies": [
+    "radix-ui",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/ui/avatar.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { Avatar as AvatarPrimitive } from 'radix-ui';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst avatarVariants = cva(\n  'relative flex shrink-0 overflow-visible bg-card',\n  {\n    variants: {\n      size: { xs: 'size-6 text-[10px]', sm: 'size-8 text-xs', md: 'size-10 text-sm', lg: 'size-12 text-base', xl: 'size-16 text-lg', '2xl': 'size-24 text-2xl' },\n      shape: { circle: 'rounded-full', square: 'rounded-[28%]' },\n      ring: {\n        card: 'shadow-[0_0_0_2px_var(--card),var(--dx-shadow-1)]',\n        none: '',\n        brand: 'shadow-[0_0_0_2px_var(--card),0_0_0_4px_var(--brand)]',\n        /** A moving ring, for a person who is live or has a new story. */\n        beam: 'shadow-[0_0_0_2px_var(--card)] before:absolute before:-inset-1 before:-z-10 before:animate-dx-beam before:rounded-[inherit] before:bg-[conic-gradient(from_var(--dx-angle),var(--brand),var(--brand-2),var(--success),var(--brand))] motion-reduce:before:animate-none isolate',\n      },\n    },\n    defaultVariants: { size: 'md', shape: 'circle', ring: 'card' },\n  },\n);\n\ntype AvatarProps = React.ComponentProps<typeof AvatarPrimitive.Root> &\n  VariantProps<typeof avatarVariants> & {\n    /** Adds a small status dot at the bottom right. */\n    status?: 'online' | 'away' | 'offline';\n  };\n\nconst dot = { online: 'bg-success', away: 'bg-warning', offline: 'bg-muted-foreground' };\n\nfunction Avatar({ className, size, shape, ring, status, children, ...props }: AvatarProps) {\n  return (\n    <AvatarPrimitive.Root data-slot=\"avatar\" className={cn(avatarVariants({ size, shape, ring }), className)} {...props}>\n      <span className=\"flex size-full overflow-hidden rounded-[inherit]\">{children}</span>\n      {status && (\n        <span\n          aria-label={status}\n          className={cn('absolute right-0 bottom-0 size-[28%] min-w-2 rounded-full ring-2 ring-card', dot[status])}\n        />\n      )}\n    </AvatarPrimitive.Root>\n  );\n}\n\nfunction AvatarImage({ className, ...props }: React.ComponentProps<typeof AvatarPrimitive.Image>) {\n  return <AvatarPrimitive.Image data-slot=\"avatar-image\" className={cn('aspect-square size-full object-cover', className)} {...props} />;\n}\n\nconst tints = [\n  'bg-[#e8ebff] text-[#3a46d9] dark:bg-[#232a5c] dark:text-[#b8c0ff]',\n  'bg-[#f1e8ff] text-[#7c3aed] dark:bg-[#33204f] dark:text-[#d4b8ff]',\n  'bg-[#e0f5ec] text-[#0b6b46] dark:bg-[#123a2b] dark:text-[#8be0b9]',\n  'bg-[#fff1dc] text-[#8f5200] dark:bg-[#3d2a10] dark:text-[#f5c77e]',\n  'bg-[#ffe6ec] text-[#b4234c] dark:bg-[#45192a] dark:text-[#ffabc0]',\n  'bg-[#dff3fb] text-[#0a6288] dark:bg-[#10333f] dark:text-[#93dbf5]',\n];\n\ntype AvatarFallbackProps = React.ComponentProps<typeof AvatarPrimitive.Fallback> & {\n  /** A full name. Writes the initials and picks a colour that stays the same for that name. */\n  name?: string;\n};\n\nfunction AvatarFallback({ className, name, children, ...props }: AvatarFallbackProps) {\n  const words = name?.trim().split(/\\s+/) ?? [];\n  const initials = [words[0], words.length > 1 ? words[words.length - 1] : ''].map((word) => Array.from(word ?? '')[0] ?? '').join('').toUpperCase();\n  const tint = name ? tints[Array.from(name).reduce((sum, letter) => sum + letter.codePointAt(0)!, 0) % tints.length] : 'bg-accent text-accent-foreground';\n  return (\n    <AvatarPrimitive.Fallback\n      data-slot=\"avatar-fallback\"\n      className={cn('flex size-full items-center justify-center font-semibold', tint, className)}\n      {...props}\n    >\n      {children ?? initials}\n    </AvatarPrimitive.Fallback>\n  );\n}\n\n/** Overlaps avatars. Pass max to show \"+N\" for the rest. */\nfunction AvatarGroup({ className, children, max, ...props }: React.ComponentProps<'div'> & { max?: number }) {\n  const list = React.Children.toArray(children);\n  const shown = max ? list.slice(0, max) : list;\n  const rest = list.length - shown.length;\n  return (\n    <div data-slot=\"avatar-group\" className={cn('flex items-center -space-x-2', className)} {...props}>\n      {shown}\n      {rest > 0 && (\n        <span className=\"relative grid size-10 place-items-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground shadow-[0_0_0_2px_var(--card)]\">\n          +{rest}\n        </span>\n      )}\n    </div>\n  );\n}\n\nexport { Avatar, AvatarImage, AvatarFallback, AvatarGroup };\n"
+    }
+  ],
+  "meta": {
+    "category": "Display"
+  }
+}

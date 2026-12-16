@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "Key caps for shortcuts that can light up when the real key is pressed.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/ui/kbd.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst kbdVariants = cva(\n  'inline-flex items-center justify-center gap-1 font-sans font-medium select-none transition-[transform,box-shadow,background-color,color] duration-100 [&_svg]:size-[1.1em]',\n  {\n    variants: {\n      variant: {\n        key: 'border border-b-[3px] bg-card text-muted-foreground shadow-[inset_0_1px_0_var(--dx-lip)] data-[pressed]:translate-y-0.5 data-[pressed]:border-b data-[pressed]:bg-accent data-[pressed]:text-accent-foreground',\n        solid: 'bg-primary text-primary-foreground shadow-dx-key data-[pressed]:translate-y-px data-[pressed]:shadow-dx-key-pressed',\n        soft: 'bg-secondary text-secondary-foreground data-[pressed]:bg-accent data-[pressed]:text-accent-foreground',\n        outline: 'border text-muted-foreground data-[pressed]:border-brand data-[pressed]:text-brand',\n        /** Takes the colour around it, for use inside a button or tooltip. */\n        ghost: 'bg-current/15 text-current',\n      },\n      size: { sm: 'h-5 min-w-5 rounded-[5px] px-1 text-[11px]', md: 'h-6 min-w-6 rounded-md px-1.5 text-xs', lg: 'h-9 min-w-9 rounded-lg px-2.5 text-sm' },\n    },\n    defaultVariants: { variant: 'key', size: 'md' },\n  },\n);\n\ntype KbdProps = React.ComponentProps<'kbd'> &\n  VariantProps<typeof kbdVariants> & {\n    /** Name of a real key, such as \"k\" or \"Control\". The cap goes down while someone holds it. */\n    listen?: string;\n  };\n\n/** A key cap, with a thicker bottom edge. */\nfunction Kbd({ className, variant, size, listen, ...props }: KbdProps) {\n  const [pressed, setPressed] = React.useState(false);\n  React.useEffect(() => {\n    if (!listen) return;\n    const down = (event: KeyboardEvent) => event.key.toLowerCase() === listen.toLowerCase() && setPressed(true);\n    const up = (event: KeyboardEvent) => event.key.toLowerCase() === listen.toLowerCase() && setPressed(false);\n    const clear = () => setPressed(false);\n    window.addEventListener('keydown', down);\n    window.addEventListener('keyup', up);\n    window.addEventListener('blur', clear);\n    return () => {\n      window.removeEventListener('keydown', down);\n      window.removeEventListener('keyup', up);\n      window.removeEventListener('blur', clear);\n    };\n  }, [listen]);\n  return <kbd data-slot=\"kbd\" data-pressed={pressed || undefined} className={cn(kbdVariants({ variant, size }), className)} {...props} />;\n}\n\n/** Groups keys, for example Ctrl + K. */\nfunction KbdGroup({ className, ...props }: React.ComponentProps<'span'>) {\n  return <span data-slot=\"kbd-group\" className={cn('inline-flex items-center gap-1 text-xs text-muted-foreground', className)} {...props} />;\n}\n\nexport { Kbd, KbdGroup };\n"
+    }
+  ],
+  "meta": {
+    "category": "Display"
+  }
+}

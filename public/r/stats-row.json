@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stats-row",
+  "type": "registry:block",
+  "title": "Numbers",
+  "description": "Four numbers that roll up when they come into view, each with the fact behind it.",
+  "dependencies": [
+    "dropx-icons"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json",
+    "https://ui.datadropx.net/r/rolling-number.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/blocks/stats-row.tsx",
+      "type": "registry:component",
+      "target": "components/blocks/stats-row.tsx",
+      "content": "import * as React from 'react';\nimport { CourierHub, OrderList, SameDayDelivery, Store, type DropXIcon } from 'dropx-icons/react';\nimport { RollingNumber } from '@/components/ui/rolling-number';\nimport { cn } from '@/lib/utils';\n\ntype Stat = { value: number; suffix?: string; label: string; text: string; icon: DropXIcon };\n\ntype StatsRowProps = { className?: string; title?: string; stats?: Stat[] };\n\nconst defaultStats: Stat[] = [\n  { value: 2400, label: 'Shops', text: 'In all 64 districts', icon: Store },\n  { value: 38, suffix: ' lakh', label: 'Orders a year', text: 'Busiest in the week before Eid', icon: OrderList },\n  { value: 94, suffix: '%', label: 'Delivered first try', text: 'Addresses are checked before pickup', icon: CourierHub },\n  { value: 26, suffix: ' hours', label: 'Order to doorstep', text: 'Average inside Dhaka', icon: SameDayDelivery },\n];\n\n/** Four numbers that roll up when they come into view, each with the fact behind it. */\nexport function StatsRow({ className, title = 'What a year of Shopfront looks like', stats = defaultStats }: StatsRowProps) {\n  return (\n    <section className={cn('bg-background px-6 py-16 sm:py-20', className)}>\n      <div className=\"mx-auto max-w-6xl\">\n        <h2 className=\"text-2xl font-semibold tracking-tight sm:text-3xl\">{title}</h2>\n        <dl className=\"mt-8 grid gap-x-8 border-t sm:grid-cols-2 lg:grid-cols-4\">\n          {stats.map(({ value, suffix, label, text, icon: Icon }) => (\n            <div key={label} className=\"flex flex-col border-b py-7 lg:border-b-0\">\n              <dt className=\"order-2 mt-3 flex items-center gap-2 font-medium\"><Icon size={18} /> {label}</dt>\n              <dd className=\"order-1 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl\"><RollingNumber value={value} from={0} locale=\"en-IN\" suffix={suffix} /></dd>\n              <dd className=\"order-3 mt-1 text-sm text-muted-foreground\">{text}</dd>\n            </div>\n          ))}\n        </dl>\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "Website"
+  }
+}

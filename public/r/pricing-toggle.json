@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing-toggle",
+  "type": "registry:block",
+  "title": "Pricing",
+  "description": "Three plans in one panel, with prices that roll between monthly and yearly.",
+  "dependencies": [
+    "dropx-icons"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json",
+    "https://ui.datadropx.net/r/badge.json",
+    "https://ui.datadropx.net/r/button.json",
+    "https://ui.datadropx.net/r/rolling-number.json",
+    "https://ui.datadropx.net/r/tabs.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/blocks/pricing-toggle.tsx",
+      "type": "registry:component",
+      "target": "components/blocks/pricing-toggle.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { ArrowRight, Check, CustomerSupport, TakaSign } from 'dropx-icons/react';\nimport { Badge } from '@/components/ui/badge';\nimport { Button } from '@/components/ui/button';\nimport { RollingNumber } from '@/components/ui/rolling-number';\nimport { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';\nimport { cn } from '@/lib/utils';\n\ntype Plan = { id: string; name: string; text: string; monthly: number; yearly: number; action: string; features: string[]; picked?: boolean };\n\ntype PricingToggleProps = { className?: string; title?: string; text?: string; plans?: Plan[]; onChoose?: (plan: string, cycle: 'monthly' | 'yearly') => void };\n\nconst defaultPlans: Plan[] = [\n  { id: 'starter', name: 'Starter', text: 'For your first 50 orders a month', monthly: 0, yearly: 0, action: 'Start free', features: ['1 shop and 1 person', '50 orders a month', 'bKash and cash on delivery', 'Help by email'] },\n  { id: 'growth', name: 'Growth', text: 'For shops that ship every day', monthly: 1490, yearly: 1240, action: 'Try 14 days free', picked: true, features: ['3 shops and 5 people', 'Orders without a limit', 'Every way to pay', 'Courier booking and labels', 'SMS to customers'] },\n  { id: 'scale', name: 'Scale', text: 'For brands with branches', monthly: 3990, yearly: 3320, action: 'Try 14 days free', features: ['Shops and people without a limit', 'Profit by product and branch', 'Roles and an activity log', 'API access', 'Help by phone until 11 PM'] },\n];\n\n/** Three plans in one panel, with prices that roll between monthly and yearly. */\nexport function PricingToggle({ className, title = 'Pay for the size you are today', text = 'Change the plan or leave at any time. Your orders and customers stay yours.', plans = defaultPlans, onChoose }: PricingToggleProps) {\n  const [cycle, setCycle] = React.useState<'monthly' | 'yearly'>('yearly');\n  return (\n    <section className={cn('bg-background px-6 py-20 sm:py-24', className)}>\n      <div className=\"mx-auto max-w-6xl\">\n        <div className=\"flex flex-wrap items-end justify-between gap-x-10 gap-y-6\">\n          <div className=\"max-w-xl\">\n            <h2 className=\"text-3xl font-semibold tracking-tight text-balance sm:text-4xl\">{title}</h2>\n            <p className=\"mt-3 text-lg text-muted-foreground\">{text}</p>\n          </div>\n          <Tabs value={cycle} onValueChange={(value) => setCycle(value as 'monthly' | 'yearly')}>\n            <TabsList aria-label=\"Pay\">\n              <TabsTrigger value=\"monthly\">Monthly</TabsTrigger>\n              <TabsTrigger value=\"yearly\">Yearly, 2 months free</TabsTrigger>\n            </TabsList>\n          </Tabs>\n        </div>\n\n        <div className=\"mt-10 overflow-hidden rounded-3xl border bg-card\">\n          <div className=\"grid divide-y lg:grid-cols-3 lg:divide-x lg:divide-y-0\">\n            {plans.map((plan) => (\n              <article key={plan.id} className={cn('flex flex-col p-6 sm:p-8', plan.picked && 'bg-muted')}>\n                <h3 className=\"flex items-center gap-2.5 text-lg font-semibold tracking-tight\">{plan.name} {plan.picked && <Badge variant=\"default\">Most shops</Badge>}</h3>\n                <p className=\"mt-1 text-muted-foreground\">{plan.text}</p>\n                <p className=\"mt-7 flex items-center text-5xl font-semibold tracking-[-0.035em]\"><TakaSign size={42} strokeWidth={1.8} title=\"Taka\" className=\"-mr-1 -ml-2\" /><RollingNumber value={plan[cycle]} locale=\"en-IN\" /></p>\n                <p className=\"mt-1.5 text-sm text-muted-foreground\">{plan.monthly === 0 ? 'Free for as long as you like' : cycle === 'yearly' ? 'a month, paid once a year' : 'a month'}</p>\n                <Button size=\"lg\" variant={plan.picked ? 'default' : 'outline'} className=\"mt-7 w-full\" onClick={() => onChoose?.(plan.id, cycle)}>{plan.action}</Button>\n                <ul className=\"mt-7 grid gap-3\">\n                  {plan.features.map((feature) => <li key={feature} className=\"flex gap-2.5\"><Check size={18} strokeWidth={2} className=\"mt-0.5 shrink-0\" /> {feature}</li>)}\n                </ul>\n              </article>\n            ))}\n          </div>\n          <a href=\"#talk\" className=\"group flex flex-wrap items-center gap-x-4 gap-y-2 border-t px-6 py-5 outline-none transition-colors hover:bg-muted focus-visible:bg-muted sm:px-8\">\n            <CustomerSupport size={22} />\n            <span className=\"flex-1\"><span className=\"font-medium\">More than 10,000 orders a month?</span> <span className=\"text-muted-foreground\">We set the price with you.</span></span>\n            <span className=\"flex items-center gap-1.5 text-sm font-medium\">Talk to us <ArrowRight size={15} className=\"transition-transform group-hover:translate-x-0.5\" /></span>\n          </a>\n        </div>\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "Website"
+  }
+}

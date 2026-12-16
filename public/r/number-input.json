@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-input",
+  "type": "registry:ui",
+  "title": "Number Input",
+  "description": "A quantity field with pressable minus and plus keys, in pill, outline and plain looks.",
+  "dependencies": [
+    "dropx-icons"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/ui/number-input.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { Minus, Plus } from 'dropx-icons/react';\nimport { cn } from '@/lib/utils';\n\ntype NumberInputProps = Omit<React.ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'size'> & {\n  value?: number;\n  defaultValue?: number;\n  onValueChange?: (value: number) => void;\n  min?: number;\n  max?: number;\n  step?: number;\n  size?: 'sm' | 'md' | 'lg';\n  variant?: 'inset' | 'outline' | 'pill' | 'plain';\n};\n\n/** A number field with minus and plus keys, for quantities in a cart. */\nfunction NumberInput({\n  value,\n  defaultValue = 0,\n  onValueChange,\n  min = -Infinity,\n  max = Infinity,\n  step = 1,\n  size = 'md',\n  variant = 'inset',\n  className,\n  disabled,\n  onBlur,\n  onKeyDown,\n  ...props\n}: NumberInputProps) {\n  const [inner, setInner] = React.useState(defaultValue);\n  // Text being typed. It may be unfinished (\"-\", \"1.\") or out of range until the field loses focus.\n  const [draft, setDraft] = React.useState<string | null>(null);\n  const v = value ?? inner;\n  const clamp = (n: number) => Math.min(max, Math.max(min, n));\n  const change = (next: number) => {\n    if (next === v) return;\n    if (value === undefined) setInner(next);\n    onValueChange?.(next);\n  };\n  // A whole-number step means whole values only, so a cart can't hold 1.5 jars.\n  const parse = (text: string | null) => {\n    const n = Number(text);\n    if (!text || !Number.isFinite(n)) return null;\n    return Number.isInteger(step) ? Math.round(n) : n;\n  };\n  const commit = (offset = 0) => {\n    change(clamp((parse(draft) ?? v) + offset));\n    setDraft(null);\n  };\n  const key = cn(\n    'grid aspect-square h-full place-items-center text-foreground outline-none transition-[transform,box-shadow,background-color] duration-100',\n    'hover:bg-muted active:translate-y-px active:shadow-none focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-40',\n    variant === 'inset' && 'rounded-md bg-card shadow-dx-1',\n    variant === 'outline' && 'rounded-md',\n    variant === 'pill' && 'rounded-full bg-card shadow-dx-1',\n    variant === 'plain' && 'rounded-full bg-secondary',\n  );\n  return (\n    <div\n      data-slot=\"number-input\"\n      className={cn(\n        'inline-flex items-center gap-1',\n        { sm: 'h-9', md: 'h-10', lg: 'h-12' }[size],\n        variant === 'inset' && 'rounded-lg bg-secondary p-1 shadow-dx-inset',\n        variant === 'outline' && 'rounded-lg border border-input p-1',\n        variant === 'pill' && 'rounded-full bg-secondary p-1 shadow-dx-inset',\n        disabled && 'opacity-50',\n        className,\n      )}\n    >\n      <button type=\"button\" className={key} aria-label=\"Decrease\" disabled={disabled || v <= min} onClick={() => commit(-step)}>\n        <Minus className=\"size-4\" strokeWidth={2} />\n      </button>\n      <input\n        type=\"text\"\n        inputMode={Number.isInteger(step) ? 'numeric' : 'decimal'}\n        aria-valuemin={Number.isFinite(min) ? min : undefined}\n        aria-valuemax={Number.isFinite(max) ? max : undefined}\n        aria-valuenow={v}\n        role=\"spinbutton\"\n        disabled={disabled}\n        value={draft ?? v}\n        onChange={(e) => {\n          const text = e.target.value.replace(/[^\\d.-]/g, '');\n          const n = parse(text);\n          setDraft(text);\n          if (n !== null && n === clamp(n)) change(n);\n        }}\n        onBlur={(e) => {\n          if (draft !== null) commit();\n          onBlur?.(e);\n        }}\n        onKeyDown={(e) => {\n          onKeyDown?.(e);\n          if (e.defaultPrevented) return;\n          if (e.key === 'ArrowUp') (e.preventDefault(), commit(step));\n          if (e.key === 'ArrowDown') (e.preventDefault(), commit(-step));\n          if (e.key === 'Enter' && draft !== null) commit();\n        }}\n        className={cn('bg-transparent text-center font-semibold tabular-nums outline-none', size === 'lg' ? 'w-14 text-lg' : 'w-10 text-sm')}\n        {...props}\n      />\n      <button type=\"button\" className={key} aria-label=\"Increase\" disabled={disabled || v >= max} onClick={() => commit(step)}>\n        <Plus className=\"size-4\" strokeWidth={2} />\n      </button>\n    </div>\n  );\n}\n\nexport { NumberInput };\n"
+    }
+  ],
+  "meta": {
+    "category": "Forms"
+  }
+}

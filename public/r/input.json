@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input",
+  "description": "A text field with a soft focus glow and icon slots, in inset, outline, soft, raised, underline and beam looks.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/ui/input.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst inputVariants = cva(\n  'w-full min-w-0 text-foreground outline-none transition-[box-shadow,background-color,border-color] duration-150 placeholder:text-muted-foreground/80 selection:bg-brand/20 file:mr-3 file:h-7 file:rounded-md file:border-0 file:bg-secondary file:px-2.5 file:text-xs file:font-medium file:text-foreground focus-visible:shadow-[inset_0_1px_2px_rgb(13_14_17/0.06),0_0_0_1px_var(--ring),0_0_0_4px_color-mix(in_oklab,var(--ring)_18%,transparent)] aria-invalid:shadow-[inset_0_1px_2px_rgb(13_14_17/0.06),0_0_0_1px_var(--destructive),0_0_0_4px_color-mix(in_oklab,var(--destructive)_16%,transparent)] disabled:cursor-not-allowed disabled:opacity-50',\n  {\n    variants: {\n      variant: {\n        inset: 'bg-card shadow-dx-inset',\n        outline: 'border border-input bg-transparent hover:border-muted-foreground/40',\n        soft: 'bg-secondary hover:bg-secondary/80 focus-visible:bg-card',\n        raised: 'bg-card shadow-dx-2',\n        underline: 'rounded-none border-b border-input bg-transparent px-0 focus-visible:border-ring focus-visible:shadow-none aria-invalid:border-destructive aria-invalid:shadow-none',\n        beam: 'dx-beam-border animate-dx-beam shadow-dx-1 motion-reduce:animate-none',\n      },\n      size: { sm: 'h-8 rounded-md px-2.5 text-[13px]', md: 'h-10 rounded-lg px-3 text-sm', lg: 'h-12 rounded-xl px-4 text-base' },\n    },\n    compoundVariants: [{ variant: 'underline', className: 'rounded-none px-0' }],\n    defaultVariants: { variant: 'inset', size: 'md' },\n  },\n);\n\n// Room for what sits inside the field, by size.\nconst room = {\n  sm: { start: 'pl-8', end: 'pr-9', left: 'left-2.5', icon: '[&_svg]:size-3.5' },\n  md: { start: 'pl-9', end: 'pr-10', left: 'left-3', icon: '[&_svg]:size-4' },\n  lg: { start: 'pl-11', end: 'pr-12', left: 'left-4', icon: '[&_svg]:size-5' },\n};\n\ntype InputProps = Omit<React.ComponentProps<'input'>, 'size'> & VariantProps<typeof inputVariants> & {\n  /** Icon or text shown inside the field, before the value. */\n  startAdornment?: React.ReactNode;\n  /** Icon, text or button shown inside the field, after the value. */\n  endAdornment?: React.ReactNode;\n};\n\nfunction Input({ className, type, variant, size, startAdornment, endAdornment, ...props }: InputProps) {\n  const space = room[size ?? 'md'];\n  const line = variant === 'underline';\n  const field = (\n    <input\n      type={type}\n      data-slot=\"input\"\n      className={cn(\n        inputVariants({ variant, size }),\n        startAdornment ? (line ? 'pl-7' : space.start) : null,\n        endAdornment ? space.end : null,\n        className,\n      )}\n      {...props}\n    />\n  );\n  if (!startAdornment && !endAdornment) return field;\n  return (\n    <div data-slot=\"input-group\" className=\"relative w-full\">\n      {startAdornment && (\n        <span className={cn('pointer-events-none absolute inset-y-0 flex items-center text-muted-foreground', line ? 'left-0' : space.left, space.icon)}>\n          {startAdornment}\n        </span>\n      )}\n      {field}\n      {endAdornment && (\n        <span className={cn('absolute inset-y-0 right-1.5 flex items-center text-muted-foreground', space.icon)}>\n          {endAdornment}\n        </span>\n      )}\n    </div>\n  );\n}\n\nexport { Input };\nexport type { InputProps };\n"
+    }
+  ],
+  "meta": {
+    "category": "Forms"
+  }
+}

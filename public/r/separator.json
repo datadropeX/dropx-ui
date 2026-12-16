@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "A line between content, dashed, faded, grooved or in brand colour, with an optional label.",
+  "dependencies": [
+    "radix-ui",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/ui/separator.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { Separator as SeparatorPrimitive } from 'radix-ui';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst separatorVariants = cva('shrink-0', {\n  variants: {\n    variant: { line: '', dashed: '', fade: '', brand: '', groove: '' },\n    orientation: { horizontal: 'h-px w-full', vertical: 'h-full w-px' },\n  },\n  compoundVariants: [\n    { variant: 'line', className: 'bg-border' },\n    { variant: 'dashed', orientation: 'horizontal', className: 'bg-[repeating-linear-gradient(90deg,var(--input)_0_6px,transparent_6px_12px)]' },\n    { variant: 'dashed', orientation: 'vertical', className: 'bg-[repeating-linear-gradient(180deg,var(--input)_0_6px,transparent_6px_12px)]' },\n    { variant: 'fade', orientation: 'horizontal', className: 'bg-[linear-gradient(90deg,transparent,var(--input),transparent)]' },\n    { variant: 'fade', orientation: 'vertical', className: 'bg-[linear-gradient(180deg,transparent,var(--input),transparent)]' },\n    { variant: 'brand', orientation: 'horizontal', className: 'h-0.5 bg-[linear-gradient(90deg,transparent,var(--brand),var(--brand-2),transparent)]' },\n    { variant: 'brand', orientation: 'vertical', className: 'w-0.5 bg-[linear-gradient(180deg,transparent,var(--brand),var(--brand-2),transparent)]' },\n    { variant: 'groove', orientation: 'horizontal', className: 'h-0.5 bg-[linear-gradient(180deg,rgb(0_0_0/0.14)_50%,var(--dx-lip)_50%)] dark:bg-[linear-gradient(180deg,rgb(0_0_0/0.8)_50%,rgb(255_255_255/0.1)_50%)]' },\n    { variant: 'groove', orientation: 'vertical', className: 'w-0.5 bg-[linear-gradient(90deg,rgb(0_0_0/0.14)_50%,var(--dx-lip)_50%)] dark:bg-[linear-gradient(90deg,rgb(0_0_0/0.8)_50%,rgb(255_255_255/0.1)_50%)]' },\n  ],\n  defaultVariants: { variant: 'line', orientation: 'horizontal' },\n});\n\ntype SeparatorProps = React.ComponentProps<typeof SeparatorPrimitive.Root> & {\n  variant?: VariantProps<typeof separatorVariants>['variant'];\n  /** Where the text sits. Needs children. */\n  align?: 'start' | 'center' | 'end';\n};\n\nfunction Separator({ className, orientation = 'horizontal', decorative = true, variant, align = 'center', children, ...props }: SeparatorProps) {\n  const line = separatorVariants({ variant, orientation });\n  if (children && orientation === 'horizontal') {\n    return (\n      <div data-slot=\"separator-label\" className={cn('flex w-full items-center gap-3 text-xs font-medium text-muted-foreground', className)}>\n        {align !== 'start' && <SeparatorPrimitive.Root decorative={decorative} className={cn(line, 'w-auto flex-1')} {...props} />}\n        {children}\n        {align !== 'end' && <SeparatorPrimitive.Root decorative={decorative} className={cn(line, 'w-auto flex-1')} {...props} />}\n      </div>\n    );\n  }\n  return <SeparatorPrimitive.Root data-slot=\"separator\" decorative={decorative} orientation={orientation} className={cn(line, className)} {...props} />;\n}\n\nexport { Separator };\n"
+    }
+  ],
+  "meta": {
+    "category": "Layout"
+  }
+}

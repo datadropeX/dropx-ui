@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer-newsletter",
+  "type": "registry:block",
+  "title": "Footer",
+  "description": "Link columns, a newsletter box, a phone number and the ways to pay.",
+  "dependencies": [
+    "dropx-icons"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json",
+    "https://ui.datadropx.net/r/button.json",
+    "https://ui.datadropx.net/r/input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/blocks/footer-newsletter.tsx",
+      "type": "registry:component",
+      "target": "components/blocks/footer-newsletter.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { Bank, CashOnDelivery, Check, CreditCard, Mail, MobilePayment, Phone, Store, type DropXIcon } from 'dropx-icons/react';\nimport { Button } from '@/components/ui/button';\nimport { Input } from '@/components/ui/input';\nimport { cn } from '@/lib/utils';\n\ntype FooterNewsletterProps = {\n  className?: string;\n  brand?: string;\n  columns?: { title: string; links: { label: string; href: string }[] }[];\n  payments?: { label: string; icon: DropXIcon }[];\n  onSubscribe?: (email: string) => void;\n};\n\nconst links = (...labels: string[]) => labels.map((label) => ({ label, href: '#' }));\n\nconst defaultColumns = [\n  { title: 'Product', links: links('Orders', 'Payments', 'Delivery', 'Stock', 'Pricing') },\n  { title: 'Help', links: links('Getting started', 'Courier prices', 'Returns', 'System status') },\n  { title: 'Company', links: links('About', 'Jobs', 'Press', 'Contact') },\n];\n\nconst defaultPayments = [\n  { label: 'bKash and Nagad', icon: MobilePayment },\n  { label: 'Cards', icon: CreditCard },\n  { label: 'Bank', icon: Bank },\n  { label: 'Cash on delivery', icon: CashOnDelivery },\n];\n\n/** A footer with link columns, a newsletter box, a phone number and the ways to pay. */\nexport function FooterNewsletter({ className, brand = 'Shopfront', columns = defaultColumns, payments = defaultPayments, onSubscribe }: FooterNewsletterProps) {\n  const [done, setDone] = React.useState(false);\n  return (\n    <footer className={cn('border-t bg-background px-6 pt-14 pb-8', className)}>\n      <div className=\"mx-auto max-w-6xl\">\n        <div className=\"grid gap-12 lg:grid-cols-[1.2fr_2fr]\">\n          <div className=\"max-w-sm\">\n            <a href=\"#\" className=\"flex items-center gap-2.5 text-lg font-semibold tracking-tight\"><span className=\"grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground\"><Store size={20} /></span> {brand}</a>\n            <p className=\"mt-6 font-medium\">One selling tip each Sunday</p>\n            {done ? (\n              <p role=\"status\" className=\"mt-3 flex h-10 items-center gap-2 text-sm font-medium text-success\"><Check size={17} strokeWidth={2} /> You are in. See you on Sunday.</p>\n            ) : (\n              <form className=\"mt-3 flex gap-2\" onSubmit={(event) => { event.preventDefault(); onSubscribe?.(String(new FormData(event.currentTarget).get('email'))); setDone(true); }}>\n                <Input name=\"email\" type=\"email\" required aria-label=\"Email\" placeholder=\"you@shop.com\" startAdornment={<Mail />} />\n                <Button type=\"submit\">Join</Button>\n              </form>\n            )}\n            <a href=\"tel:+8800000000000\" className=\"mt-6 inline-flex items-center gap-2.5 text-sm font-medium underline-offset-4 hover:underline\"><Phone size={17} /> 09 612 000 000, until 11 PM</a>\n          </div>\n          <div className=\"grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3\">\n            {columns.map((column) => (\n              <nav key={column.title} aria-label={column.title}>\n                <p className=\"font-medium\">{column.title}</p>\n                <ul className=\"mt-4 grid gap-3 text-[15px] text-muted-foreground\">{column.links.map((link) => <li key={link.label}><a href={link.href} className=\"transition-colors hover:text-foreground\">{link.label}</a></li>)}</ul>\n              </nav>\n            ))}\n          </div>\n        </div>\n        <div className=\"mt-14 flex flex-col gap-x-10 gap-y-5 border-t pt-6 text-sm text-muted-foreground lg:flex-row lg:items-center lg:justify-between\">\n          <ul className=\"flex flex-wrap gap-x-6 gap-y-2\">{payments.map(({ label, icon: Icon }) => <li key={label} className=\"flex items-center gap-2\"><Icon size={18} /> {label}</li>)}</ul>\n          <p className=\"flex flex-wrap gap-x-6 gap-y-2\"><a href=\"#\" className=\"hover:text-foreground\">Privacy</a><a href=\"#\" className=\"hover:text-foreground\">Terms</a><span>© {new Date().getFullYear()} {brand}</span></p>\n        </div>\n      </div>\n    </footer>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "Website"
+  }
+}

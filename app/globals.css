@@ -1,0 +1,161 @@
+@import 'tailwindcss';
+@import '../registry/dropx/theme.css';
+@import 'dropx-icons/styles.css';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: color-mix(in oklab, var(--brand) 22%, transparent); }
+}
+
+/* v3 site look: clean white surfaces and crisp borders */
+:root:not(.dark) { --site-subtle: #fafafb; }
+.dark { --site-subtle: #0f1014; }
+body { font-feature-settings: 'cv11', 'ss01'; }
+.bg-subtle { background: var(--site-subtle); }
+.bg-lines {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.fade-mask { mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 85%); }
+.fade-bottom { mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+.eyebrow { font-size: 0.8125rem; font-weight: 600; color: var(--brand); letter-spacing: 0.01em; }
+
+.wrap { --gutter: 16px; width: min(1440px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+@media (min-width: 640px) { .wrap { --gutter: 24px; } }
+
+.bg-dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 11%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+}
+
+/* shiki dual theme */
+.code-block pre { background: transparent !important; margin: 0; }
+.code-block code { font-family: var(--font-mono); }
+.code-block span { color: var(--shiki-light); }
+.dark .code-block span { color: var(--shiki-dark); }
+
+/* DataDropX logo motion (from DropX Icons site) */
+.logo { display: block; overflow: visible; }
+.logo path { transform-box: fill-box; transform-origin: center; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.logo-anim .lg-a { animation: lg-a 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s backwards; }
+.logo-anim .lg-b { animation: lg-b 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s backwards; }
+.logo-anim .lg-t { animation: lg-t 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s backwards; }
+.brand:hover .lg-a { transform: translate(-5%, -5%); }
+.brand:hover .lg-b { transform: translate(5%, 5%); }
+.brand:hover .lg-t { transform: rotate(-14deg) scale(1.12); }
+@keyframes lg-a { from { transform: translate(-38%, -30%); opacity: 0; } }
+@keyframes lg-b { from { transform: translate(38%, 30%); opacity: 0; } }
+@keyframes lg-t { from { transform: scale(0) rotate(-90deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .logo-anim path { animation: none; } }
+
+.site-header { background: linear-gradient(var(--background), transparent); }
+:root { color-scheme: light; }
+:root.dark { color-scheme: dark; }
+
+/* Keep the old theme underneath while the new theme opens from the switch. */
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-transition]::view-transition-old(root) { z-index: 1; }
+html[data-theme-transition]::view-transition-new(root) { z-index: 2; }
+html[data-theme-transition]::view-transition-group(root) { animation-duration: 0s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Cursor: the arrow from the DropX mark. Ink by default, brand colour on anything you can press.
+   Text fields keep the normal text cursor, and high-contrast users keep their own. */
+@media (hover: hover) and (pointer: fine) and (not (prefers-contrast: more)) {
+  :root {
+    --cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M5 4 27 12.8 17 17 12.8 27Z' fill='%2316171c' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 5 4, default;
+    --cursor-press: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M5 4 27 12.8 17 17 12.8 27Z' fill='%235b6cff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 5 4, pointer;
+  }
+  :root.dark {
+    --cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M5 4 27 12.8 17 17 12.8 27Z' fill='%23f4f4f6' stroke='%230b0c0f' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 5 4, default;
+    --cursor-press: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M5 4 27 12.8 17 17 12.8 27Z' fill='%237280ff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 5 4, pointer;
+  }
+  @layer base {
+    html { cursor: var(--cursor-arrow); }
+    a[href], button, summary, label, select,
+    [role='button'], [role='tab'], [role='switch'], [role='checkbox'], [role='radio'], [role='option'], [role^='menuitem'] { cursor: var(--cursor-press); }
+    pre, code { cursor: text; }
+    a code, button code { cursor: inherit; }
+  }
+  .cursor-default, .cursor-pointer { cursor: var(--cursor-press); }
+}
+
+/* Pixel loader. lib/loader.ts draws it and sets data-state. If that script never runs, the animation clears the page. */
+#page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  background: var(--background);
+  animation: page-loader-away 0.3s 3s forwards;
+}
+#page-loader canvas { width: 320px; height: 320px; }
+#page-loader[data-state] { animation: none; }
+#page-loader[data-state='out'] { opacity: 0; pointer-events: none; transition: opacity 0.34s ease-in; }
+#page-loader[data-state='off'] { display: none; }
+@keyframes page-loader-away { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { #page-loader { display: none; } }
+@media print { #page-loader { display: none; } }
+
+/* Footer name, cut into square pixels by lines in the footer colour. */
+.footer-mark {
+  --px: 5px;
+  position: relative;
+  container-type: inline-size;
+  height: 17.5cqw;
+  overflow: hidden;
+  user-select: none;
+}
+.footer-mark span {
+  position: absolute;
+  inset: 0;
+  font-size: 23.5cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  background-image:
+    linear-gradient(to right, var(--site-subtle) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, var(--site-subtle) 1.5px, transparent 1.5px),
+    linear-gradient(var(--mark), var(--mark));
+  background-size: var(--px) var(--px), var(--px) var(--px), auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  --mark: color-mix(in oklab, var(--foreground) 16%, var(--site-subtle));
+}
+.footer-mark .footer-mark-lit {
+  background-image:
+    linear-gradient(to right, var(--site-subtle) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, var(--site-subtle) 1.5px, transparent 1.5px),
+    linear-gradient(100deg, var(--brand), var(--brand-2));
+  mask-image: radial-gradient(circle 24cqw at var(--mx, 50%) var(--my, 50%), #000 10%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+}
+.footer-mark:hover .footer-mark-lit { opacity: 1; }
+@media (min-width: 768px) { .footer-mark { --px: 8px; } }

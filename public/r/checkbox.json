@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "Checkbox",
+  "description": "A checkbox whose tick draws itself, round or square, plus a selectable card.",
+  "dependencies": [
+    "radix-ui",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/ui/checkbox.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { Checkbox as CheckboxPrimitive } from 'radix-ui';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst checkboxVariants = cva(\n  'peer relative grid shrink-0 place-items-center bg-card shadow-[inset_0_0_0_1.5px_color-mix(in_oklab,var(--muted-foreground)_50%,transparent)] outline-none transition-[box-shadow,transform,background-color] duration-150 active:scale-90 focus-visible:ring-[3px] focus-visible:ring-ring/40 aria-invalid:ring-2 aria-invalid:ring-destructive/40 disabled:cursor-not-allowed disabled:opacity-50',\n  {\n    variants: {\n      variant: {\n        brand:\n          'text-brand-foreground data-[state=checked]:dx-brand-gradient data-[state=indeterminate]:dx-brand-gradient data-[state=checked]:shadow-dx-brand data-[state=indeterminate]:shadow-dx-brand',\n        mono: 'text-primary-foreground data-[state=checked]:bg-primary data-[state=indeterminate]:bg-primary data-[state=checked]:shadow-dx-key data-[state=indeterminate]:shadow-dx-key',\n        success: 'text-white data-[state=checked]:bg-success data-[state=indeterminate]:bg-success dark:text-[#0d0e11]',\n        /** Only the tick takes the colour. */\n        outline: 'text-brand data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--brand)] data-[state=indeterminate]:shadow-[inset_0_0_0_1.5px_var(--brand)]',\n      },\n      size: { sm: 'size-4 rounded-[4px] [&_svg]:size-3', md: 'size-5 rounded-[6px] [&_svg]:size-3.5', lg: 'size-6 rounded-[7px] [&_svg]:size-4' },\n      shape: { square: '', circle: 'rounded-full' },\n    },\n    defaultVariants: { variant: 'brand', size: 'md', shape: 'square' },\n  },\n);\n\nfunction CheckMark() {\n  return (\n    <CheckboxPrimitive.Indicator data-slot=\"checkbox-indicator\" className=\"group/ind grid place-items-center\">\n      <svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden>\n        <path\n          className=\"hidden [stroke-dasharray:14] [stroke-dashoffset:14] animate-[dx-check-draw_0.28s_0.04s_cubic-bezier(0.3,0.9,0.3,1)_forwards] group-data-[state=checked]/ind:block\"\n          d=\"M3.5 8.5l3 3 6-7\"\n          stroke=\"currentColor\"\n          strokeWidth=\"2.2\"\n          strokeLinecap=\"round\"\n          strokeLinejoin=\"round\"\n        />\n        <path\n          className=\"hidden group-data-[state=indeterminate]/ind:block\"\n          d=\"M4 8h8\"\n          stroke=\"currentColor\"\n          strokeWidth=\"2.2\"\n          strokeLinecap=\"round\"\n        />\n      </svg>\n    </CheckboxPrimitive.Indicator>\n  );\n}\n\ntype CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root> & VariantProps<typeof checkboxVariants>;\n\nfunction Checkbox({ className, variant, size, shape, ...props }: CheckboxProps) {\n  return (\n    <CheckboxPrimitive.Root data-slot=\"checkbox\" className={cn(checkboxVariants({ variant, size, shape }), className)} {...props}>\n      <CheckMark />\n    </CheckboxPrimitive.Root>\n  );\n}\n\n/** A whole card that can be ticked, for add-ons and features. */\nfunction CheckboxCard({ className, children, ...props }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {\n  return (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox-card\"\n      className={cn(\n        'group relative flex w-full items-start gap-3 rounded-xl border bg-card p-4 text-left outline-none transition-[box-shadow,border-color,transform] duration-150',\n        'hover:shadow-dx-1 active:scale-[0.99] data-[state=checked]:border-brand data-[state=checked]:shadow-[0_0_0_1px_var(--brand),var(--dx-shadow-1)]',\n        'focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50',\n        className,\n      )}\n      {...props}\n    >\n      <span className=\"grid flex-1 gap-0.5 text-sm\">{children}</span>\n      <span className=\"grid size-5 shrink-0 place-items-center rounded-[6px] bg-card text-brand-foreground shadow-[inset_0_0_0_1.5px_color-mix(in_oklab,var(--muted-foreground)_50%,transparent)] group-data-[state=checked]:dx-brand-gradient group-data-[state=checked]:shadow-dx-brand [&_svg]:size-3.5\">\n        <CheckMark />\n      </span>\n    </CheckboxPrimitive.Root>\n  );\n}\n\nexport { Checkbox, CheckboxCard };\n"
+    }
+  ],
+  "meta": {
+    "category": "Forms"
+  }
+}

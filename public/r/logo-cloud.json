@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logo-cloud",
+  "type": "registry:block",
+  "title": "Customer logos",
+  "description": "Customer names on a quiet grid. Each one opens its story.",
+  "dependencies": [
+    "dropx-icons"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/blocks/logo-cloud.tsx",
+      "type": "registry:component",
+      "target": "components/blocks/logo-cloud.tsx",
+      "content": "import * as React from 'react';\nimport { ArrowUpRight, Bag, CategoryFashion, CategoryHome, FreshProduce, Gift, Store, StoreLocator, Warehouse, type DropXIcon } from 'dropx-icons/react';\nimport { cn } from '@/lib/utils';\n\ntype Customer = { name: string; icon: DropXIcon; href: string };\n\ntype LogoCloudProps = { className?: string; text?: string; customers?: Customer[] };\n\nconst defaultCustomers: Customer[] = [\n  { name: 'Kolmi', icon: CategoryFashion, href: '#' },\n  { name: 'Tara Home', icon: CategoryHome, href: '#' },\n  { name: 'Sabuj Organic', icon: FreshProduce, href: '#' },\n  { name: 'Megh Bags', icon: Bag, href: '#' },\n  { name: 'Upohar', icon: Gift, href: '#' },\n  { name: 'Nodi Mart', icon: Store, href: '#' },\n  { name: 'Godown 12', icon: Warehouse, href: '#' },\n  { name: 'Mor Bazar', icon: StoreLocator, href: '#' },\n];\n\n/** Customer names on a quiet grid. Each one opens its story. */\nexport function LogoCloud({ className, text = '2,400 shops run on Shopfront, from one-person pages to chains with twelve branches.', customers = defaultCustomers }: LogoCloudProps) {\n  return (\n    <section className={cn('bg-background px-6 py-16', className)}>\n      <div className=\"mx-auto max-w-6xl\">\n        <p className=\"max-w-xl text-xl font-medium tracking-tight text-balance\">{text}</p>\n        <ul className=\"mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border lg:grid-cols-4\">\n          {customers.map(({ name, icon: Icon, href }) => (\n            <li key={name}>\n              <a href={href} className=\"group relative flex h-full min-h-24 items-center justify-center gap-2.5 bg-card px-4 py-7 font-semibold tracking-tight text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset\">\n                <Icon size={22} variant=\"solid\" /> {name}\n                <ArrowUpRight size={15} className=\"absolute top-3 right-3 opacity-0 transition-opacity group-hover:opacity-100\" />\n              </a>\n            </li>\n          ))}\n        </ul>\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "category": "Website"
+  }
+}

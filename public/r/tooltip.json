@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "Short hints that float in from the trigger, with an arrow and keyboard shortcut.",
+  "dependencies": [
+    "radix-ui",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/ui/tooltip.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { Tooltip as TooltipPrimitive } from 'radix-ui';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nfunction TooltipProvider({ delayDuration = 120, ...props }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {\n  return <TooltipPrimitive.Provider data-slot=\"tooltip-provider\" delayDuration={delayDuration} {...props} />;\n}\n\nfunction Tooltip(props: React.ComponentProps<typeof TooltipPrimitive.Root>) {\n  return (\n    <TooltipProvider>\n      <TooltipPrimitive.Root data-slot=\"tooltip\" {...props} />\n    </TooltipProvider>\n  );\n}\n\nfunction TooltipTrigger(props: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {\n  return <TooltipPrimitive.Trigger data-slot=\"tooltip-trigger\" {...props} />;\n}\n\nconst tooltipVariants = cva(\n  'z-50 w-fit max-w-xs font-medium origin-(--radix-tooltip-content-transform-origin) animate-dx-float-in data-[state=closed]:animate-dx-fade-out motion-reduce:animate-none',\n  {\n    variants: {\n      variant: {\n        default: 'bg-primary text-primary-foreground shadow-dx-key',\n        card: 'bg-popover text-popover-foreground shadow-dx-2',\n        brand: 'bg-brand text-brand-foreground shadow-dx-brand',\n        glass: 'border border-(--dx-glass-border) bg-popover/75 text-popover-foreground shadow-dx-2 backdrop-blur-xl backdrop-saturate-150',\n      },\n      size: { sm: 'rounded-md px-2 py-1 text-[11px]', md: 'rounded-lg px-2.5 py-1.5 text-xs', lg: 'rounded-xl px-3.5 py-2.5 text-sm' },\n    },\n    defaultVariants: { variant: 'default', size: 'md' },\n  },\n);\n\nconst arrows = { default: 'fill-primary', card: 'fill-popover', brand: 'fill-brand', glass: '' };\n\ntype TooltipContentProps = React.ComponentProps<typeof TooltipPrimitive.Content> &\n  VariantProps<typeof tooltipVariants> & {\n    /** The little pointer. The glass look has none. */\n    arrow?: boolean;\n    /** Keys shown after the text, for example \"Ctrl K\". */\n    shortcut?: string;\n  };\n\nfunction TooltipContent({\n  className,\n  variant,\n  size,\n  arrow = true,\n  shortcut,\n  sideOffset = 6,\n  children,\n  ...props\n}: TooltipContentProps) {\n  return (\n    <TooltipPrimitive.Portal>\n      <TooltipPrimitive.Content\n        data-slot=\"tooltip-content\"\n        sideOffset={sideOffset}\n        className={cn(tooltipVariants({ variant, size }), className)}\n        {...props}\n      >\n        {shortcut ? (\n          <span className=\"inline-flex items-center gap-2\">\n            {children}\n            <span className=\"inline-flex gap-1\">\n              {shortcut.split(' ').map((key) => (\n                <kbd key={key} className=\"rounded-[4px] bg-current/15 px-1 font-sans text-[0.9em]\">{key}</kbd>\n              ))}\n            </span>\n          </span>\n        ) : (\n          children\n        )}\n        {arrow && variant !== 'glass' && <TooltipPrimitive.Arrow className={arrows[variant ?? 'default']} width={10} height={5} />}\n      </TooltipPrimitive.Content>\n    </TooltipPrimitive.Portal>\n  );\n}\n\nexport { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider };\n"
+    }
+  ],
+  "meta": {
+    "category": "Overlays"
+  }
+}
