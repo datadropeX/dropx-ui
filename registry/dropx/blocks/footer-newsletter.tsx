@@ -9,6 +9,8 @@ import { cn } from '@/registry/dropx/lib/utils';
 type FooterNewsletterProps = {
   className?: string;
   brand?: string;
+  /** Shown after the © sign. Left out when you don't set it. */
+  year?: number;
   columns?: { title: string; links: { label: string; href: string }[] }[];
   payments?: { label: string; icon: DropXIcon }[];
   onSubscribe?: (email: string) => void;
@@ -30,7 +32,7 @@ const defaultPayments = [
 ];
 
 /** A footer with link columns, a newsletter box, a phone number and the ways to pay. */
-export function FooterNewsletter({ className, brand = 'Shopfront', columns = defaultColumns, payments = defaultPayments, onSubscribe }: FooterNewsletterProps) {
+export function FooterNewsletter({ className, brand = 'Shopfront', year, columns = defaultColumns, payments = defaultPayments, onSubscribe }: FooterNewsletterProps) {
   const [done, setDone] = React.useState(false);
   return (
     <footer className={cn('border-t bg-background px-6 pt-14 pb-8', className)}>
@@ -60,7 +62,7 @@ export function FooterNewsletter({ className, brand = 'Shopfront', columns = def
         </div>
         <div className="mt-14 flex flex-col gap-x-10 gap-y-5 border-t pt-6 text-sm text-muted-foreground lg:flex-row lg:items-center lg:justify-between">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">{payments.map(({ label, icon: Icon }) => <li key={label} className="flex items-center gap-2"><Icon size={18} /> {label}</li>)}</ul>
-          <p className="flex flex-wrap gap-x-6 gap-y-2"><a href="#" className="hover:text-foreground">Privacy</a><a href="#" className="hover:text-foreground">Terms</a><span>© {new Date().getFullYear()} {brand}</span></p>
+          <p className="flex flex-wrap gap-x-6 gap-y-2"><a href="#" className="hover:text-foreground">Privacy</a><a href="#" className="hover:text-foreground">Terms</a><span>© {year} {brand}</span></p>
         </div>
       </div>
     </footer>
