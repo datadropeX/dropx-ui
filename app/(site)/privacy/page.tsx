@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { C, DocHead, P, Reference, Section } from '@/components/site/Doc';
 import { CookieSettings } from '@/components/site/CookieNotice';
-import { GA_ID } from '@/lib/analytics';
 import { GITHUB_URL } from '@/lib/site';
 import { pageMeta } from '@/lib/seo';
 
@@ -26,15 +25,9 @@ export default function PrivacyPage() {
         </Section>
 
         <Section title="Visitor counts">
-          {GA_ID ? (
-            <>
-              <P>If you say yes, Google Analytics counts your visit. It sets two cookies, <C>_ga</C> and <C>_ga_*</C>, that last up to two years and tell a returning visitor from a new one.</P>
-              <P>It tells us which pages are opened, which component&apos;s code or install command is copied, which search result is opened, the country, and the kind of device. What you type in the search box is not sent. Ad features are off.</P>
-              <P>If you say no, or have not answered, nothing from Google loads.</P>
-            </>
-          ) : (
-            <P>Off. This site loads no analytics and sets no cookies.</P>
-          )}
+          <P>If you say yes, Google Analytics counts your visit. It sets two cookies, <C>_ga</C> and <C>_ga_*</C>, that last up to two years and tell a returning visitor from a new one.</P>
+          <P>It tells us which pages are opened, which component&apos;s code or install command is copied, which search result is opened, the country, and the kind of device. What you type in the search box is not sent. Ad features are off.</P>
+          <P>If you say no, or have not answered, nothing from Google loads.</P>
           <CookieSettings className="mt-5 h-10 rounded-lg border bg-card px-4 text-sm font-medium outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring" />
         </Section>
 

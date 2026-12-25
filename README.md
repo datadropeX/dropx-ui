@@ -49,14 +49,13 @@ The guide is at `/docs/ai/`. The text comes from `lib/markdown.ts`, `lib/api.ts`
 
 ## Visitor counts and cookies
 
-Google Analytics loads only when an ID is set and the visitor says yes in the cookie notice.
+Google Analytics loads only on `ui.datadropx.net`, and only when the visitor says yes in the cookie notice. Previews and copies of this repo are not counted.
 
-1. Make a Google Analytics 4 property and copy its ID, like `G-XXXXXXXXXX`.
-2. Put it in `NEXT_PUBLIC_GA_ID`: in `.env.local` on your computer, or under Environment Variables on Vercel. Then build or deploy again, because the ID is written into the pages at build time.
+Running your own copy? Set `NEXT_PUBLIC_GA_ID` to your own ID, then build again, because the ID is written into the pages at build time.
 
 Counted: page views, `copy` (kind: install, ai or code, and the item) and `search_open`. To see `kind` and `item` in reports, add them as custom dimensions in Google Analytics. Installs from a terminal never open a page, so they are not counted here. Count those from the host's request logs for `/r/*.json`.
 
-Without an ID, the live site shows no notice and sets no cookies. The code is in `lib/analytics.ts` and `components/site/CookieNotice.tsx`.
+The code is in `lib/analytics.ts` and `components/site/CookieNotice.tsx`.
 
 ## What is inside (v0.2)
 

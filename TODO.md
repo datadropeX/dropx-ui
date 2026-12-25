@@ -30,7 +30,7 @@ Work kept for later versions. Nothing here is started.
 
 ## Before going live
 
-- [ ] Google Analytics 4 ID in `NEXT_PUBLIC_GA_ID` (see README, "Visitor counts and cookies")
+- [x] Google Analytics 4 ID (see README, "Visitor counts and cookies")
 - [x] Sitemap, robots.txt and a share picture for links on Facebook, X and LinkedIn
 - [ ] Add the site to Google Search Console and send it `/sitemap.xml`
 - [ ] Count installs from the host's request logs for `/r/*.json`
