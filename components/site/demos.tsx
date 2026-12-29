@@ -102,7 +102,7 @@ function CardDemo() {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <p className="text-3xl font-semibold tracking-tight">৳ 4,82,300</p>
+        <p className="text-3xl font-semibold tracking-tight">$19,292</p>
         <div className="mt-4 flex h-16 items-end gap-1.5">
           {[38, 52, 44, 70, 58, 84, 66, 92, 74, 100].map((h, i) => (
             <span
@@ -136,7 +136,7 @@ function TiltCardDemo() {
       <TiltLayer depth={60} className="absolute bottom-5 left-5 right-5">
         <div className="rounded-xl bg-card p-4 shadow-dx-2">
           <p className="text-xs text-muted-foreground">Card ending 4821</p>
-          <p className="mt-1 text-xl font-semibold tracking-tight">৳ 24,500</p>
+          <p className="mt-1 text-xl font-semibold tracking-tight">$980</p>
         </div>
       </TiltLayer>
       <TiltLayer depth={90} className="absolute top-4 right-5">

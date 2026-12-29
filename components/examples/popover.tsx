@@ -22,7 +22,7 @@ export function PopoverVariants() {
           <PopoverTrigger asChild><Button variant="outline">{variant}</Button></PopoverTrigger>
           <PopoverContent variant={variant} sideOffset={14}>
             <PopoverTitle>Delivery fee</PopoverTitle>
-            <PopoverDescription>৳ 60 in Dhaka and ৳ 120 outside. Free over ৳ 1,000.</PopoverDescription>
+            <PopoverDescription>$2 in the city and $5 outside. Free over $40.</PopoverDescription>
           </PopoverContent>
         </Popover>
       ))}
@@ -50,17 +50,17 @@ export function PopoverTour() {
 /** Filter panel: Control open to close it when people press Apply. */
 export function PopoverFilter() {
   const [open, setOpen] = React.useState(false);
-  const [price, setPrice] = React.useState([1000]);
+  const [price, setPrice] = React.useState([40]);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="outline">Under ৳ {price[0]}</Button>
+        <Button variant="outline">Under ${price[0]}</Button>
       </PopoverTrigger>
       <PopoverContent>
         <div className="grid gap-5">
           <Label>Highest price</Label>
-          <Slider aria-label="Highest price" value={price} onValueChange={setPrice} max={2000} step={100} />
+          <Slider aria-label="Highest price" value={price} onValueChange={setPrice} max={80} step={4} />
           <Button size="sm" onClick={() => setOpen(false)}>Apply</Button>
         </div>
       </PopoverContent>

@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from '@/registry/dro
 export function AvatarNames() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-4">
-      {['Nusrat Jahan', 'Rafi Ahmed', 'Tania Akter', 'Imran Hossain', 'Mitu Das'].map((name) => (
+      {['Nora Jensen', 'Ravi Anand', 'Tina Alvarez', 'Ivan Horvat', 'Maya Dunn'].map((name) => (
         <Avatar key={name} size="lg"><AvatarFallback name={name} /></Avatar>
       ))}
     </div>
@@ -17,9 +17,9 @@ export function AvatarNames() {
 export function AvatarRings() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-7">
-      <Avatar size="xl" ring="beam"><AvatarFallback name="Nusrat Jahan" /></Avatar>
-      <Avatar size="xl" ring="brand"><AvatarFallback name="Rafi Ahmed" /></Avatar>
-      <Avatar size="xl" shape="square"><AvatarFallback name="Dhaka Honey" /></Avatar>
+      <Avatar size="xl" ring="beam"><AvatarFallback name="Nora Jensen" /></Avatar>
+      <Avatar size="xl" ring="brand"><AvatarFallback name="Ravi Anand" /></Avatar>
+      <Avatar size="xl" shape="square"><AvatarFallback name="Dale Honey" /></Avatar>
       <Avatar size="2xl" shape="square" ring="brand"><AvatarFallback name="Tania Store" /></Avatar>
     </div>
   );
@@ -34,7 +34,7 @@ export function AvatarPhoto() {
         <AvatarFallback>DX</AvatarFallback>
       </Avatar>
       <Avatar size="lg">
-        <AvatarImage src="/missing.jpg" alt="Nusrat Jahan" />
+        <AvatarImage src="/missing.jpg" alt="Nora Jensen" />
         <AvatarFallback>NJ</AvatarFallback>
       </Avatar>
     </div>

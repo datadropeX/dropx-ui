@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { motion } from 'motion/react';
-import { Fullscreen } from 'dropx-icons/react';
+import { Fullscreen, Refresh } from 'dropx-icons/react';
 import { cn } from '@/registry/dropx/lib/utils';
 
 const sizes = [
@@ -63,6 +63,9 @@ export function BlockFrame({ name, title, minHeight = 520 }: { name: string; tit
             </button>
           ))}
         </div>
+        <button type="button" onClick={() => ref.current?.contentWindow?.location.reload()} className="grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={`Play ${title} again`}>
+          <Refresh size={16} />
+        </button>
         <a href={src} target="_blank" rel="noreferrer" className="grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={`Open ${title} full screen`}>
           <Fullscreen size={16} />
         </a>

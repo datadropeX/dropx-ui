@@ -2,9 +2,11 @@
 
 import * as React from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Bank, CashOnDelivery, Check, CloudUpload, FileSheet, Link, MobilePayment, TakaSign } from 'dropx-icons/react';
+import { ArrowRight, Bank, CashOnDelivery, Check, CloudUpload, FileSheet, Link, MobilePayment } from 'dropx-icons/react';
 import { Button } from '@/registry/dropx/ui/button';
 import { Switch } from '@/registry/dropx/ui/switch';
+import { TextReveal } from '@/registry/dropx/ui/text-reveal';
+import { Enter } from '@/registry/dropx/ui/enter';
 import { cn } from '@/registry/dropx/lib/utils';
 
 type Step = { title: string; text: string; time: string; screen: React.ReactNode };
@@ -29,7 +31,7 @@ const defaultSteps: Step[] = [
     time: '5 minutes',
     screen: (
       <ul className="divide-y">
-        {([[MobilePayment, 'bKash and Nagad', true], [CashOnDelivery, 'Cash on delivery', true], [Bank, 'Bank transfer', false]] as const).map(([Icon, label, on]) => (
+        {([[MobilePayment, 'Cards and wallets', true], [CashOnDelivery, 'Cash on delivery', true], [Bank, 'Bank transfer', false]] as const).map(([Icon, label, on]) => (
           <li key={label}><label className="flex items-center gap-3 py-3.5 font-medium"><Icon size={20} /><span className="flex-1">{label}</span><Switch size="sm" variant="mono" defaultChecked={on} /></label></li>
         ))}
       </ul>
@@ -42,7 +44,7 @@ const defaultSteps: Step[] = [
     screen: (
       <div className="grid gap-3">
         <p className="flex items-center gap-2.5 rounded-xl bg-muted px-3.5 py-3 font-medium"><Link size={17} /> shopfront.shop/tara-home</p>
-        <p className="flex items-center justify-between rounded-xl border px-3.5 py-3"><span>Your first order</span><span className="font-semibold"><TakaSign className="mx-[-0.1em] inline size-[1.1em] align-[-0.2em]" strokeWidth={2} />1,850</span></p>
+        <p className="flex items-center justify-between rounded-xl border px-3.5 py-3"><span>Your first order</span><span className="font-semibold">$74</span></p>
       </div>
     ),
   },
@@ -54,23 +56,23 @@ export function HowItWorks({ className, title = 'Open tonight, sell tomorrow', t
     <section className={cn('bg-background px-6 py-20 sm:py-24', className)}>
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.75fr] lg:gap-16">
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
-          <p className="mt-3 max-w-sm text-lg text-muted-foreground">{text}</p>
+          <TextReveal as="h2" variant="mask" className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</TextReveal>
+          <Enter as="p" delay={0.15} className="mt-3 max-w-sm text-lg text-muted-foreground">{text}</Enter>
           <Button className="mt-6" size="lg" onClick={onStart}>Open your shop <ArrowRight /></Button>
         </div>
         <ol>
           {steps.map((step, i) => (
             <li key={step.title} className="relative grid grid-cols-[2.25rem_1fr] gap-x-5 pb-12 last:pb-0">
-              {i < steps.length - 1 && <span aria-hidden className="absolute top-11 bottom-2 left-[17px] w-px bg-border" />}
-              <span className="grid size-9 place-items-center rounded-full border text-sm font-semibold tabular-nums">{i + 1}</span>
-              <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45, ease: [0.2, 0.9, 0.3, 1] }} className="grid gap-x-8 gap-y-5 sm:grid-cols-[1fr_1.15fr]">
-                <div className="pt-1">
+              {i < steps.length - 1 && <span aria-hidden className="absolute top-11 bottom-2 left-[17px] w-0.5 bg-border"><motion.span className="block h-full origin-top bg-foreground" initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.9, delay: 0.35, ease: [0.4, 0, 0.2, 1] }} /></span>}
+              <Enter as="span" from="pop" delay={0.1} className="grid size-9 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground tabular-nums">{i + 1}</Enter>
+              <div className="grid gap-x-8 gap-y-5 sm:grid-cols-[1fr_1.15fr]">
+                <Enter from="left" className="pt-1">
                   <h3 className="text-lg font-semibold tracking-tight">{step.title}</h3>
                   <p className="mt-1.5 leading-relaxed text-muted-foreground">{step.text}</p>
                   <p className="mt-3 text-sm font-medium">{step.time}</p>
-                </div>
-                <div className="rounded-2xl border bg-card p-4 text-sm">{step.screen}</div>
-              </motion.div>
+                </Enter>
+                <Enter from="depth" delay={0.12} className="rounded-2xl border bg-card p-4 text-sm">{step.screen}</Enter>
+              </div>
             </li>
           ))}
         </ol>

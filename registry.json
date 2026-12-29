@@ -137,7 +137,7 @@
       "type": "registry:ui",
       "title": "Rolling Number",
       "category": "Motion",
-      "description": "A number whose digits roll to the new value, in any currency, in English or Bangla digits.",
+      "description": "A number whose digits roll to the new value, in any currency and any digits.",
       "dependencies": [
         "motion"
       ],
@@ -540,13 +540,61 @@
       "type": "registry:ui",
       "title": "Text Reveal",
       "category": "Effects",
-      "description": "Text that arrives word by word or letter by letter, on load, on view or with the scroll. Safe for Bangla.",
+      "description": "Text that arrives word by word or letter by letter, on load, on view or with the scroll. Safe for joined scripts.",
       "dependencies": [
         "motion"
       ],
       "files": [
         {
           "path": "registry/dropx/ui/text-reveal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "enter",
+      "type": "registry:ui",
+      "title": "Enter",
+      "category": "Effects",
+      "description": "Brings any element in when it scrolls into view: from below, a side, tipped up from depth, uncovered or popped. Siblings follow one another.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/enter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mesh-gradient",
+      "type": "registry:ui",
+      "title": "Mesh Gradient",
+      "category": "Effects",
+      "description": "Soft colours that drift into each other behind your content. Four palettes for light and dark, or your own colours.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/mesh-gradient.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shader-canvas",
+      "type": "registry:ui",
+      "title": "Shader Canvas",
+      "category": "Effects",
+      "description": "Runs a small WebGL shader over a photo or on its own: water, steam, stars. It rests off screen.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/shader-canvas.tsx",
           "type": "registry:ui"
         }
       ]
@@ -580,6 +628,22 @@
       "files": [
         {
           "path": "registry/dropx/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-nav",
+      "type": "registry:ui",
+      "title": "Glass Nav",
+      "category": "Navigation",
+      "description": "A site header that floats over the page as glass, with a menu that opens on phones.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/ui/glass-nav.tsx",
           "type": "registry:ui"
         }
       ]
@@ -692,6 +756,204 @@
         {
           "path": "registry/dropx/ui/sheet.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hero-beauty",
+      "type": "registry:block",
+      "title": "Beauty hero",
+      "category": "Photo and motion",
+      "description": "The name stands behind a portrait, and a ring marks the treatment you pick.",
+      "dependencies": [
+        "dropx-icons",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/hero-beauty.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-beauty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-observatory",
+      "type": "registry:block",
+      "title": "Star trails hero",
+      "category": "Photo and motion",
+      "description": "Drag the exposure and the stars in a real photo draw trails around the pole.",
+      "dependencies": [
+        "dropx-icons",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/hero-observatory.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-observatory.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-serum",
+      "type": "registry:block",
+      "title": "Serum hero",
+      "category": "Photo and motion",
+      "description": "A bottle on a stone in real water. It grows with the size you pick, and the water ripples where you tap.",
+      "dependencies": [
+        "dropx-icons",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/hero-serum.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-serum.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-spa",
+      "type": "registry:block",
+      "title": "Hot spring hero",
+      "category": "Photo and motion",
+      "description": "Moving water, live steam and a booking bar. It can lead three slow breaths, and the steam follows.",
+      "dependencies": [
+        "dropx-icons",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/hero-spa.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-spa.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-dental",
+      "type": "registry:block",
+      "title": "Dental hero",
+      "category": "Photo and motion",
+      "description": "Drag through a stack of clear aligner trays and see which weeks each one covers.",
+      "dependencies": [
+        "dropx-icons",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/hero-dental.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-dental.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-planet",
+      "type": "registry:block",
+      "title": "Planet hero",
+      "category": "Photo and motion",
+      "description": "A sky drawn live. Ice, dust and a small moon circle a ringed planet above a night picker.",
+      "dependencies": [
+        "dropx-icons",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/hero-planet.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-planet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-harbor",
+      "type": "registry:block",
+      "title": "Harbor hero",
+      "category": "Photo and motion",
+      "description": "A booking board over a photo whose water moves and whose boat rocks.",
+      "dependencies": [
+        "dropx-icons",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/hero-harbor.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-harbor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-fabric",
+      "type": "registry:block",
+      "title": "Fabric hero",
+      "category": "Photo and motion",
+      "description": "A shop header with a picture menu, a name as wide as the page and five photos that open as you point.",
+      "dependencies": [
+        "dropx-icons",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/hero-fabric.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-fabric.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shop-bento",
+      "type": "registry:block",
+      "title": "Shop day bento",
+      "category": "Photo and motion",
+      "description": "Five live tiles: a rider on the road, a chat, the shelves, the sales and the opening hours.",
+      "dependencies": [
+        "dropx-icons",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/shop-bento.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/shop-bento.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing-membership",
+      "type": "registry:block",
+      "title": "Membership plans",
+      "category": "Photo and motion",
+      "description": "Each plan has its own photo. The cloth changes and the price rolls as you choose.",
+      "dependencies": [
+        "dropx-icons",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/pricing-membership.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pricing-membership.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer-hills",
+      "type": "registry:block",
+      "title": "Hillside footer",
+      "category": "Photo and motion",
+      "description": "A name that stands behind real tea hills at night, with links and a sign-up form.",
+      "dependencies": [
+        "dropx-icons",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/footer-hills.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/footer-hills.tsx"
         }
       ]
     },

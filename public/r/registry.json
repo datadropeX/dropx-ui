@@ -63,7 +63,7 @@
       "name": "rolling-number",
       "type": "registry:ui",
       "title": "Rolling Number",
-      "description": "A number whose digits roll to the new value, in any currency, in English or Bangla digits.",
+      "description": "A number whose digits roll to the new value, in any currency and any digits.",
       "category": "Motion"
     },
     {
@@ -245,7 +245,28 @@
       "name": "text-reveal",
       "type": "registry:ui",
       "title": "Text Reveal",
-      "description": "Text that arrives word by word or letter by letter, on load, on view or with the scroll. Safe for Bangla.",
+      "description": "Text that arrives word by word or letter by letter, on load, on view or with the scroll. Safe for joined scripts.",
+      "category": "Effects"
+    },
+    {
+      "name": "enter",
+      "type": "registry:ui",
+      "title": "Enter",
+      "description": "Brings any element in when it scrolls into view: from below, a side, tipped up from depth, uncovered or popped. Siblings follow one another.",
+      "category": "Effects"
+    },
+    {
+      "name": "mesh-gradient",
+      "type": "registry:ui",
+      "title": "Mesh Gradient",
+      "description": "Soft colours that drift into each other behind your content. Four palettes for light and dark, or your own colours.",
+      "category": "Effects"
+    },
+    {
+      "name": "shader-canvas",
+      "type": "registry:ui",
+      "title": "Shader Canvas",
+      "description": "Runs a small WebGL shader over a photo or on its own: water, steam, stars. It rests off screen.",
       "category": "Effects"
     },
     {
@@ -260,6 +281,13 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Tabs with a marker that glides to the active one, as a pill, line, keys or a vertical list.",
+      "category": "Navigation"
+    },
+    {
+      "name": "glass-nav",
+      "type": "registry:ui",
+      "title": "Glass Nav",
+      "description": "A site header that floats over the page as glass, with a menu that opens on phones.",
       "category": "Navigation"
     },
     {
@@ -310,6 +338,83 @@
       "title": "Sheet",
       "description": "A panel that slides in from any side, like a cart drawer, floating, flush or glass.",
       "category": "Overlays"
+    },
+    {
+      "name": "hero-beauty",
+      "type": "registry:block",
+      "title": "Beauty hero",
+      "description": "The name stands behind a portrait, and a ring marks the treatment you pick.",
+      "category": "Photo and motion"
+    },
+    {
+      "name": "hero-observatory",
+      "type": "registry:block",
+      "title": "Star trails hero",
+      "description": "Drag the exposure and the stars in a real photo draw trails around the pole.",
+      "category": "Photo and motion"
+    },
+    {
+      "name": "hero-serum",
+      "type": "registry:block",
+      "title": "Serum hero",
+      "description": "A bottle on a stone in real water. It grows with the size you pick, and the water ripples where you tap.",
+      "category": "Photo and motion"
+    },
+    {
+      "name": "hero-spa",
+      "type": "registry:block",
+      "title": "Hot spring hero",
+      "description": "Moving water, live steam and a booking bar. It can lead three slow breaths, and the steam follows.",
+      "category": "Photo and motion"
+    },
+    {
+      "name": "hero-dental",
+      "type": "registry:block",
+      "title": "Dental hero",
+      "description": "Drag through a stack of clear aligner trays and see which weeks each one covers.",
+      "category": "Photo and motion"
+    },
+    {
+      "name": "hero-planet",
+      "type": "registry:block",
+      "title": "Planet hero",
+      "description": "A sky drawn live. Ice, dust and a small moon circle a ringed planet above a night picker.",
+      "category": "Photo and motion"
+    },
+    {
+      "name": "hero-harbor",
+      "type": "registry:block",
+      "title": "Harbor hero",
+      "description": "A booking board over a photo whose water moves and whose boat rocks.",
+      "category": "Photo and motion"
+    },
+    {
+      "name": "hero-fabric",
+      "type": "registry:block",
+      "title": "Fabric hero",
+      "description": "A shop header with a picture menu, a name as wide as the page and five photos that open as you point.",
+      "category": "Photo and motion"
+    },
+    {
+      "name": "shop-bento",
+      "type": "registry:block",
+      "title": "Shop day bento",
+      "description": "Five live tiles: a rider on the road, a chat, the shelves, the sales and the opening hours.",
+      "category": "Photo and motion"
+    },
+    {
+      "name": "pricing-membership",
+      "type": "registry:block",
+      "title": "Membership plans",
+      "description": "Each plan has its own photo. The cloth changes and the price rolls as you choose.",
+      "category": "Photo and motion"
+    },
+    {
+      "name": "footer-hills",
+      "type": "registry:block",
+      "title": "Hillside footer",
+      "description": "A name that stands behind real tea hills at night, with links and a sign-up form.",
+      "category": "Photo and motion"
     },
     {
       "name": "navbar-menu",

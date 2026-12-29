@@ -51,7 +51,7 @@ function Dock({ variant = 'glass', items = 'tile', size = 44, magnify = 1.6, dis
       <div
         data-slot="dock"
         role="group"
-        className={cn('flex w-fit items-end gap-2 rounded-[20px] p-2', vertical && 'flex-col items-start', bars[variant], className)}
+        className={cn('flex w-fit items-end gap-2 rounded-xl p-2', vertical && 'flex-col items-start', bars[variant], className)}
         style={{ [vertical ? 'width' : 'height']: thickness, ...style }}
         onPointerMove={(event) => {
           onPointerMove?.(event);

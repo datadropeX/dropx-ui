@@ -115,8 +115,8 @@ export function TabsDisabled() {
         <TabsTrigger value="year">Yearly</TabsTrigger>
         <TabsTrigger value="custom" disabled>Custom</TabsTrigger>
       </TabsList>
-      <TabsContent value="month" className="text-center text-sm text-muted-foreground">৳ 1,242 each month</TabsContent>
-      <TabsContent value="year" className="text-center text-sm text-muted-foreground">৳ 11,920 once a year</TabsContent>
+      <TabsContent value="month" className="text-center text-sm text-muted-foreground">$24 each month</TabsContent>
+      <TabsContent value="year" className="text-center text-sm text-muted-foreground">$288 once a year</TabsContent>
     </Tabs>
   );
 }

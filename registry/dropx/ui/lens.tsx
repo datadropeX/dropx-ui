@@ -91,7 +91,7 @@ function Lens({ zoom = 2, size = 170, variant = 'glass', shape = 'circle', posit
           </motion.div>
           <motion.div
             aria-hidden
-            className={cn('pointer-events-none absolute z-10 -translate-1/2', shape === 'circle' ? 'rounded-full' : 'rounded-[24px]', rims[variant], lensClassName)}
+            className={cn('pointer-events-none absolute z-10 -translate-1/2', shape === 'circle' ? 'rounded-full' : 'rounded-2xl', rims[variant], lensClassName)}
             style={{ left: x, top: y, width, height: width, opacity }}
           />
         </>

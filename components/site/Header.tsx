@@ -11,7 +11,7 @@ import { GITHUB_URL, ICONS_URL } from '@/lib/site';
 export function Header() {
   return (
     <header className="site-header sticky top-0 z-40 pt-3 pb-2 sm:pt-4">
-      <div className="wrap flex h-[68px] items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] rounded-[22px] border border-border/80 bg-background/85 px-3 shadow-[0_4px_24px_-8px_rgb(0_0_0/0.12)] backdrop-blur-2xl sm:px-4 dark:shadow-[0_8px_32px_-12px_rgb(0_0_0/0.7)]">
+      <div className="wrap flex h-[68px] items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] rounded-2xl border border-border/80 bg-background/85 px-3 shadow-[0_4px_24px_-8px_rgb(0_0_0/0.12)] backdrop-blur-2xl sm:px-4 dark:shadow-[0_8px_32px_-12px_rgb(0_0_0/0.7)]">
         <div className="flex min-w-0 items-center gap-4">
           <Link href="/" className="brand group flex shrink-0 items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <span className="grid size-10 place-items-center rounded-xl border bg-card shadow-dx-1 transition-colors group-hover:bg-accent group-hover:text-brand">

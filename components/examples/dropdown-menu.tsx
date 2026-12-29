@@ -67,7 +67,7 @@ export function DropdownMenuAccount() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">Nusrat Jahan</Button>
+        <Button variant="outline">Nora Jensen</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuLabel>nusrat@shop.com</DropdownMenuLabel>

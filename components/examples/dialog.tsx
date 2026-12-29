@@ -70,7 +70,7 @@ export function DialogSizes() {
 /** With a form: Control open yourself, so the dialog closes only after the save works. */
 export function DialogForm() {
   const [open, setOpen] = React.useState(false);
-  const [name, setName] = React.useState('Nusrat Jahan');
+  const [name, setName] = React.useState('Nora Jensen');
 
   return (
     <div className="grid justify-items-center gap-3">

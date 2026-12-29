@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { AiChat, AiSparkle, ArrowRight, Bag, Cart, Code, DeliveryTruck, Heart, Notification, TakaSign } from 'dropx-icons/react';
+import { AiChat, AiSparkle, ArrowRight, Bag, Cart, Code, DeliveryTruck, Heart, Notification, Wallet } from 'dropx-icons/react';
 import { Badge } from '@/registry/dropx/ui/badge';
 import { Button } from '@/registry/dropx/ui/button';
 import { Switch } from '@/registry/dropx/ui/switch';
@@ -18,7 +18,7 @@ export default function DocsPage() {
     { name: 'Theme', text: 'Colours, shadows, corners and motion. Install it once and everything follows.', href: '/docs/theming/', picture: <div className="flex">{['bg-brand', 'bg-brand-2', 'bg-foreground', 'bg-accent', 'bg-success'].map((colour) => <span key={colour} className={`-ml-2 size-11 rounded-full border-2 border-card first:ml-0 ${colour}`} />)}</div> },
     { name: `${getItems().length} components`, text: 'Buttons, fields, menus and more. They land in components/ui.', href: '/components/', picture: <div className="flex items-center gap-3"><Button asChild variant="brand" size="sm"><span>Save</span></Button><Badge variant="success" dot="pulse">Live</Badge><Switch defaultChecked tabIndex={-1} aria-label="Example switch" /></div> },
     { name: `${getBlocks().length} blocks`, text: 'Whole sections: checkout, dashboard, invoice. They land in components/blocks.', href: '/blocks/', picture: <div className="grid w-44 gap-1.5 rounded-lg border bg-card p-2"><span className="h-2 w-16 rounded bg-foreground/70" /><span className="grid grid-cols-3 gap-1.5">{[0, 1, 2].map((i) => <span key={i} className="h-9 rounded bg-muted" />)}</span><span className="h-3 w-12 rounded bg-brand" /></div> },
-    { name: 'DropX Icons', text: '500 icons in the same style. They install by themselves.', href: '/docs/icons/', picture: <div className="flex gap-4">{[Cart, Bag, DeliveryTruck, TakaSign, Heart, Notification].map((Icon, i) => <Icon key={i} size={24} />)}</div> },
+    { name: 'DropX Icons', text: '500 icons in the same style. They install by themselves.', href: '/docs/icons/', picture: <div className="flex gap-4">{[Cart, Bag, DeliveryTruck, Wallet, Heart, Notification].map((Icon, i) => <Icon key={i} size={24} />)}</div> },
   ];
   return (
     <>
@@ -64,7 +64,7 @@ export default function DocsPage() {
           rows={[
             ['A whole part of a page', <Link key="1" href="/blocks/" className="font-medium text-brand">A block</Link>, 'Checkout, pricing, order list, invoice'],
             ['One thing inside a page', <Link key="2" href="/components/" className="font-medium text-brand">A component</Link>, 'Button, dialog, date field, switch'],
-            ['A picture that explains', <Link key="3" href="/docs/icons/" className="font-medium text-brand">An icon</Link>, 'Cart, delivery truck, taka sign'],
+            ['A picture that explains', <Link key="3" href="/docs/icons/" className="font-medium text-brand">An icon</Link>, 'Cart, delivery truck, wallet'],
             ['Your own colours', <Link key="4" href="/docs/theming/" className="font-medium text-brand">The theme</Link>, 'One change in globals.css'],
           ]}
         />

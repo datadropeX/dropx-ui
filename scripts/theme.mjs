@@ -3,7 +3,7 @@
 // The --dx-* tokens add the depth system: layered shadows with a light top lip.
 
 export const light = {
-  radius: '0.875rem',
+  radius: '0.625rem',
   background: '#ffffff',
   foreground: '#0d0e11',
   card: '#ffffff',
@@ -47,7 +47,7 @@ export const light = {
   'dx-shadow-key-pressed':
     'inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 rgb(0 0 0 / 0.4), 0 1px 1px rgb(13 14 17 / 0.2), 0 2px 6px -4px rgb(13 14 17 / 0.4)',
   'dx-shadow-brand':
-    'inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -2px 0 rgb(0 0 0 / 0.16), 0 1px 2px color-mix(in oklab, var(--brand) 45%, transparent), 0 8px 20px -8px color-mix(in oklab, var(--brand) 75%, transparent)',
+    'inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -2px 0 rgb(0 0 0 / 0.16), 0 1px 2px rgb(13 14 17 / 0.2), 0 6px 14px -8px rgb(13 14 17 / 0.4)',
 };
 
 export const dark = {
@@ -93,7 +93,7 @@ export const dark = {
   'dx-shadow-key-pressed':
     'inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 0 0 rgb(13 14 17 / 0.18), 0 1px 1px rgb(0 0 0 / 0.4), 0 2px 6px -4px rgb(0 0 0 / 0.6)',
   'dx-shadow-brand':
-    'inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -2px 0 rgb(0 0 0 / 0.22), 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px -8px color-mix(in oklab, var(--brand) 70%, transparent)',
+    'inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -2px 0 rgb(0 0 0 / 0.22), 0 1px 2px rgb(0 0 0 / 0.5), 0 6px 14px -8px rgb(0 0 0 / 0.7)',
 };
 
 const colorNames = Object.keys(light).filter((k) => k !== 'radius' && !k.startsWith('dx-'));
@@ -101,11 +101,12 @@ const colorNames = Object.keys(light).filter((k) => k !== 'radius' && !k.startsW
 // Maps tokens to Tailwind (v4 @theme inline).
 export const theme = {
   ...Object.fromEntries(colorNames.map((k) => [`color-${k}`, `var(--${k})`])),
-  'radius-sm': 'calc(var(--radius) - 6px)',
+  'radius-sm': 'calc(var(--radius) - 5px)',
   'radius-md': 'calc(var(--radius) - 3px)',
   'radius-lg': 'var(--radius)',
-  'radius-xl': 'calc(var(--radius) + 4px)',
-  'radius-2xl': 'calc(var(--radius) + 10px)',
+  'radius-xl': 'calc(var(--radius) + 2px)',
+  'radius-2xl': 'calc(var(--radius) + 4px)',
+  'radius-3xl': 'calc(var(--radius) + 6px)',
   'shadow-dx-1': 'var(--dx-shadow-1)',
   'shadow-dx-2': 'var(--dx-shadow-2)',
   'shadow-dx-3': 'var(--dx-shadow-3)',

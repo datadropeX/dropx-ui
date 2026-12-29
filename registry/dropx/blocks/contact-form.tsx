@@ -8,6 +8,8 @@ import { Input } from '@/registry/dropx/ui/input';
 import { Label } from '@/registry/dropx/ui/label';
 import { RadioChip, RadioGroup } from '@/registry/dropx/ui/radio-group';
 import { Textarea } from '@/registry/dropx/ui/textarea';
+import { TextReveal } from '@/registry/dropx/ui/text-reveal';
+import { Enter } from '@/registry/dropx/ui/enter';
 import { cn } from '@/registry/dropx/lib/utils';
 
 type Message = { name: string; phone: string; topic: string; message: string };
@@ -23,9 +25,9 @@ type ContactFormProps = {
 };
 
 const defaultDetails = [
-  { label: 'Call or WhatsApp', value: '09 612 000 000', icon: Phone },
-  { label: 'Visit', value: 'House 12, Road 5, Dhanmondi, Dhaka', icon: StoreLocator },
-  { label: 'Open', value: 'Saturday to Thursday, 10 AM to 7 PM', icon: Clock },
+  { label: 'Call or WhatsApp', value: '020 7946 0123', icon: Phone },
+  { label: 'Visit', value: '12 Mill Road, Shoreditch, London', icon: StoreLocator },
+  { label: 'Open', value: 'Monday to Saturday, 10 AM to 7 PM', icon: Clock },
 ];
 
 const wait = () => new Promise((done) => setTimeout(done, 1200));
@@ -40,7 +42,7 @@ export function ContactForm({ className, title = 'Tell us what you need', text =
     const data = Object.fromEntries(new FormData(form.current!)) as Message;
     const found: typeof errors = {};
     if (!data.name.trim()) found.name = 'Enter your name';
-    if (data.phone.replace(/\D/g, '').length < 11) found.phone = 'Enter 11 digits, like 01712 345678';
+    if (data.phone.replace(/\D/g, '').length < 11) found.phone = 'Enter 11 digits, like 020 7946 0142';
     if (data.message.trim().length < 10) found.message = 'Write one sentence, so we call the right person';
     setErrors(found);
     const first = Object.keys(found)[0];
@@ -59,20 +61,20 @@ export function ContactForm({ className, title = 'Tell us what you need', text =
     <section className={cn('bg-background px-6 py-20 sm:py-24', className)}>
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
         <div>
-          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
-          <p className="mt-3 max-w-sm text-lg text-muted-foreground">{text}</p>
+          <TextReveal as="h2" variant="mask" className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</TextReveal>
+          <Enter as="p" delay={0.15} className="mt-3 max-w-sm text-lg text-muted-foreground">{text}</Enter>
           <dl className="mt-10 grid gap-6">
-            {details.map(({ label, value, icon: Icon }) => (
-              <div key={label} className="grid grid-cols-[2.75rem_1fr] items-center gap-x-4">
+            {details.map(({ label, value, icon: Icon }, i) => (
+              <Enter key={label} from="left" index={i} stagger={0.12} delay={0.2} className="grid grid-cols-[2.75rem_1fr] items-center gap-x-4">
                 <span className="row-span-2 grid size-11 place-items-center rounded-xl border bg-card"><Icon size={21} /></span>
                 <dt className="text-sm text-muted-foreground">{label}</dt>
                 <dd className="font-medium">{value}</dd>
-              </div>
+              </Enter>
             ))}
           </dl>
         </div>
 
-        <div className="rounded-3xl border bg-card p-6 sm:p-8">
+        <Enter from="depth" className="rounded-3xl border bg-card p-6 sm:p-8">
           {sent ? (
             <div role="status" className="grid h-full min-h-96 place-content-center justify-items-center text-center">
               <span className="grid size-14 place-items-center rounded-2xl bg-success/12 text-success"><MailOpen size={28} /></span>
@@ -84,7 +86,7 @@ export function ContactForm({ className, title = 'Tell us what you need', text =
             <form ref={form} noValidate onSubmit={(event) => event.preventDefault()} className="grid gap-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="grid content-start gap-2"><Label htmlFor="contact-name">Name</Label><Input {...field('name')} autoComplete="name" />{error('name')}</div>
-                <div className="grid content-start gap-2"><Label htmlFor="contact-phone">Phone</Label><Input {...field('phone')} type="tel" autoComplete="tel" placeholder="01712 345678" />{error('phone')}</div>
+                <div className="grid content-start gap-2"><Label htmlFor="contact-phone">Phone</Label><Input {...field('phone')} type="tel" autoComplete="tel" placeholder="020 7946 0142" />{error('phone')}</div>
               </div>
               <div className="grid gap-2">
                 <p id="contact-topic" className="text-sm font-medium">What is it about?</p>
@@ -94,7 +96,7 @@ export function ContactForm({ className, title = 'Tell us what you need', text =
               <ActionButton size="lg" type="submit" action={send} pendingText="Sending" successText="Sent" errorText="Check the form" className="w-full"><Chat /> Send message</ActionButton>
             </form>
           )}
-        </div>
+        </Enter>
       </div>
     </section>
   );

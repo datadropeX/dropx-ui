@@ -33,6 +33,8 @@ export function getSource(item: Item) {
   return fs
     .readFileSync(path.join(process.cwd(), item.files[0].path), 'utf8')
     .replaceAll('@/registry/dropx/lib/utils', '@/lib/utils')
+    // The sample photos and fonts live on this site, so a copied block works at once.
+    .replace(/(?<=['("])\/media\//g, `${SITE_URL}/media/`)
     .replace(/@\/registry\/dropx\/ui\//g, '@/components/ui/')
     .replace(/@\/registry\/dropx\/blocks\//g, '@/components/blocks/');
 }
@@ -71,7 +73,7 @@ export const usage: Record<string, string> = {
     <CardTitle>Monthly revenue</CardTitle>
     <CardDescription>Orders paid in December</CardDescription>
   </CardHeader>
-  <CardContent>৳ 4,82,300</CardContent>
+  <CardContent>$19,292</CardContent>
 </Card>`,
   'motion-button': `import { MotionButton } from "@/components/ui/motion-button"
 
@@ -94,7 +96,7 @@ export const usage: Record<string, string> = {
   'slide-button': `import { SlideButton } from "@/components/ui/slide-button"
 
 <SlideButton onConfirm={() => pay(order)} doneText="Paid">
-  Slide to pay ৳ 3,220
+  Slide to pay $129
 </SlideButton>`,
   'motion-field': `import { MotionField } from "@/components/ui/motion-field"
 
@@ -116,7 +118,7 @@ export const usage: Record<string, string> = {
 />`,
   'rolling-number': `import { RollingNumber } from "@/components/ui/rolling-number"
 
-<RollingNumber value={total} prefix="৳ " tint />`,
+<RollingNumber value={total} prefix="$" tint />`,
   lens: `import { Lens } from "@/components/ui/lens"
 
 <Lens zoom={2}>
@@ -125,8 +127,8 @@ export const usage: Record<string, string> = {
   globe: `import { Globe } from "@/components/ui/globe"
 
 <Globe
-  aria-label="Globe with a parcel going from Dhaka to London"
-  markers={[{ lat: 23.8, lng: 90.4, label: "Dhaka" }]}
+  aria-label="Globe with a parcel going from London to New York"
+  markers={[{ lat: 51.5, lng: -0.12, label: "London" }]}
   arcs={[{ from: { lat: 23.8, lng: 90.4 }, to: { lat: 51.5, lng: -0.1 } }]}
 />`,
   'animated-beam': `import { Beam, BeamGroup, BeamNode } from "@/components/ui/animated-beam"
@@ -148,6 +150,37 @@ import { Dock, DockItem } from "@/components/ui/dock"
 <TextReveal as="h1" variant="blur" highlight="a weekend">
   Open your shop in a weekend.
 </TextReveal>`,
+  enter: `import { Enter } from "@/components/ui/enter"
+
+{products.map((product, i) => (
+  <Enter key={product.id} from="depth" index={i}>
+    <ProductCard {...product} />
+  </Enter>
+))}`,
+  'mesh-gradient': `import { MeshGradient } from "@/components/ui/mesh-gradient"
+
+<section className="relative isolate rounded-2xl p-16">
+  <MeshGradient palette="dawn" />
+  <h2>Open on every screen</h2>
+</section>`,
+  'shader-canvas': `import { ShaderCanvas } from "@/components/ui/shader-canvas"
+
+const ripple = \`void main() {
+  vec2 u = v + vec2(noise(vec2(v.x * 6., v.y * 40. - t)) - .5) * .02;
+  gl_FragColor = vec4(texture2D(s, u).rgb, 1.);
+}\`
+
+<div className="relative aspect-[3/2]">
+  <img src="/lake.jpg" alt="Lake" className="absolute inset-0 size-full" />
+  <ShaderCanvas image="/lake.jpg" fragment={ripple} />
+</div>`,
+  'glass-nav': `import { GlassNav } from "@/components/ui/glass-nav"
+
+<GlassNav
+  brand="Harbor"
+  links={[{ label: "Routes", href: "/routes" }, { label: "Boats", href: "/boats" }]}
+  action={{ label: "Sign in", href: "/sign-in" }}
+/>`,
   spotlight: `import { Spotlight } from "@/components/ui/spotlight"
 
 <Spotlight variant="grid" className="rounded-2xl border p-16">
@@ -199,15 +232,15 @@ import { Input } from "@/components/ui/input"
 </Tooltip>`,
   "label": "import { Label } from \"@/components/ui/label\"\n\n<Label htmlFor=\"email\">Email address</Label>\n<Input id=\"email\" />",
   "textarea": "import { Textarea } from \"@/components/ui/textarea\"\n\n<Textarea placeholder=\"Note for the rider\" maxLength={120} showCount />",
-  "select": "import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\n<Select defaultValue=\"dhaka\">\n  <SelectTrigger><SelectValue placeholder=\"Pick an area\" /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value=\"dhaka\">Dhaka city</SelectItem>\n    <SelectItem value=\"ctg\">Chattogram</SelectItem>\n  </SelectContent>\n</Select>",
-  "radio-group": "import { RadioGroup, RadioGroupItem, RadioCard } from \"@/components/ui/radio-group\"\n\n<RadioGroup defaultValue=\"express\">\n  <RadioCard value=\"standard\">Standard delivery</RadioCard>\n  <RadioCard value=\"express\">Express delivery</RadioCard>\n</RadioGroup>\n\n<RadioGroup defaultValue=\"cod\" className=\"flex gap-4\">\n  <Label><RadioGroupItem value=\"cod\" /> Cash on delivery</Label>\n  <Label><RadioGroupItem value=\"bkash\" /> bKash</Label>\n</RadioGroup>",
+  "select": "import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\n<Select defaultValue=\"london\">\n  <SelectTrigger><SelectValue placeholder=\"Pick an area\" /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value=\"london\">London</SelectItem>\n    <SelectItem value=\"ctg\">Manchester</SelectItem>\n  </SelectContent>\n</Select>",
+  "radio-group": "import { RadioGroup, RadioGroupItem, RadioCard } from \"@/components/ui/radio-group\"\n\n<RadioGroup defaultValue=\"express\">\n  <RadioCard value=\"standard\">Standard delivery</RadioCard>\n  <RadioCard value=\"express\">Express delivery</RadioCard>\n</RadioGroup>\n\n<RadioGroup defaultValue=\"cod\" className=\"flex gap-4\">\n  <Label><RadioGroupItem value=\"cod\" /> Cash on delivery</Label>\n  <Label><RadioGroupItem value=\"bkash\" /> Wallet</Label>\n</RadioGroup>",
   "slider": "import { Slider } from \"@/components/ui/slider\"\n\n<Slider defaultValue={[400, 1600]} max={2000} step={50} showValue format={(n) => `\u09f3 ${n}`} />",
   "number-input": "import { NumberInput } from \"@/components/ui/number-input\"\n\n<NumberInput defaultValue={2} min={1} max={10} onValueChange={setQty} />",
   "progress": "import { Progress } from \"@/components/ui/progress\"\n\n<Progress value={68} />\n<Progress size=\"sm\" /> {/* no value: loops */}",
   "skeleton": "import { Skeleton } from \"@/components/ui/skeleton\"\n\n<Skeleton className=\"size-12 rounded-full\" />\n<Skeleton className=\"h-4 w-48\" />",
   "alert": "import { Warning } from \"dropx-icons/react\"\nimport { Alert, AlertTitle, AlertDescription, AlertActions } from \"@/components/ui/alert\"\n\n<Alert variant=\"warning\">\n  <Warning />\n  <AlertTitle>Low stock</AlertTitle>\n  <AlertDescription>Only 3 jars of honey left.</AlertDescription>\n  <AlertActions><Button size=\"sm\" variant=\"outline\">Restock</Button></AlertActions>\n</Alert>",
   "toast": "import { Toaster, toast } from \"@/components/ui/toast\"\n\n// Once, near the root of your app:\n<Toaster />\n\n// Anywhere:\ntoast({ title: \"Added to cart\", variant: \"success\", action: { label: \"Undo\", onClick: undo } })\ntoast.error(\"Payment failed\", \"Try again\")",
-  "avatar": "import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from \"@/components/ui/avatar\"\n\n<Avatar size=\"lg\" status=\"online\">\n  <AvatarImage src=\"/nusrat.jpg\" alt=\"Nusrat\" />\n  <AvatarFallback>NJ</AvatarFallback>\n</Avatar>\n\n<AvatarGroup max={4}>{/* avatars */}</AvatarGroup>",
+  "avatar": "import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from \"@/components/ui/avatar\"\n\n<Avatar size=\"lg\" status=\"online\">\n  <AvatarImage src=\"/nora.jpg\" alt=\"Nora\" />\n  <AvatarFallback>NJ</AvatarFallback>\n</Avatar>\n\n<AvatarGroup max={4}>{/* avatars */}</AvatarGroup>",
   "kbd": "import { Kbd, KbdGroup } from \"@/components/ui/kbd\"\n\n<KbdGroup><Kbd>Ctrl</Kbd>+<Kbd>K</Kbd></KbdGroup>",
   "table": "import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from \"@/components/ui/table\"\n\n<Table>\n  <TableHeader>\n    <TableRow><TableHead>Order</TableHead><TableHead>Total</TableHead></TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>#1042</TableCell><TableCell>\u09f3 1,250</TableCell></TableRow>\n  </TableBody>\n</Table>",
   "separator": "import { Separator } from \"@/components/ui/separator\"\n\n<Separator />\n<Separator>or</Separator>\n<Separator orientation=\"vertical\" />",

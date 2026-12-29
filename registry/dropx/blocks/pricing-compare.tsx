@@ -1,9 +1,11 @@
 'use client';
 
 import * as React from 'react';
-import { Check, DeliveryTruck, Minus, OrderList, TakaSign, Team, type DropXIcon } from 'dropx-icons/react';
+import { Check, DeliveryTruck, Minus, OrderList, Team, type DropXIcon } from 'dropx-icons/react';
 import { Button } from '@/registry/dropx/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/registry/dropx/ui/tabs';
+import { TextReveal } from '@/registry/dropx/ui/text-reveal';
+import { Enter } from '@/registry/dropx/ui/enter';
 import { cn } from '@/registry/dropx/lib/utils';
 
 type Plan = { id: string; name: string; price: number };
@@ -13,7 +15,7 @@ type Group = { title: string; icon: DropXIcon; rows: Row[] };
 
 type PricingCompareProps = { className?: string; title?: string; plans?: Plan[]; groups?: Group[]; onChoose?: (plan: string) => void };
 
-const defaultPlans: Plan[] = [{ id: 'starter', name: 'Starter', price: 0 }, { id: 'growth', name: 'Growth', price: 1490 }, { id: 'scale', name: 'Scale', price: 3990 }];
+const defaultPlans: Plan[] = [{ id: 'starter', name: 'Starter', price: 0 }, { id: 'growth', name: 'Growth', price: 29 }, { id: 'scale', name: 'Scale', price: 79 }];
 
 const defaultGroups: Group[] = [
   { title: 'Selling', icon: OrderList, rows: [
@@ -36,7 +38,7 @@ const defaultGroups: Group[] = [
 
 function Value({ value }: { value: boolean | string }) {
   if (typeof value === 'string') return <span className="font-medium">{value}</span>;
-  return value ? <Check size={19} strokeWidth={2} title="Yes" className="inline" /> : <span className="text-muted-foreground/60"><Minus size={17} title="No" className="inline" /></span>;
+  return value ? <Enter as="span" from="pop" className="inline-block"><Check size={19} strokeWidth={2} title="Yes" className="inline" /></Enter> : <span className="text-muted-foreground/60"><Minus size={17} title="No" className="inline" /></span>;
 }
 
 /** Every plan against every feature. On phones it shows one plan at a time. */
@@ -46,7 +48,7 @@ export function PricingCompare({ className, title = 'Compare the plans', plans =
   return (
     <section className={cn('bg-background px-6 py-20', className)}>
       <div className="mx-auto max-w-6xl">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+        <TextReveal as="h2" variant="mask" className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</TextReveal>
         <Tabs value={shown} onValueChange={setShown} className="mt-6 md:hidden">
           <TabsList aria-label="Plan" className="w-full [&>*]:flex-1">{plans.map((plan) => <TabsTrigger key={plan.id} value={plan.id}>{plan.name}</TabsTrigger>)}</TabsList>
         </Tabs>
@@ -57,7 +59,7 @@ export function PricingCompare({ className, title = 'Compare the plans', plans =
               {plans.map((plan) => (
                 <th key={plan.id} scope="col" className={cn('py-5 align-bottom', only(plan.id))}>
                   <span className="block font-semibold">{plan.name}</span>
-                  <span className="mt-0.5 block text-sm font-normal text-muted-foreground tabular-nums">{plan.price ? <><TakaSign className="mx-[-0.1em] inline size-[1.1em] align-[-0.2em]" strokeWidth={2} />{plan.price.toLocaleString('en-IN')}</> : 'Free'}</span>
+                  <span className="mt-0.5 block text-sm font-normal text-muted-foreground tabular-nums">{plan.price ? <>${plan.price.toLocaleString('en-US')}</> : 'Free'}</span>
                 </th>
               ))}
             </tr>

@@ -34,12 +34,12 @@ export function TextRevealVariants() {
   );
 }
 
-/** By letter: Works for scripts with separate letters. Bangla keeps its words whole, so joined letters never break. */
+/** By letter: Works for scripts with separate letters. Hindi keeps its words whole, so joined letters never break. */
 export function TextRevealLetters() {
   return (
     <div className="grid gap-4 text-center text-3xl font-semibold">
       <TextReveal by="letter" repeat>Fresh from the farm</TextReveal>
-      <TextReveal by="letter" repeat lang="bn">খামার থেকে সোজা আপনার ঘরে</TextReveal>
+      <TextReveal by="letter" repeat lang="hi">खेत से सीधे आपके घर तक</TextReveal>
     </div>
   );
 }

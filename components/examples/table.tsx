@@ -32,9 +32,9 @@ export function TableLooks() {
             <TableRow><TableHead>Order</TableHead><TableHead>Customer</TableHead><TableHead className="text-right">Total</TableHead></TableRow>
           </TableHeader>
           <TableBody>
-            <TableRow><TableCell>#1042</TableCell><TableCell>Nusrat Jahan</TableCell><TableCell className="text-right tabular-nums">৳ 1,250</TableCell></TableRow>
-            <TableRow><TableCell>#1041</TableCell><TableCell>Rafi Ahmed</TableCell><TableCell className="text-right tabular-nums">৳ 640</TableCell></TableRow>
-            <TableRow><TableCell>#1040</TableCell><TableCell>Tania Akter</TableCell><TableCell className="text-right tabular-nums">৳ 2,180</TableCell></TableRow>
+            <TableRow><TableCell>#1042</TableCell><TableCell>Nora Jensen</TableCell><TableCell className="text-right tabular-nums">$50</TableCell></TableRow>
+            <TableRow><TableCell>#1041</TableCell><TableCell>Ravi Anand</TableCell><TableCell className="text-right tabular-nums">$26</TableCell></TableRow>
+            <TableRow><TableCell>#1040</TableCell><TableCell>Tina Alvarez</TableCell><TableCell className="text-right tabular-nums">$87</TableCell></TableRow>
           </TableBody>
         </Table>
       </div>
@@ -47,7 +47,7 @@ export function TableSorting() {
   const [direction, setDirection] = React.useState<'asc' | 'desc'>('desc');
   const stock = [
     { name: 'Organic honey', left: 42 },
-    { name: 'Mustard oil, 5 L', left: 7 },
+    { name: 'Olive oil, 5 L', left: 7 },
     { name: 'Black cumin', left: 118 },
     { name: 'Dates, 1 kg', left: 64 },
     { name: 'Puffed rice', left: 0 },
@@ -81,8 +81,8 @@ export function TableSorting() {
 /** With a total: Align money to the right and use tabular-nums so the digits line up. */
 export function TableWithTotal() {
   const items = [
-    { name: 'Organic honey', quantity: 2, price: 1250 },
-    { name: 'Mustard oil, 5 L', quantity: 1, price: 1180 },
+    { name: 'Organic honey', quantity: 2, price: 50 },
+    { name: 'Olive oil, 5 L', quantity: 1, price: 1180 },
     { name: 'Black cumin', quantity: 3, price: 540 },
   ];
   const total = items.reduce((sum, item) => sum + item.price, 0);
@@ -90,7 +90,7 @@ export function TableWithTotal() {
   return (
     <div className="w-full max-w-lg">
       <Table>
-        <TableCaption>Order #1042, paid with bKash</TableCaption>
+        <TableCaption>Order #1042, paid by card</TableCaption>
         <TableHeader>
           <TableRow>
             <TableHead>Item</TableHead>
@@ -103,14 +103,14 @@ export function TableWithTotal() {
             <TableRow key={item.name}>
               <TableCell className="font-medium">{item.name}</TableCell>
               <TableCell className="text-right tabular-nums">{item.quantity}</TableCell>
-              <TableCell className="text-right tabular-nums">৳ {item.price.toLocaleString('en-US')}</TableCell>
+              <TableCell className="text-right tabular-nums">${item.price.toLocaleString('en-US')}</TableCell>
             </TableRow>
           ))}
         </TableBody>
         <TableFooter>
           <TableRow>
             <TableCell colSpan={2}>Total</TableCell>
-            <TableCell className="text-right tabular-nums">৳ {total.toLocaleString('en-US')}</TableCell>
+            <TableCell className="text-right tabular-nums">${total.toLocaleString('en-US')}</TableCell>
           </TableRow>
         </TableFooter>
       </Table>

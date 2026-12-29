@@ -27,7 +27,7 @@ export function SheetSides() {
           <SheetContent side={side}>
             <SheetHeader>
               <SheetTitle>Order #1042</SheetTitle>
-              <SheetDescription>2 items, paid with bKash</SheetDescription>
+              <SheetDescription>2 items, paid by card</SheetDescription>
             </SheetHeader>
             <SheetBody className="pb-5 text-sm">The rider will call before delivery.</SheetBody>
           </SheetContent>

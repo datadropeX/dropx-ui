@@ -12,7 +12,7 @@ const tones = {
 };
 
 type SlideButtonProps = Omit<React.ComponentProps<'div'>, 'children'> & {
-  /** What sliding does, for example "Slide to pay ৳ 3,220". */
+  /** What sliding does, for example "Slide to pay $129". */
   children: React.ReactNode;
   /** Runs at the end of the track. Waits for a promise, and slides back if it throws. */
   onConfirm?: () => unknown;

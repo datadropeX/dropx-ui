@@ -39,12 +39,12 @@ export function CheckboxCards() {
       <CheckboxCard defaultChecked>
         <span className="font-semibold">Gift wrap</span>
         <span className="text-muted-foreground">Paper, ribbon and a card</span>
-        <span className="mt-2 font-semibold">৳ 80</span>
+        <span className="mt-2 font-semibold">$3</span>
       </CheckboxCard>
       <CheckboxCard>
         <span className="font-semibold">Insurance</span>
         <span className="text-muted-foreground">Money back if it breaks</span>
-        <span className="mt-2 font-semibold">৳ 45</span>
+        <span className="mt-2 font-semibold">$2</span>
       </CheckboxCard>
     </div>
   );

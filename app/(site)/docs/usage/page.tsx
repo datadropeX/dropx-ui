@@ -52,7 +52,7 @@ export default function UsagePage() {
       <Section title="Form fields">
         <P>Text fields take the normal HTML props. The richer ones report their value directly, so there is no event to unpack.</P>
         <Screen title="Try it"><FieldsDemo /></Screen>
-        <CodeBlock code={`const [area, setArea] = useState("dhaka")\nconst [quantity, setQuantity] = useState(1)\n\n<Label htmlFor="phone">Phone</Label>\n<Input id="phone" type="tel" name="phone" required />\n\n<Select value={area} onValueChange={setArea}>\n  <SelectTrigger><SelectValue placeholder="Pick an area" /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value="dhaka">Dhaka city</SelectItem>\n    <SelectItem value="ctg">Chattogram</SelectItem>\n  </SelectContent>\n</Select>\n\n<NumberInput value={quantity} onValueChange={setQuantity} min={1} max={10} />`} className={block} />
+        <CodeBlock code={`const [area, setArea] = useState("london")\nconst [quantity, setQuantity] = useState(1)\n\n<Label htmlFor="phone">Phone</Label>\n<Input id="phone" type="tel" name="phone" required />\n\n<Select value={area} onValueChange={setArea}>\n  <SelectTrigger><SelectValue placeholder="Pick an area" /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value="london">London</SelectItem>\n    <SelectItem value="ctg">Manchester</SelectItem>\n  </SelectContent>\n</Select>\n\n<NumberInput value={quantity} onValueChange={setQuantity} min={1} max={10} />`} className={block} />
       </Section>
 
       <Section title="Blocks">

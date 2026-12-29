@@ -5,7 +5,7 @@ import { SlideButton } from '@/registry/dropx/ui/slide-button';
 /** Slide to pay: onConfirm can return a promise. The knob spins until it is settled. */
 export function SlideButtonPay() {
   const pay = () => new Promise((resolve) => setTimeout(resolve, 1400));
-  return <SlideButton onConfirm={pay} doneText="Paid ৳ 3,220" resetAfter={2400}>Slide to pay ৳ 3,220</SlideButton>;
+  return <SlideButton onConfirm={pay} doneText="Paid $129" resetAfter={2400}>Slide to pay $129</SlideButton>;
 }
 
 /** Sent back: Throw, and the knob slides home while the track shakes. */

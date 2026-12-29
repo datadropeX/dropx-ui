@@ -53,7 +53,7 @@ export function InputWithLabel() {
   return (
     <div className="grid w-full max-w-xs gap-2">
       <Label htmlFor="shop-name">Shop name</Label>
-      <Input id="shop-name" placeholder="Nusrat's kitchen" aria-describedby="shop-name-help" />
+      <Input id="shop-name" placeholder="Nora's kitchen" aria-describedby="shop-name-help" />
       <p id="shop-name-help" className="text-sm text-muted-foreground">
         Customers see this on their receipt.
       </p>
@@ -103,7 +103,7 @@ export function InputAdornments() {
           )
         }
       />
-      <Input aria-label="Price" inputMode="decimal" defaultValue="625" startAdornment="৳" />
+      <Input aria-label="Price" inputMode="decimal" defaultValue="25" startAdornment="$" />
       <Input aria-label="Shop link" defaultValue="dropx.shop/nusrat" startAdornment={<LinkIcon />} readOnly />
     </div>
   );

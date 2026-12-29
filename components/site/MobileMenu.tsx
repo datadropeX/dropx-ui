@@ -21,7 +21,7 @@ export function MobileMenu({ githubUrl, iconsUrl }: { githubUrl: string; iconsUr
           <Menu />
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="w-[90vw] max-w-sm rounded-[24px]">
+      <SheetContent side="right" className="w-[90vw] max-w-sm rounded-2xl">
         <SheetHeader className="gap-4 p-6 pr-14">
           <div className="flex items-center gap-3">
             <span className="grid size-10 place-items-center rounded-xl border bg-card shadow-dx-1"><Logo size={24} animate={false} /></span>

@@ -29,7 +29,7 @@ export function AlertBanner() {
     <Alert look="banner" variant="brand" onDismiss={() => setOpen(false)}>
       <DeliveryTruck />
       <AlertTitle>Free delivery this week</AlertTitle>
-      <AlertDescription>On every order over ৳ 1,000.</AlertDescription>
+      <AlertDescription>On every order over $40.</AlertDescription>
     </Alert>
   );
 }
@@ -40,7 +40,7 @@ export function AlertVariants() {
     <div className="grid w-full max-w-md gap-3">
       <Alert>
         <DeliveryTruck />
-        <AlertTitle>Your parcel left Dhaka</AlertTitle>
+        <AlertTitle>Your parcel left London</AlertTitle>
       </Alert>
       <Alert variant="info">
         <Info />
@@ -67,7 +67,7 @@ export function AlertWithActions() {
   return (
     <Alert variant="destructive" className="max-w-md">
       <ErrorIcon />
-      <AlertTitle>bKash declined the payment</AlertTitle>
+      <AlertTitle>Your bank declined the payment</AlertTitle>
       <AlertDescription>No money was taken. Check your balance or pay another way.</AlertDescription>
       <AlertActions>
         <Button size="sm">Try again</Button>

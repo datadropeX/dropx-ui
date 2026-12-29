@@ -8,7 +8,7 @@ export function CodeInputCheck() {
   return (
     <div className="grid justify-items-center gap-4 text-center">
       <CodeInput aria-label="Code from the text message" group={3} size="lg" onComplete={check} />
-      <p className="text-sm text-muted-foreground">We sent 6 digits to 01XXX XXX 482</p>
+      <p className="text-sm text-muted-foreground">We sent 6 digits to •••• ••• 482</p>
     </div>
   );
 }

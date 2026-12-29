@@ -18,7 +18,7 @@ export function AccordionVariants() {
       <Accordion type="single" collapsible defaultValue="time" variant={variant}>
         <AccordionItem value="time">
           <AccordionTrigger>How long does delivery take?</AccordionTrigger>
-          <AccordionContent>One day in Dhaka, two to three days outside.</AccordionContent>
+          <AccordionContent>One day in the city, two to three days outside.</AccordionContent>
         </AccordionItem>
         <AccordionItem value="pay">
           <AccordionTrigger>Can I pay in cash?</AccordionTrigger>
@@ -43,7 +43,7 @@ export function AccordionIndicator() {
       </AccordionItem>
       <AccordionItem value="payment">
         <AccordionTrigger>Payment</AccordionTrigger>
-        <AccordionContent className="pl-7">bKash, Nagad, cards and cash on delivery.</AccordionContent>
+        <AccordionContent className="pl-7">Cards, wallets and cash on delivery.</AccordionContent>
       </AccordionItem>
     </Accordion>
   );
@@ -55,7 +55,7 @@ export function AccordionPlain() {
     <Accordion type="single" collapsible className="max-w-md">
       <AccordionItem value="delivery">
         <AccordionTrigger>How long does delivery take?</AccordionTrigger>
-        <AccordionContent>One day inside Dhaka, two to three days outside.</AccordionContent>
+        <AccordionContent>One day inside the city, two to three days outside.</AccordionContent>
       </AccordionItem>
       <AccordionItem value="return">
         <AccordionTrigger>Can I return an order?</AccordionTrigger>
@@ -87,7 +87,7 @@ export function AccordionDisabled() {
     <Accordion type="single" collapsible variant="separated" className="w-full max-w-md">
       <AccordionItem value="details">
         <AccordionTrigger>Order details</AccordionTrigger>
-        <AccordionContent>2 jars of organic honey, paid with bKash.</AccordionContent>
+        <AccordionContent>2 jars of organic honey, paid by card.</AccordionContent>
       </AccordionItem>
       <AccordionItem value="tracking" disabled>
         <AccordionTrigger>Tracking, opens after pickup</AccordionTrigger>

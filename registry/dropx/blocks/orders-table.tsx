@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { CashOnDelivery, ChevronLeft, ChevronRight, Close, DeliveryTruck, FileCsv, Invoice, MobilePayment, MoreHorizontal, OrderCancel, Package, Phone, Plus, Search, TakaSign } from 'dropx-icons/react';
+import { CashOnDelivery, ChevronLeft, ChevronRight, Close, DeliveryTruck, FileCsv, Invoice, MobilePayment, MoreHorizontal, OrderCancel, Package, Phone, Plus, Search } from 'dropx-icons/react';
 import { Badge } from '@/registry/dropx/ui/badge';
 import { Button } from '@/registry/dropx/ui/button';
 import { Checkbox } from '@/registry/dropx/ui/checkbox';
@@ -22,9 +22,9 @@ type OrdersTableProps = {
   onAction?: (action: 'pack' | 'courier' | 'invoice' | 'cancel', ids: string[]) => void;
 };
 
-const people = [['Nusrat Jahan', 'Dhanmondi'], ['Rafiq Hasan', 'Uttara'], ['Sadia Karim', 'Chattogram'], ['Tanvir Ahmed', 'Sylhet'], ['Mitu Akter', 'Khulna'], ['Imran Hossain', 'Mirpur'], ['Farhana Islam', 'Bogura'], ['Shuvo Das', 'Banani'], ['Lamia Noor', 'Cumilla'], ['Arif Khan', 'Gulshan'], ['Rima Sultana', 'Rajshahi'], ['Hasan Ali', 'Mohammadpur']];
+const people = [['Nora Jensen', 'Shoreditch'], ['Ryan Hayes', 'Camden'], ['Sofia Keller', 'Berlin'], ['Theo Adams', 'Paris'], ['Maya Alvarez', 'Barcelona'], ['Ivan Horvat', 'Brixton'], ['Freya Ingram', 'Leeds'], ['Sam Dalton', 'Hackney'], ['Lena Novak', 'York'], ['Aiden Kim', 'Bristol'], ['Rosa Silva', 'Rajshahi'], ['Hasan Ali', 'Mohammadpur']];
 const states: Status[] = ['New', 'New', 'Packed', 'New', 'On the way', 'Packed', 'Delivered', 'New', 'On the way', 'Delivered', 'Delivered', 'On the way'];
-const totals = [1970, 1850, 2580, 950, 2800, 3400, 1250, 780, 4150, 1600, 2400, 2950];
+const totals = [79, 74, 103, 38, 112, 136, 50, 31, 166, 64, 96, 118];
 
 const defaultOrders: Order[] = people.map(([customer, area], i) => ({
   id: String(1042 - i), customer, area, phone: `01700 000 ${String(120 + i)}`, items: (i % 3) + 1, total: totals[i], paid: i % 2 === 0, status: states[i], placed: i < 5 ? `${11 - i}:${i % 2 ? '05' : '40'} AM` : 'Yesterday',
@@ -34,7 +34,7 @@ const tabs = ['All', 'New', 'Packed', 'On the way', 'Delivered'] as const;
 const tone = { New: 'accent', Packed: 'warning', 'On the way': 'info', Delivered: 'success' } as const;
 
 function Money({ amount }: { amount: number }) {
-  return <span className="whitespace-nowrap tabular-nums"><TakaSign className="mx-[-0.1em] inline size-[1.1em] align-[-0.2em]" strokeWidth={2} />{amount.toLocaleString('en-IN')}</span>;
+  return <span className="whitespace-nowrap tabular-nums">${amount.toLocaleString('en-US')}</span>;
 }
 
 /** An order list for daily work: tabs, search, sorting, pages, and one press for many orders. */

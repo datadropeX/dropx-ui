@@ -63,7 +63,7 @@ export function ProgressSteps() {
 export function ProgressUnknown() {
   return (
     <div className="grid w-full max-w-sm gap-2">
-      <p className="text-sm font-medium">Checking payment with bKash</p>
+      <p className="text-sm font-medium">Checking payment with your bank</p>
       <Progress aria-label="Checking payment" />
     </div>
   );

@@ -21,7 +21,7 @@ type MotionButtonProps = Omit<ButtonProps, 'asChild' | 'onDrag' | 'onDragStart' 
 
 const joined = /[֐-ࣿऀ-෿]/;
 
-/** Each letter has a twin below. Hover pushes the first out and the second in. Joined scripts such as Bangla turn whole words. */
+/** Each letter has a twin below. Hover pushes the first out and the second in. Joined scripts such as Hindi turn whole words. */
 function RollText({ text, on }: { text: string; on: boolean }) {
   const pieces = joined.test(text) ? text.split(/(\s+)/) : [...text];
   return (

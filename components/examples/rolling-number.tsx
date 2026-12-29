@@ -6,13 +6,13 @@ import { RollingNumber } from '@/registry/dropx/ui/rolling-number';
 
 /** Up and down: Digits roll the way the number goes. tint colours the change for a moment. */
 export function RollingNumberSales() {
-  const [total, setTotal] = React.useState(128490);
+  const [total, setTotal] = React.useState(5140);
   return (
     <div className="grid justify-items-center gap-6">
-      <RollingNumber value={total} prefix="৳ " tint className="text-5xl font-semibold tracking-tight" />
+      <RollingNumber value={total} prefix="$" tint className="text-5xl font-semibold tracking-tight" />
       <div className="flex gap-2">
-        <Button variant="outline" onClick={() => setTotal(total - 2750)}>Refund</Button>
-        <Button onClick={() => setTotal(total + 3220)}>New sale</Button>
+        <Button variant="outline" onClick={() => setTotal(total - 110)}>Refund</Button>
+        <Button onClick={() => setTotal(total + 129)}>New sale</Button>
       </div>
     </div>
   );
@@ -28,12 +28,12 @@ export function RollingNumberStats() {
   );
 }
 
-/** A countdown in Bangla: locale sets the digits. tiles puts each one on its own card. */
+/** A countdown in Arabic digits: locale sets the digits. tiles puts each one on its own card. */
 export function RollingNumberCountdown() {
   const [left, setLeft] = React.useState(59);
   React.useEffect(() => {
     const timer = setInterval(() => setLeft((now) => (now === 0 ? 59 : now - 1)), 1000);
     return () => clearInterval(timer);
   }, []);
-  return <RollingNumber variant="tiles" locale="bn-BD" value={left} format={{ minimumIntegerDigits: 2 }} suffix=" সেকেন্ড" className="text-4xl font-semibold" />;
+  return <RollingNumber variant="tiles" locale="ar-EG" value={left} format={{ minimumIntegerDigits: 2 }} suffix="ث" className="text-4xl font-semibold" />;
 }

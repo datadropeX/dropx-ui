@@ -66,8 +66,8 @@ function arcPoints({ from, to }: GlobeArc): Point[] {
 }
 
 const bodies = {
-  soft: 'bg-[radial-gradient(circle_at_35%_25%,var(--card),color-mix(in_oklab,var(--muted)_92%,var(--brand))_75%,color-mix(in_oklab,var(--muted)_80%,var(--brand)))] shadow-[inset_0_0_0_1px_var(--border),0_0_70px_-12px_color-mix(in_oklab,var(--brand)_45%,transparent)]',
-  night: 'bg-[radial-gradient(circle_at_32%_22%,#2b3170,#12142e_55%,#090a16)] text-white shadow-[inset_0_0_30px_rgb(140_150_255/0.35),0_0_80px_-10px_color-mix(in_oklab,var(--brand)_70%,transparent)]',
+  soft: 'bg-[radial-gradient(circle_at_35%_25%,var(--card),color-mix(in_oklab,var(--muted)_92%,var(--brand))_75%,color-mix(in_oklab,var(--muted)_80%,var(--brand)))] shadow-[inset_0_0_0_1px_var(--border)]',
+  night: 'bg-[radial-gradient(circle_at_32%_22%,#2b3170,#12142e_55%,#090a16)] text-white shadow-[inset_0_0_0_1px_rgb(150_160_255/0.28)]',
   clear: '',
 };
 
@@ -76,7 +76,7 @@ type GlobeProps = Omit<React.ComponentProps<'div'>, 'children'> & {
   markers?: GlobeMarker[];
   /** Lines of light between two places. */
   arcs?: GlobeArc[];
-  /** The place in the middle at the start. Default is Dhaka. */
+  /** The place in the middle at the start. Default is over South Asia. */
   center?: Place;
   /** Degrees it turns each second. 0 holds it still, a minus turns it the other way. Default 8. */
   speed?: number;

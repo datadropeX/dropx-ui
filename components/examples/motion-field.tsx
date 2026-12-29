@@ -40,7 +40,7 @@ export function MotionFieldVariants() {
   return (
     <div className="grid w-full max-w-sm gap-5">
       <MotionField label="Shop name" variant="box" />
-      <MotionField label="Phone" variant="soft" startAdornment={<Phone />} placeholder="01XXX XXXXXX" inputMode="tel" />
+      <MotionField label="Phone" variant="soft" startAdornment={<Phone />} placeholder="020 7946 0100" inputMode="tel" />
       <MotionField label="Street and house" variant="line" hint="As the rider would say it" />
     </div>
   );

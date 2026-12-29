@@ -31,10 +31,10 @@ const defaultRoles: Role[] = [
 ];
 
 const defaultMembers: Member[] = [
-  { name: 'Adnan Hossain', email: 'adnan@tara.example', role: 'admin', seen: 'Now', owner: true },
-  { name: 'Mitu Akter', email: 'mitu@tara.example', role: 'packer', seen: '12 minutes ago' },
-  { name: 'Rafiq Hasan', email: 'rafiq@tara.example', role: 'reports', seen: 'Yesterday' },
-  { email: 'sadia@tara.example', role: 'packer' },
+  { name: 'Adam Hughes', email: 'adam@tara.example', role: 'admin', seen: 'Now', owner: true },
+  { name: 'Maya Alvarez', email: 'maya@tara.example', role: 'packer', seen: '12 minutes ago' },
+  { name: 'Ryan Hayes', email: 'ryan@tara.example', role: 'reports', seen: 'Yesterday' },
+  { email: 'sofia@tara.example', role: 'packer' },
 ];
 
 function RoleSelect({ roles, value, label, onChange }: { roles: Role[]; value: string; label: string; onChange: (role: string) => void }) {
@@ -57,7 +57,7 @@ export function TeamMembers({ className, members: start = defaultMembers, roles 
   function invite(event: React.FormEvent) {
     event.preventDefault();
     const clean = email.trim().toLowerCase();
-    if (!/^\S+@\S+\.\S+$/.test(clean)) return setError('Enter an email like mitu@shop.com');
+    if (!/^\S+@\S+\.\S+$/.test(clean)) return setError('Enter an email like maya@shop.com');
     if (members.some((member) => member.email === clean)) return setError('This person is already on the list');
     setMembers([...members, { email: clean, role }]);
     setEmail('');

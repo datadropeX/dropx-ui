@@ -16,7 +16,7 @@ export function ActionButtonDone() {
 /** It went wrong: Throw inside action. The button turns red, shakes, and offers another try. */
 export function ActionButtonError() {
   const fail = () => new Promise((_, reject) => setTimeout(() => reject(new Error('Card declined')), 1200));
-  return <ActionButton size="lg" variant="brand" action={fail} pendingText="Charging the card" errorText="Card declined">Pay ৳ 3,220</ActionButton>;
+  return <ActionButton size="lg" variant="brand" action={fail} pendingText="Charging the card" errorText="Card declined">Pay $129</ActionButton>;
 }
 
 /** Fold up: fold turns the button into a circle while it works. */

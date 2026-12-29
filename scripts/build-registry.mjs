@@ -41,6 +41,8 @@ write('utils', {
 const rewrite = (src) =>
   src
     .replaceAll('@/registry/dropx/lib/utils', '@/lib/utils')
+    // The sample photos and fonts live on this site, so an installed block works at once.
+    .replace(/(?<=['("])\/media\//g, `${BASE}/media/`)
     .replace(/@\/registry\/dropx\/ui\//g, '@/components/ui/')
     .replace(/@\/registry\/dropx\/blocks\//g, '@/components/blocks/');
 

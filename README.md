@@ -60,14 +60,17 @@ Without an ID, the live site shows no notice and sets no cookies. The code is in
 
 ## What is inside (v0.2)
 
-44 components: Button, Motion Button, Action Button, Hold Button, Slide Button, Motion Field, Password Field, Code Input, Rolling Number, Input, Switch, Checkbox, Label, Textarea, Select, Radio Group, Slider, Number Input, Badge, Avatar, Kbd, Table, Progress, Skeleton, Alert, Toast, Card, Separator, Accordion, Tilt Card, Lens, Globe, Animated Beam, Dock, Text Reveal, Spotlight, Tabs, Breadcrumb, Pagination, Dialog, Tooltip, Dropdown Menu, Popover, Sheet.
+48 components: Button, Motion Button, Action Button, Hold Button, Slide Button, Motion Field, Password Field, Code Input, Rolling Number, Input, Switch, Checkbox, Label, Textarea, Select, Radio Group, Slider, Number Input, Badge, Avatar, Kbd, Table, Progress, Skeleton, Alert, Toast, Card, Separator, Accordion, Tilt Card, Lens, Globe, Animated Beam, Dock, Text Reveal, Enter, Mesh Gradient, Shader Canvas, Spotlight, Glass Nav, Tabs, Breadcrumb, Pagination, Dialog, Tooltip, Dropdown Menu, Popover, Sheet.
 
-28 blocks:
+39 blocks:
+- Photo and motion: Beauty hero, Star trails hero, Serum hero, Hot spring hero, Dental hero, Planet hero, Harbor hero, Fabric hero, Shop day bento, Membership plans, Hillside footer
 - Website: Navbar, Product hero, Signup hero, Customer logos, Feature grid, Feature tabs, How it works, Numbers, Pricing, Plan comparison, Customer stories, FAQ, Contact form, Call to action, Footer
 - Shop: Product grid, Product page, Checkout, Order tracking
 - Daily work: Dashboard, Order list, Booking, Quick search
 - Money: Invoice, Plan and bills
 - Account: Sign in, Team, Settings
+
+The Photo and motion blocks use sample photos and fonts from `public/media/`. An installed block loads them from the live site, so change the addresses to your own before you launch. The fonts are under the SIL Open Font License.
 
 Every block takes its icons from `dropx-icons/react`. `npm run build` stops when a block uses another icon package, a raw `<svg>` (charts need `data-chart`) or an emoji.
 

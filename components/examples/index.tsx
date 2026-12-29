@@ -44,6 +44,10 @@ import * as globe from './globe';
 import * as animatedBeam from './animated-beam';
 import * as dock from './dock';
 import * as textReveal from './text-reveal';
+import * as enter from './enter';
+import * as meshGradient from './mesh-gradient';
+import * as shaderCanvas from './shader-canvas';
+import * as glassNav from './glass-nav';
 import * as spotlight from './spotlight';
 
 const examples: Record<string, Record<string, ComponentType>> = {
@@ -90,6 +94,10 @@ const examples: Record<string, Record<string, ComponentType>> = {
   'animated-beam': animatedBeam,
   dock,
   'text-reveal': textReveal,
+  enter,
+  'mesh-gradient': meshGradient,
+  'shader-canvas': shaderCanvas,
+  'glass-nav': glassNav,
   spotlight,
 };
 

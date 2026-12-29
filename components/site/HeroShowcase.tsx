@@ -22,8 +22,8 @@ import { TiltCard, TiltLayer } from '@/registry/dropx/ui/tilt-card';
 const panel = 'rounded-2xl border bg-card p-5 shadow-[0_1px_2px_rgb(16_24_40/0.05)]';
 
 const stats = {
-  week: { value: '৳ 3,18,400', delta: '12.4%', line: [20, 32, 26, 40, 36, 52, 48] },
-  month: { value: '৳ 12,48,900', delta: '18.2%', line: [18, 26, 30, 28, 44, 50, 46, 62, 58, 70] },
+  week: { value: '$12,736', delta: '12.4%', line: [20, 32, 26, 40, 36, 52, 48] },
+  month: { value: '$49,956', delta: '18.2%', line: [18, 26, 30, 28, 44, 50, 46, 62, 58, 70] },
 };
 
 function Spark({ points }: { points: number[] }) {
@@ -106,7 +106,7 @@ function DepthPanel() {
           <div className="absolute -top-16 -right-16 size-48 rounded-full dx-brand-gradient opacity-20 blur-3xl" />
         </div>
         <p className="relative text-xs text-muted-foreground">Store revenue, December</p>
-        <p className="relative mt-1 text-2xl font-semibold tracking-tight">৳ 12,48,900</p>
+        <p className="relative mt-1 text-2xl font-semibold tracking-tight">$49,956</p>
         <div className="relative mt-4 flex h-24 items-end gap-1.5">
           {[34, 48, 40, 62, 55, 78, 64, 88, 72, 96].map((h, i) => (
             <span key={i} className="flex-1 rounded-t-md dx-brand-gradient" style={{ height: `${h}%`, opacity: 0.3 + i * 0.07 }} />
@@ -119,7 +119,7 @@ function DepthPanel() {
             </span>
             <div>
               <p className="text-[13px] font-semibold">Payment received</p>
-              <p className="text-xs text-muted-foreground">৳ 2,450 via bKash</p>
+              <p className="text-xs text-muted-foreground">$98 by card</p>
             </div>
           </div>
         </TiltLayer>
@@ -144,7 +144,7 @@ function SearchPanel() {
       <p className="text-sm font-medium">Find a product</p>
       <Input placeholder="Search honey, oil, rice" startAdornment={<Search />} />
       <div className="flex flex-wrap gap-1.5">
-        {['Honey', 'Mustard oil', 'Ghee'].map((t) => (
+        {['Honey', 'Olive oil', 'Ghee'].map((t) => (
           <Badge key={t} variant="outline">{t}</Badge>
         ))}
       </div>
@@ -165,9 +165,9 @@ function ButtonsPanel() {
 
 const team = ['N', 'R', 'S', 'T'];
 const orders = [
-  ['Nusrat J.', '৳ 1,250', 'Paid'],
-  ['Rafiq H.', '৳ 1,180', 'Packing'],
-  ['Sadia K.', '৳ 860', 'Paid'],
+  ['Nora J.', '$50', 'Paid'],
+  ['Ryan H.', '$47', 'Packing'],
+  ['Sofia K.', '$34', 'Paid'],
 ];
 
 function OrdersPanel() {
@@ -240,8 +240,8 @@ function SettingsPanel() {
 
 export function HeroShowcase() {
   return (
-    <div className="relative rounded-[24px] border bg-subtle p-3 sm:p-4">
-      <div aria-hidden className="bg-lines fade-mask absolute inset-0 rounded-[24px]" />
+    <div className="relative rounded-2xl border bg-subtle p-3 sm:p-4">
+      <div aria-hidden className="bg-lines fade-mask absolute inset-0 rounded-2xl" />
       <div className="relative grid gap-4 text-left md:grid-cols-2 lg:grid-cols-3">
         <div className="grid content-start gap-4">
           <StatsPanel />

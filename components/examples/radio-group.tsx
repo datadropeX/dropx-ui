@@ -57,7 +57,7 @@ export function RadioGroupSmall() {
         <RadioGroupItem value="cod" /> Cash on delivery
       </Label>
       <Label>
-        <RadioGroupItem value="bkash" /> bKash
+        <RadioGroupItem value="wallet" /> Wallet
       </Label>
       <Label>
         <RadioGroupItem value="card" /> Card
@@ -78,7 +78,7 @@ export function RadioGroupCards() {
       </RadioCard>
       <RadioCard value="growth">
         <span className="font-medium">Growth</span>
-        <span className="text-muted-foreground">৳ 1,242 a month</span>
+        <span className="text-muted-foreground">$24 a month</span>
       </RadioCard>
     </RadioGroup>
   );

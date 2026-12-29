@@ -92,20 +92,20 @@ function SelectDemo() {
   return (
     <div className="grid w-full max-w-64 gap-2">
       <Label>Delivery area</Label>
-      <Select defaultValue="dhaka">
+      <Select defaultValue="london">
         <SelectTrigger>
           <SelectValue placeholder="Pick an area" />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectLabel>Inside Dhaka</SelectLabel>
-            <SelectItem value="dhaka">Dhaka city, ৳ 60</SelectItem>
-            <SelectItem value="savar">Savar, ৳ 100</SelectItem>
+            <SelectLabel>Inside the city</SelectLabel>
+            <SelectItem value="london">London, $2</SelectItem>
+            <SelectItem value="camden">Camden, $4</SelectItem>
           </SelectGroup>
           <SelectGroup>
-            <SelectLabel>Outside Dhaka</SelectLabel>
-            <SelectItem value="ctg">Chattogram, ৳ 120</SelectItem>
-            <SelectItem value="syl">Sylhet, ৳ 120</SelectItem>
+            <SelectLabel>Outside the city</SelectLabel>
+            <SelectItem value="ctg">Manchester, $5</SelectItem>
+            <SelectItem value="syl">Leeds, $5</SelectItem>
           </SelectGroup>
         </SelectContent>
       </Select>
@@ -118,27 +118,27 @@ function RadioGroupDemo() {
     <RadioGroup defaultValue="express" className="w-full max-w-72">
       <RadioCard value="standard">
         <span className="font-medium">Standard delivery</span>
-        <span className="text-muted-foreground">2 to 3 days, ৳ 60</span>
+        <span className="text-muted-foreground">2 to 3 days, $2</span>
       </RadioCard>
       <RadioCard value="express">
         <span className="font-medium">Express delivery</span>
-        <span className="text-muted-foreground">Same day, ৳ 120</span>
+        <span className="text-muted-foreground">Same day, $5</span>
       </RadioCard>
     </RadioGroup>
   );
 }
 
 function SliderDemo() {
-  const [v, setV] = React.useState([400, 1600]);
+  const [v, setV] = React.useState([16, 64]);
   return (
     <div className="grid w-full max-w-72 gap-5">
       <div className="flex justify-between text-sm">
         <span className="font-medium">Price range</span>
         <span className="text-muted-foreground tabular-nums">
-          ৳ {v[0]} to ৳ {v[1]}
+          ${v[0]} to ${v[1]}
         </span>
       </div>
-      <Slider value={v} onValueChange={setV} min={0} max={2000} step={50} showValue format={(n) => `৳ ${n}`} />
+      <Slider value={v} onValueChange={setV} min={0} max={80} step={2} showValue format={(n) => `$${n}`} />
     </div>
   );
 }
@@ -152,7 +152,7 @@ function NumberInputDemo() {
       </span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium whitespace-nowrap">Organic honey</p>
-        <p className="text-xs text-muted-foreground tabular-nums">৳ {625 * q}</p>
+        <p className="text-xs text-muted-foreground tabular-nums">${25 * q}</p>
       </div>
       <NumberInput value={q} onValueChange={setQ} min={1} max={10} size="sm" />
     </div>
@@ -232,14 +232,14 @@ function ToastDemo() {
       >
         <Cart /> Add to cart
       </Button>
-      <Button variant="outline" onClick={() => toast.error('Payment failed', 'Try bKash again or pick cash on delivery.')}>
+      <Button variant="outline" onClick={() => toast.error('Payment failed', 'Try the card again or pick cash on delivery.')}>
         Show error
       </Button>
     </div>
   );
 }
 
-const people = ['Nusrat Jahan', 'Rafiq Hasan', 'Sadia Karim', 'Tanvir Ahmed', 'Mitu Das', 'Arif Khan'];
+const people = ['Nora Jensen', 'Ryan Hayes', 'Sofia Keller', 'Theo Adams', 'Maya Dunn', 'Aiden Kim'];
 
 function AvatarDemo() {
   return (
@@ -279,9 +279,9 @@ function KbdDemo() {
 }
 
 const rows = [
-  ['#1042', 'Nusrat J.', 'Paid', '৳ 1,250'],
-  ['#1041', 'Rafiq H.', 'Packing', '৳ 1,180'],
-  ['#1040', 'Sadia K.', 'Paid', '৳ 860'],
+  ['#1042', 'Nora J.', 'Paid', '$50'],
+  ['#1041', 'Ryan H.', 'Packing', '$47'],
+  ['#1040', 'Sofia K.', 'Paid', '$34'],
 ];
 
 function TableDemo() {
@@ -426,12 +426,12 @@ function PopoverDemo() {
             <p className="text-sm text-muted-foreground">Set the fee for each area.</p>
           </div>
           {[
-            ['Inside Dhaka', '60'],
-            ['Outside Dhaka', '120'],
+            ['Inside the city', '2'],
+            ['Outside the city', '5'],
           ].map(([l, v]) => (
             <div key={l} className="grid grid-cols-[1fr_6rem] items-center gap-3">
               <Label>{l}</Label>
-              <Input defaultValue={v} startAdornment={<span className="text-xs">৳</span>} />
+              <Input defaultValue={v} startAdornment={<span className="text-xs">$</span>} />
             </div>
           ))}
         </div>
@@ -451,12 +451,12 @@ function SheetDemo() {
       <SheetContent>
         <SheetHeader>
           <SheetTitle>Your cart</SheetTitle>
-          <SheetDescription>2 items, delivery inside Dhaka</SheetDescription>
+          <SheetDescription>2 items, delivery inside the city</SheetDescription>
         </SheetHeader>
         <SheetBody className="grid content-start gap-3">
           {[
-            ['Organic honey', '৳ 1,250', 2],
-            ['Mustard oil, 5 L', '৳ 1,180', 1],
+            ['Organic honey', '$50', 2],
+            ['Olive oil, 5 L', '$47', 1],
           ].map(([n, p, q]) => (
             <div key={n as string} className="flex items-center gap-3 rounded-xl border p-3">
               <span className="grid size-11 place-items-center rounded-lg bg-accent text-accent-foreground">
@@ -473,7 +473,7 @@ function SheetDemo() {
         <SheetFooter className="grid gap-3 sm:flex-col">
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">Total</span>
-            <span className="font-semibold">৳ 2,490</span>
+            <span className="font-semibold">$99</span>
           </div>
           <Button variant="brand" className="w-full">Check out</Button>
         </SheetFooter>

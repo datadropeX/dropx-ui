@@ -11,8 +11,8 @@ type Command = { id: string; group: string; label: string; note?: string; icon: 
 type CommandPaletteProps = { className?: string; commands?: Command[]; onRun?: (command: Command) => void };
 
 const defaultCommands: Command[] = [
-  { id: 'order-1042', group: 'Recent', label: 'Nusrat Jahan', note: 'Order #1042', icon: OrderList },
-  { id: 'customer-rafiq', group: 'Recent', label: 'Rafiq Hasan', note: 'Customer, 8 orders', icon: UserCircle },
+  { id: 'order-1042', group: 'Recent', label: 'Nora Jensen', note: 'Order #1042', icon: OrderList },
+  { id: 'customer-rafiq', group: 'Recent', label: 'Ryan Hayes', note: 'Customer, 8 orders', icon: UserCircle },
   { id: 'new-order', group: 'Make', label: 'New order', icon: Plus, keys: ['N'] },
   { id: 'new-invoice', group: 'Make', label: 'New invoice', icon: Invoice, keys: ['I'] },
   { id: 'invite', group: 'Make', label: 'Invite a person', icon: UserAdd },

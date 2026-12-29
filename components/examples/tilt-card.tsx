@@ -9,7 +9,7 @@ export function TiltCardHolo() {
     <TiltCard glare="holo" maxTilt={16} containerClassName="max-w-[240px]" className="h-80 bg-[linear-gradient(160deg,#1c1f4a,#3a2a78_55%,#0f5f6b)] p-6 text-white">
       <TiltLayer depth={40}>
         <p className="text-sm font-medium text-white/75">Member since 2024</p>
-        <p className="mt-1 text-2xl font-semibold">Nusrat Jahan</p>
+        <p className="mt-1 text-2xl font-semibold">Nora Jensen</p>
       </TiltLayer>
       <TiltLayer depth={70} className="absolute bottom-6 left-6">
         <p className="text-4xl font-semibold tabular-nums">No. 042</p>
@@ -36,7 +36,7 @@ export function TiltCardSimple() {
   return (
     <TiltCard containerClassName="max-w-xs" className="p-6">
       <p className="font-semibold">Organic honey</p>
-      <p className="mt-1 text-sm text-muted-foreground">Raw, from the Sundarbans. ৳ 625 a jar.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Raw, from the high meadows. $25 a jar.</p>
     </TiltCard>
   );
 }

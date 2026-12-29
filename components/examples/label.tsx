@@ -9,7 +9,7 @@ export function LabelById() {
   return (
     <div className="grid w-full max-w-xs gap-2">
       <Label htmlFor="city">City</Label>
-      <Input id="city" placeholder="Sylhet" />
+      <Input id="city" placeholder="London" />
     </div>
   );
 }

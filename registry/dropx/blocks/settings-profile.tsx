@@ -10,6 +10,7 @@ import { Label } from '@/registry/dropx/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/registry/dropx/ui/select';
 import { Switch } from '@/registry/dropx/ui/switch';
 import { Textarea } from '@/registry/dropx/ui/textarea';
+import { TextReveal } from '@/registry/dropx/ui/text-reveal';
 import { cn } from '@/registry/dropx/lib/utils';
 
 type Settings = { name: string; about: string; phone: string; email: string; language: string; alerts: Record<string, boolean>; logo?: string };
@@ -31,13 +32,13 @@ const alerts: { id: string; label: string; text: string; icon: DropXIcon }[] = [
   { id: 'report', label: 'Weekly report', text: 'By email on Saturday', icon: Mail },
 ];
 
-const defaultSettings: Settings = { name: 'Tara Home', about: 'Bags, lamps and small things for the home, made in Jashore and Dhaka.', phone: '01700 000 482', email: 'hello@tara.example', language: 'bn', alerts: { order: true, stock: true, report: false } };
+const defaultSettings: Settings = { name: 'Tara Home', about: 'Bags, lamps and small things for the home, made in Porto and Lisbon.', phone: '020 7946 0482', email: 'hello@tara.example', language: 'en', alerts: { order: true, stock: true, report: false } };
 const wait = () => new Promise((done) => setTimeout(done, 900));
 
 function Group({ title, text, children }: { title: string; text: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-x-10 gap-y-5 border-b py-8 first:pt-0 last:border-0 md:grid-cols-[200px_1fr]">
-      <div><h2 className="font-medium">{title}</h2><p className="mt-1 text-sm text-muted-foreground">{text}</p></div>
+      <div><TextReveal as="h2" variant="mask" className="font-medium">{title}</TextReveal><p className="mt-1 text-sm text-muted-foreground">{text}</p></div>
       <div className="max-w-lg">{children}</div>
     </div>
   );
@@ -83,7 +84,7 @@ export function SettingsProfile({ className, settings = defaultSettings, onSave 
                 <div className="grid gap-2"><Label htmlFor="shop-phone">Phone</Label><Input id="shop-phone" type="tel" startAdornment={<Phone />} value={draft.phone} onChange={(event) => set({ phone: event.target.value })} /></div>
                 <div className="grid gap-2"><Label htmlFor="shop-email">Email</Label><Input id="shop-email" type="email" startAdornment={<Mail />} value={draft.email} onChange={(event) => set({ email: event.target.value })} /></div>
                 <div className="grid gap-2"><Label htmlFor="shop-language">Language of the SMS</Label>
-                  <Select value={draft.language} onValueChange={(language) => set({ language })}><SelectTrigger id="shop-language" variant="inset"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="bn" icon={<Language />}>বাংলা</SelectItem><SelectItem value="en" icon={<Language />}>English</SelectItem></SelectContent></Select>
+                  <Select value={draft.language} onValueChange={(language) => set({ language })}><SelectTrigger id="shop-language" variant="inset"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="es" icon={<Language />}>Español</SelectItem><SelectItem value="en" icon={<Language />}>English</SelectItem></SelectContent></Select>
                 </div>
               </div>
             </Group>

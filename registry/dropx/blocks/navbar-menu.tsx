@@ -21,7 +21,7 @@ type NavbarMenuProps = {
 
 const defaultProducts: Product[] = [
   { title: 'Orders', text: 'Every sale from Facebook, web and counter', icon: OrderList, href: '#orders' },
-  { title: 'Payments', text: 'bKash, Nagad, cards and cash', icon: MobilePayment, href: '#payments' },
+  { title: 'Payments', text: 'Cards, wallets and cash', icon: MobilePayment, href: '#payments' },
   { title: 'Delivery', text: 'Book couriers and print labels', icon: DeliveryTruck, href: '#delivery' },
   { title: 'Stock', text: 'Know what runs out this week', icon: Inventory, href: '#stock' },
   { title: 'Point of sale', text: 'Sell at the counter, online or not', icon: PointOfSale, href: '#pos' },

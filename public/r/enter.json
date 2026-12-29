@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "enter",
+  "type": "registry:ui",
+  "title": "Enter",
+  "description": "Brings any element in when it scrolls into view: from below, a side, tipped up from depth, uncovered or popped. Siblings follow one another.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://ui.datadropx.net/r/utils.json",
+    "https://ui.datadropx.net/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/dropx/ui/enter.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { motion, useReducedMotion, type HTMLMotionProps, type Variants } from 'motion/react';\n\nconst looks: Record<'below' | 'left' | 'right' | 'depth' | 'open' | 'pop', Variants> = {\n  below: { hidden: { opacity: 0, y: 36 }, shown: { opacity: 1, y: 0 } },\n  left: { hidden: { opacity: 0, x: -44 }, shown: { opacity: 1, x: 0 } },\n  right: { hidden: { opacity: 0, x: 44 }, shown: { opacity: 1, x: 0 } },\n  depth: { hidden: { opacity: 0, y: 72, rotateX: 18, scale: 0.94 }, shown: { opacity: 1, y: 0, rotateX: 0, scale: 1 } },\n  // Not clipped all the way, or the browser would never call it visible.\n  open: { hidden: { opacity: 0, clipPath: 'inset(0% 0% 75% 0%)', y: 28 }, shown: { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', y: 0 } },\n  pop: { hidden: { opacity: 0, scale: 0.55 }, shown: { opacity: 1, scale: 1 } },\n};\n\nconst ease = [0.16, 1, 0.3, 1] as const;\n\ntype Tag = 'div' | 'span' | 'p' | 'li' | 'article' | 'section' | 'figure' | 'aside' | 'nav' | 'dl';\n\ntype EnterProps = Omit<HTMLMotionProps<'div'>, 'variants' | 'initial' | 'animate' | 'whileInView'> & {\n  /** The HTML tag. Default \"div\". */\n  as?: Tag;\n  /** Where it comes from. In a tight box with overflow-hidden use a side, so it is not cut off before it starts. depth tips it up from a table, open uncovers it, pop springs it out. Default \"below\". */\n  from?: keyof typeof looks;\n  /** Its place in a row of siblings. Each one waits a little longer. */\n  index?: number;\n  /** Seconds between two siblings. Default 0.07. */\n  stagger?: number;\n  /** Seconds it takes. Default 0.8. */\n  duration?: number;\n  /** Seconds before it starts. */\n  delay?: number;\n  /** Play again each time it comes back on screen. */\n  repeat?: boolean;\n};\n\n/** Brings any element in when it scrolls into view. Give siblings an index and they follow one another. */\nfunction Enter({ as = 'div', from = 'below', index = 0, stagger = 0.07, duration = 0.8, delay = 0, repeat = false, style, ...props }: EnterProps) {\n  const reduce = useReducedMotion();\n  const Root = motion[as] as typeof motion.div;\n  const wait = delay + index * stagger;\n  return (\n    <Root\n      data-slot=\"enter\"\n      variants={looks[from]}\n      initial=\"hidden\"\n      whileInView=\"shown\"\n      viewport={{ once: !repeat, amount: 0.1 }}\n      transition={reduce ? { duration: 0 } : from === 'pop' ? { type: 'spring', stiffness: 380, damping: 20, delay: wait } : { duration, delay: wait, ease }}\n      style={from === 'depth' ? { transformPerspective: 1400, transformOrigin: '50% 100%', ...style } : style}\n      {...props}\n    />\n  );\n}\n\nexport { Enter };\nexport type { EnterProps };\n"
+    }
+  ],
+  "meta": {
+    "category": "Effects"
+  }
+}

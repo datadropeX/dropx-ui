@@ -4,7 +4,7 @@ import { Globe } from '@/registry/dropx/ui/globe';
 
 /** Deliveries: arcs draws light between two places. Drag the globe to turn it. */
 export function GlobeDeliveries() {
-  const dhaka = { lat: 23.8, lng: 90.4 };
+  const home = { lat: 51.5, lng: -0.12 };
   const cities = [
     { lat: 25.2, lng: 55.3, label: 'Dubai' },
     { lat: 51.5, lng: -0.1, label: 'London' },
@@ -13,11 +13,11 @@ export function GlobeDeliveries() {
   ];
   return (
     <Globe
-      aria-label="Globe with parcels going from Dhaka to Dubai, London, Singapore and Tokyo"
+      aria-label="Globe with parcels going from London to Dubai, New York, Singapore and Tokyo"
       center={{ lat: 22, lng: 84 }}
       speed={4}
-      markers={[{ ...dhaka, label: 'Dhaka', size: 5 }, ...cities]}
-      arcs={cities.map((city) => ({ from: dhaka, to: city }))}
+      markers={[{ ...home, label: 'London', size: 5 }, ...cities]}
+      arcs={cities.map((city) => ({ from: home, to: city }))}
     />
   );
 }
@@ -39,5 +39,5 @@ export function GlobeClear() {
 
 /** Held still: speed={0} with a center shows one place. draggable={false} locks it. */
 export function GlobeStill() {
-  return <Globe speed={0} draggable={false} center={{ lat: 24, lng: 90 }} markers={[{ lat: 23.8, lng: 90.4, label: 'We ship from here' }]} aria-label="Globe showing Dhaka" className="max-w-xs" />;
+  return <Globe speed={0} draggable={false} center={{ lat: 24, lng: 90 }} markers={[{ lat: 23.8, lng: 90.4, label: 'We ship from here' }]} aria-label="Globe showing London" className="max-w-xs" />;
 }

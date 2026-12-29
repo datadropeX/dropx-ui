@@ -17,7 +17,7 @@ const linkClass = 'group inline-flex items-center gap-1 text-[15px] text-muted-f
 export function Footer() {
   return (
     <footer className="wrap pb-4 sm:pb-6">
-      <div className="@container relative overflow-hidden rounded-[28px] border bg-subtle">
+      <div className="@container relative overflow-hidden rounded-2xl border bg-subtle">
         <div className="relative px-6 sm:px-10 lg:px-14">
           <div className="grid gap-12 pt-12 pb-12 sm:pt-16 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
             <div>

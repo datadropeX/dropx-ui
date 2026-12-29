@@ -29,17 +29,17 @@ export function PlaceOrderDemo() {
 }
 
 export function FieldsDemo() {
-  const [area, setArea] = React.useState('dhaka');
+  const [area, setArea] = React.useState('london');
   const [quantity, setQuantity] = React.useState(1);
   return (
     <div className="grid w-full max-w-sm gap-5">
-      <div className="grid gap-2"><Label htmlFor="use-phone">Phone</Label><Input id="use-phone" type="tel" placeholder="01712 345678" /></div>
+      <div className="grid gap-2"><Label htmlFor="use-phone">Phone</Label><Input id="use-phone" type="tel" placeholder="020 7946 0142" /></div>
       <div className="grid grid-cols-2 gap-4">
         <div className="grid gap-2">
           <Label htmlFor="use-area">Area</Label>
           <Select value={area} onValueChange={setArea}>
             <SelectTrigger id="use-area"><SelectValue placeholder="Pick an area" /></SelectTrigger>
-            <SelectContent><SelectItem value="dhaka">Dhaka city</SelectItem><SelectItem value="ctg">Chattogram</SelectItem></SelectContent>
+            <SelectContent><SelectItem value="london">London</SelectItem><SelectItem value="ctg">Manchester</SelectItem></SelectContent>
           </Select>
         </div>
         <div className="grid gap-2"><Label>Jars</Label><NumberInput aria-label="Jars" value={quantity} onValueChange={setQuantity} min={1} max={10} /></div>

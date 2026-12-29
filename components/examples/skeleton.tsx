@@ -55,7 +55,7 @@ export function SkeletonSwap() {
           </>
         ) : (
           <div className="text-sm">
-            <p className="font-medium">Nusrat Jahan</p>
+            <p className="font-medium">Nora Jensen</p>
             <p className="text-muted-foreground">12 orders this year</p>
           </div>
         )}

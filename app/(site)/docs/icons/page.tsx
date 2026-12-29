@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AiSparkle, Bag, Cart, CashOnDelivery, DeliveryTruck, Heart, MobilePayment, Notification, PaymentSuccess, Search, Settings, TakaSign } from 'dropx-icons/react';
+import { AiSparkle, Bag, Cart, CashOnDelivery, DeliveryTruck, Heart, MobilePayment, Notification, PaymentSuccess, Search, Settings, Wallet } from 'dropx-icons/react';
 import { Button } from '@/registry/dropx/ui/button';
 import { C, DocHead, Note, P, Reference, Section } from '@/components/site/Doc';
 import { CodeBlock } from '@/components/site/CodeBlock';
@@ -10,7 +10,7 @@ import { pageMeta } from '@/lib/seo';
 export const metadata: Metadata = pageMeta({ title: 'Icons', description: 'DropX Icons install with DropX UI. How to use, size, colour and animate them.', path: '/docs/icons/', picture: 'docs' });
 
 const block = 'mt-5 border bg-subtle shadow-none';
-const sample = [Cart, Bag, DeliveryTruck, CashOnDelivery, MobilePayment, TakaSign, PaymentSuccess, Notification, Heart, Search, Settings, AiSparkle];
+const sample = [Cart, Bag, DeliveryTruck, CashOnDelivery, MobilePayment, Wallet, PaymentSuccess, Notification, Heart, Search, Settings, AiSparkle];
 const variants = ['outline', 'solid', 'duotone'] as const;
 
 export default function IconsPage() {

@@ -38,8 +38,8 @@ export function SelectRich() {
     <Select defaultValue="bike">
       <SelectTrigger size="lg" className="max-w-xs" aria-label="Delivery"><SelectValue /></SelectTrigger>
       <SelectContent>
-        <SelectItem value="bike" icon={<DeliveryBike />} description="Today, ৳ 120">Express</SelectItem>
-        <SelectItem value="truck" icon={<DeliveryTruck />} description="2 to 3 days, ৳ 60">Standard</SelectItem>
+        <SelectItem value="bike" icon={<DeliveryBike />} description="Today, $5">Express</SelectItem>
+        <SelectItem value="truck" icon={<DeliveryTruck />} description="2 to 3 days, $2">Standard</SelectItem>
         <SelectItem value="pickup" icon={<Store />} description="Ready in an hour, free">Pick it up</SelectItem>
       </SelectContent>
     </Select>
@@ -75,8 +75,8 @@ export function SelectGroups() {
       <SelectContent>
         <SelectGroup>
           <SelectLabel>Mobile</SelectLabel>
-          <SelectItem value="bkash">bKash</SelectItem>
-          <SelectItem value="nagad">Nagad</SelectItem>
+          <SelectItem value="wallet">Wallet</SelectItem>
+          <SelectItem value="bank">Bank transfer</SelectItem>
         </SelectGroup>
         <SelectSeparator />
         <SelectGroup>

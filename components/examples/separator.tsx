@@ -20,10 +20,10 @@ export function SeparatorVariants() {
 export function SeparatorRows() {
   return (
     <div className="grid w-full max-w-xs gap-4 text-sm">
-      <div className="flex justify-between"><span>Subtotal</span><span>৳ 2,430</span></div>
-      <div className="flex justify-between"><span>Delivery</span><span>৳ 60</span></div>
+      <div className="flex justify-between"><span>Subtotal</span><span>$97</span></div>
+      <div className="flex justify-between"><span>Delivery</span><span>$2</span></div>
       <Separator />
-      <div className="flex justify-between font-semibold"><span>Total</span><span>৳ 2,490</span></div>
+      <div className="flex justify-between font-semibold"><span>Total</span><span>$99</span></div>
     </div>
   );
 }

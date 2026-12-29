@@ -2,13 +2,14 @@
 
 import * as React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Bag, CashOnDelivery, CategoryFashion, Close, Coupon, CreditCard, DeliveryTruck, Lock, MobilePayment, SameDayDelivery, TakaSign, type DropXIcon } from 'dropx-icons/react';
+import { Bag, CashOnDelivery, CategoryFashion, Close, Coupon, CreditCard, DeliveryTruck, Lock, MobilePayment, SameDayDelivery, type DropXIcon } from 'dropx-icons/react';
 import { ActionButton } from '@/registry/dropx/ui/action-button';
 import { Button } from '@/registry/dropx/ui/button';
 import { Input } from '@/registry/dropx/ui/input';
 import { Label } from '@/registry/dropx/ui/label';
 import { NumberInput } from '@/registry/dropx/ui/number-input';
 import { RadioGroup, RadioGroupItem } from '@/registry/dropx/ui/radio-group';
+import { Enter } from '@/registry/dropx/ui/enter';
 import { cn } from '@/registry/dropx/lib/utils';
 
 type Line = { id: string; name: string; note: string; price: number; quantity: number; image?: string; icon: DropXIcon };
@@ -26,17 +27,17 @@ type CheckoutSummaryProps = {
 };
 
 const defaultLines: Line[] = [
-  { id: 'tote', name: 'Canvas tote', note: 'Sand, medium', price: 950, quantity: 2, icon: Bag },
-  { id: 'shirt', name: 'Linen shirt', note: 'White, L', price: 1850, quantity: 1, icon: CategoryFashion },
+  { id: 'tote', name: 'Canvas tote', note: 'Sand, medium', price: 38, quantity: 2, icon: Bag },
+  { id: 'shirt', name: 'Linen shirt', note: 'White, L', price: 74, quantity: 1, icon: CategoryFashion },
 ];
 
 const defaultDeliveries: Choice[] = [
-  { id: 'next', label: 'Tomorrow', note: 'Between 10 AM and 6 PM', price: 70, icon: DeliveryTruck },
-  { id: 'same', label: 'Today', note: 'Before 9 PM', price: 150, icon: SameDayDelivery },
+  { id: 'next', label: 'Tomorrow', note: 'Between 10 AM and 6 PM', price: 3, icon: DeliveryTruck },
+  { id: 'same', label: 'Today', note: 'Before 9 PM', price: 6, icon: SameDayDelivery },
 ];
 
 const defaultPayments: Choice[] = [
-  { id: 'wallet', label: 'bKash or Nagad', note: 'Approve it in your app', icon: MobilePayment },
+  { id: 'wallet', label: 'Mobile wallet', note: 'Approve it in your app', icon: MobilePayment },
   { id: 'card', label: 'Card', note: 'Visa, Mastercard or Amex', icon: CreditCard },
   { id: 'cash', label: 'Cash on delivery', note: 'Pay the rider', icon: CashOnDelivery },
 ];
@@ -50,7 +51,7 @@ const fields = [
 const wait = () => new Promise((done) => setTimeout(done, 1400));
 
 function Money({ amount }: { amount: number }) {
-  return <span className="whitespace-nowrap tabular-nums">{amount < 0 && '−'}<TakaSign className="mx-[-0.1em] inline size-[1.1em] align-[-0.2em]" strokeWidth={2} />{Math.abs(amount).toLocaleString('en-IN')}</span>;
+  return <span className="whitespace-nowrap tabular-nums">{amount < 0 && '−'}${Math.abs(amount).toLocaleString('en-US')}</span>;
 }
 
 function Choices({ name, label, options, value, onChange }: { name: string; label: string; options: Choice[]; value: string; onChange: (value: string) => void }) {
@@ -110,7 +111,7 @@ export function CheckoutSummary({
   }
 
   return (
-    <section className={cn('bg-background px-4 py-10 sm:px-6 sm:py-14', className)}>
+    <section className={cn('overflow-x-clip bg-background px-4 py-10 sm:px-6 sm:py-14', className)}>
       <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Checkout</h1>
@@ -135,7 +136,7 @@ export function CheckoutSummary({
           <Choices name="payment" label="Payment" options={payments} value={payment} onChange={setPayment} />
         </div>
 
-        <aside aria-label="Your order" className="h-fit rounded-3xl bg-muted p-5 sm:p-7 lg:sticky lg:top-8">
+        <Enter as="aside" from="right" duration={0.8} aria-label="Your order" className="h-fit rounded-3xl bg-muted p-5 sm:p-7 lg:sticky lg:top-8">
           <h2 className="text-lg font-semibold tracking-tight">Your order</h2>
           <ul className="mt-2">
             <AnimatePresence initial={false}>
@@ -178,7 +179,7 @@ export function CheckoutSummary({
             <Lock /> {payment === 'cash' ? 'Place the order' : <span>Pay <Money amount={total} /></span>}
           </ActionButton>
           <p className="mt-3 text-center text-sm text-muted-foreground">You can send it back within 7 days.</p>
-        </aside>
+        </Enter>
       </div>
     </section>
   );

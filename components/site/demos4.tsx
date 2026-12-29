@@ -31,16 +31,16 @@ function ActionButtonDemo() {
 }
 
 function RollingNumberDemo() {
-  const [total, setTotal] = React.useState(128490);
+  const [total, setTotal] = React.useState(5140);
   React.useEffect(() => {
-    const steps = [3220, 890, -1450, 12600, 640];
+    const steps = [129, 36, -58, 504, 26];
     let turn = 0;
-    const timer = setInterval(() => setTotal((now) => Math.max(100000, now + steps[turn++ % steps.length]) % 900000), 2200);
+    const timer = setInterval(() => setTotal((now) => Math.max(4000, now + steps[turn++ % steps.length]) % 36000), 2200);
     return () => clearInterval(timer);
   }, []);
   return (
     <div className="text-center">
-      <RollingNumber value={total} prefix="৳ " tint className="text-4xl font-semibold tracking-tight sm:text-5xl" />
+      <RollingNumber value={total} prefix="$" tint className="text-4xl font-semibold tracking-tight sm:text-5xl" />
       <p className="mt-2 text-sm text-muted-foreground">Sales today</p>
     </div>
   );

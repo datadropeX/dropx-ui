@@ -36,14 +36,14 @@ export function CardSpotlight() {
           <CardTitle>Storefront</CardTitle>
           <CardDescription>Your shop, ready in a day.</CardDescription>
         </CardHeader>
-        <CardContent className="text-2xl font-semibold">৳ 990</CardContent>
+        <CardContent className="text-2xl font-semibold">$19</CardContent>
       </Card>
       <Card spotlight interactive>
         <CardHeader>
           <CardTitle>Point of sale</CardTitle>
           <CardDescription>Sell at the counter too.</CardDescription>
         </CardHeader>
-        <CardContent className="text-2xl font-semibold">৳ 1,490</CardContent>
+        <CardContent className="text-2xl font-semibold">$29</CardContent>
       </Card>
     </div>
   );
@@ -77,7 +77,7 @@ export function CardForm() {
       <CardContent className="grid gap-4">
         <div className="grid gap-2">
           <Label htmlFor="card-area">Area</Label>
-          <Input id="card-area" placeholder="Dhanmondi" />
+          <Input id="card-area" placeholder="Shoreditch" />
         </div>
         <div className="grid gap-2">
           <Label htmlFor="card-road">Road and house</Label>
@@ -97,7 +97,7 @@ export function CardWithAction() {
     <Card className="w-full max-w-sm">
       <CardHeader>
         <CardTitle>Express delivery</CardTitle>
-        <CardDescription>Offer same day delivery inside Dhaka.</CardDescription>
+        <CardDescription>Offer same day delivery inside the city.</CardDescription>
         <CardAction>
           <Switch aria-label="Express delivery" defaultChecked />
         </CardAction>

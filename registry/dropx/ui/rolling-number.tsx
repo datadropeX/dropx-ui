@@ -15,7 +15,7 @@ type RollingNumberProps = Omit<React.ComponentProps<'span'>, 'children' | 'prefi
   from?: number;
   /** For Intl.NumberFormat, for example { style: 'percent' }. */
   format?: Intl.NumberFormatOptions;
-  /** Sets the digits and the commas. "bn-BD" gives Bangla digits. */
+  /** Sets the digits and the commas. "ar-EG" gives Arabic digits. */
   locale?: string;
   prefix?: React.ReactNode;
   suffix?: React.ReactNode;

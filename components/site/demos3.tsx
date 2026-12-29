@@ -7,6 +7,10 @@ import { Dock, DockItem, DockSeparator } from '@/registry/dropx/ui/dock';
 import { Globe } from '@/registry/dropx/ui/globe';
 import { Lens } from '@/registry/dropx/ui/lens';
 import { Spotlight } from '@/registry/dropx/ui/spotlight';
+import { Enter } from '@/registry/dropx/ui/enter';
+import { MeshGradient } from '@/registry/dropx/ui/mesh-gradient';
+import { GlassNav } from '@/registry/dropx/ui/glass-nav';
+import { ShaderCanvasWater } from '@/components/examples/shader-canvas';
 import { TextReveal } from '@/registry/dropx/ui/text-reveal';
 
 function LensDemo() {
@@ -21,9 +25,9 @@ function LensDemo() {
         <path d="M76 110C100 78 130 66 170 70S214 84 214 128" fill="none" stroke="#ffd27a" strokeWidth="2.5" strokeDasharray="1 5" strokeLinecap="round" />
         <g fill="#ffd27a"><circle cx="76" cy="110" r="5" /><circle cx="214" cy="128" r="5" /></g>
         <g fill="currentColor" fontSize="6.5" fontWeight="600">
-          <text x="84" y="124">Shop, Dhanmondi 27</text>
-          <text x="222" y="131">Nusrat, Flat 4B</text>
-          <text x="128" y="60" fillOpacity="0.75">Mirpur Road, 12 min</text>
+          <text x="84" y="124">Shop, 27 Park St</text>
+          <text x="222" y="131">Nora, Flat 4B</text>
+          <text x="128" y="60" fillOpacity="0.75">Mill Road, 12 min</text>
           <text x="20" y="178" fillOpacity="0.6">Lake Circus</text>
           <text x="244" y="50" fillOpacity="0.6">Kawran Bazar</text>
         </g>
@@ -33,15 +37,15 @@ function LensDemo() {
 }
 
 function GlobeDemo() {
-  const dhaka = { lat: 23.8, lng: 90.4 };
+  const home = { lat: 51.5, lng: -0.12 };
   const places = [{ lat: 25.2, lng: 55.3 }, { lat: 52.5, lng: 13.4 }, { lat: -33.9, lng: 151.2 }, { lat: 35.7, lng: 139.7 }, { lat: -1.3, lng: 36.8 }];
   return (
     <Globe
       variant="night"
-      aria-label="Globe with light going from Dhaka to five cities"
+      aria-label="Globe with light going from London to five cities"
       center={{ lat: 16, lng: 82 }}
-      markers={[{ ...dhaka, label: 'Dhaka' }, ...places.map((place) => ({ ...place, size: 3 }))]}
-      arcs={places.map((to) => ({ from: dhaka, to }))}
+      markers={[{ ...home, label: 'London' }, ...places.map((place) => ({ ...place, size: 3 }))]}
+      arcs={places.map((to) => ({ from: home, to }))}
       className="max-w-[340px]"
     />
   );
@@ -110,11 +114,47 @@ function SpotlightDemo() {
   );
 }
 
+function EnterDemo() {
+  const [round, setRound] = React.useState(0);
+  return (
+    <div className="grid w-full max-w-sm justify-items-center gap-5">
+      <div key={round} className="grid w-full grid-cols-3 gap-3">
+        {[Package, DeliveryTruck, Home].map((Icon, i) => (
+          <Enter key={i} from="depth" index={i} stagger={0.14} className="grid aspect-[4/5] place-items-center rounded-xl border bg-card text-brand shadow-dx-2"><Icon size={28} variant="duotone" /></Enter>
+        ))}
+      </div>
+      <button type="button" onClick={() => setRound(round + 1)} className="rounded-md text-sm font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Play again</button>
+    </div>
+  );
+}
+
+function MeshGradientDemo() {
+  return (
+    <div className="relative isolate grid h-64 w-full max-w-2xl place-items-center rounded-2xl text-center">
+      <MeshGradient palette="iris" />
+      <p className="text-3xl font-semibold tracking-tight">Colour that never sits still</p>
+    </div>
+  );
+}
+
+function GlassNavDemo() {
+  return (
+    <div className="relative isolate h-64 w-full max-w-3xl overflow-hidden rounded-2xl">
+      <img src="/media/spa-pool.webp" alt="" className="absolute inset-0 -z-10 size-full object-cover" />
+      <GlassNav className="mt-3.5 text-[#0f2f33] [--nav-button:#0f2f33] [--nav-hover:#ffffff80] [--nav-ink:#fff] [--nav-line:#ffffff8c] [--nav-open:#f2f7f6] [--nav:#ffffff80]" brand="Kettle Springs" brandHref="#" links={[{ label: 'Pools', href: '#' }, { label: 'Rooms', href: '#' }]} action={{ label: 'Book', href: '#' }} />
+    </div>
+  );
+}
+
 export const demos3: Record<string, React.ComponentType> = {
   lens: LensDemo,
   globe: GlobeDemo,
   'animated-beam': AnimatedBeamDemo,
   dock: DockDemo,
   'text-reveal': TextRevealDemo,
+  enter: EnterDemo,
+  'mesh-gradient': MeshGradientDemo,
+  'shader-canvas': ShaderCanvasWater,
+  'glass-nav': GlassNavDemo,
   spotlight: SpotlightDemo,
 };

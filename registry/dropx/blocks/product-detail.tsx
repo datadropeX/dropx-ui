@@ -2,12 +2,13 @@
 
 import * as React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Bag, BagAdd, CashOnDelivery, DeliveryTruck, Heart, ReturnBox, SizeGuide, Star, TakaSign, WeightScale, type DropXIcon } from 'dropx-icons/react';
+import { Bag, BagAdd, CashOnDelivery, DeliveryTruck, Heart, ReturnBox, SizeGuide, Star, WeightScale, type DropXIcon } from 'dropx-icons/react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/registry/dropx/ui/accordion';
 import { ActionButton } from '@/registry/dropx/ui/action-button';
 import { Button } from '@/registry/dropx/ui/button';
 import { NumberInput } from '@/registry/dropx/ui/number-input';
 import { RadioChip, RadioGroup, RadioSwatch } from '@/registry/dropx/ui/radio-group';
+import { Enter } from '@/registry/dropx/ui/enter';
 import { cn } from '@/registry/dropx/lib/utils';
 
 type ProductDetailProps = {
@@ -30,29 +31,29 @@ type ProductDetailProps = {
 const views: { label: string; icon: DropXIcon }[] = [{ label: 'Front', icon: Bag }, { label: 'Size', icon: SizeGuide }, { label: 'Weight', icon: WeightScale }];
 
 const promises: [DropXIcon, string, string][] = [
-  [DeliveryTruck, 'At your door tomorrow', 'Inside Dhaka, when you order before 6 PM'],
-  [CashOnDelivery, 'Pay when it arrives', 'Cash, bKash or card at the door'],
+  [DeliveryTruck, 'At your door tomorrow', 'Inside the city, when you order before 6 PM'],
+  [CashOnDelivery, 'Pay when it arrives', 'Cash, card or phone at the door'],
   [ReturnBox, '7 days to send it back', 'We collect it from your home'],
 ];
 
 const defaultDetails = [
   { title: 'Material and care', text: '16 oz cotton canvas with leather handles. Wash it cold and let it dry in the shade.' },
   { title: 'Size and weight', text: 'Medium is 38 × 34 × 12 cm and fits a 14 inch laptop. It weighs 480 grams.' },
-  { title: 'Who makes it', text: 'Sewn by a team of eleven in Jashore. Each bag has the maker’s name inside.' },
+  { title: 'Who makes it', text: 'Sewn by a team of eleven in Porto. Each bag has the maker’s name inside.' },
 ];
 
 const wait = () => new Promise((done) => setTimeout(done, 900));
 
 function Money({ amount }: { amount: number }) {
-  return <span className="whitespace-nowrap tabular-nums"><TakaSign className="mx-[-0.1em] inline size-[1.1em] align-[-0.2em]" strokeWidth={2} />{amount.toLocaleString('en-IN')}</span>;
+  return <span className="whitespace-nowrap tabular-nums">${amount.toLocaleString('en-US')}</span>;
 }
 
 /** One product: pictures, colour, size, quantity, and the delivery facts people look for before they buy. */
 export function ProductDetail({
   className,
   name = 'Canvas tote',
-  price = 950,
-  was = 1150,
+  price = 38,
+  was = 46,
   rating = 4.9,
   reviews = 212,
   text = 'A roomy everyday bag that keeps its shape. It has one inside pocket for keys and a phone, and handles long enough for the shoulder.',
@@ -82,13 +83,13 @@ export function ProductDetail({
               </button>
             ))}
           </div>
-          <div className="relative order-1 grid aspect-square place-items-center overflow-hidden rounded-3xl bg-muted sm:order-2">
+          <Enter from="open" duration={1.1} className="relative order-1 grid aspect-square place-items-center overflow-hidden rounded-3xl bg-muted sm:order-2">
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={view} className="grid size-full place-items-center" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}>
+              <motion.div key={view} className="grid size-full place-items-center" initial={{ opacity: 0, scale: 0.8, rotate: -8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} exit={{ opacity: 0, scale: 1.08 }} transition={{ type: 'spring', stiffness: 200, damping: 18 }}>
                 {src ? <img src={src} alt={label} className="size-full object-cover" /> : <Main size={240} strokeWidth={0.7} variant="duotone" secondaryColor={tint} title={`${name}, ${colour}`} />}
               </motion.div>
             </AnimatePresence>
-          </div>
+          </Enter>
         </div>
 
         <div>
@@ -113,7 +114,7 @@ export function ProductDetail({
           </div>
 
           <ul className="mt-8 grid gap-4 rounded-2xl bg-muted p-5">
-            {promises.map(([Icon, title, note]) => <li key={title} className="flex gap-3.5"><Icon size={21} className="mt-0.5 shrink-0" /><span><span className="block font-medium">{title}</span><span className="text-sm text-muted-foreground">{note}</span></span></li>)}
+            {promises.map(([Icon, title, note], i) => <Enter as="li" key={title} from="left" index={i} className="flex gap-3.5"><Icon size={21} className="mt-0.5 shrink-0" /><span><span className="block font-medium">{title}</span><span className="text-sm text-muted-foreground">{note}</span></span></Enter>)}
           </ul>
           <Accordion type="single" collapsible className="mt-4">
             {details.map((item) => <AccordionItem key={item.title} value={item.title}><AccordionTrigger>{item.title}</AccordionTrigger><AccordionContent>{item.text}</AccordionContent></AccordionItem>)}

@@ -29,6 +29,17 @@ import { BillingPlan } from '@/registry/dropx/blocks/billing-plan';
 import { SignInSplit } from '@/registry/dropx/blocks/sign-in-split';
 import { TeamMembers } from '@/registry/dropx/blocks/team-members';
 import { SettingsProfile } from '@/registry/dropx/blocks/settings-profile';
+import { HeroBeauty } from '@/registry/dropx/blocks/hero-beauty';
+import { HeroObservatory } from '@/registry/dropx/blocks/hero-observatory';
+import { HeroSerum } from '@/registry/dropx/blocks/hero-serum';
+import { HeroSpa } from '@/registry/dropx/blocks/hero-spa';
+import { HeroDental } from '@/registry/dropx/blocks/hero-dental';
+import { HeroPlanet } from '@/registry/dropx/blocks/hero-planet';
+import { HeroHarbor } from '@/registry/dropx/blocks/hero-harbor';
+import { HeroFabric } from '@/registry/dropx/blocks/hero-fabric';
+import { ShopBento } from '@/registry/dropx/blocks/shop-bento';
+import { PricingMembership } from '@/registry/dropx/blocks/pricing-membership';
+import { FooterHills } from '@/registry/dropx/blocks/footer-hills';
 
 // A header needs a page under it, or there is nothing to open over.
 function NavbarDemo() {
@@ -82,6 +93,17 @@ export const blocks: Record<string, React.ComponentType> = {
   'sign-in-split': SignInSplit,
   'team-members': TeamMembers,
   'settings-profile': SettingsProfile,
+  'hero-beauty': HeroBeauty,
+  'hero-observatory': HeroObservatory,
+  'hero-serum': HeroSerum,
+  'hero-spa': HeroSpa,
+  'hero-dental': HeroDental,
+  'hero-planet': HeroPlanet,
+  'hero-harbor': HeroHarbor,
+  'hero-fabric': HeroFabric,
+  'shop-bento': ShopBento,
+  'pricing-membership': PricingMembership,
+  'footer-hills': FooterHills,
 };
 
 export function BlockView({ name }: { name: string }) {

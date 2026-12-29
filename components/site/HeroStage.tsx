@@ -8,22 +8,21 @@ import { Switch } from '@/registry/dropx/ui/switch';
 
 const bars = [34, 48, 40, 62, 55, 78, 64, 88, 72, 96, 84, 100];
 const orders = [
-  ['Nusrat J.', 'Organic honey, 2 jars', '৳ 1,250', 'Paid'],
-  ['Rafiq H.', 'Mustard oil, 5 L', '৳ 1,180', 'Packing'],
+  ['Nora J.', 'Organic honey, 2 jars', '$50', 'Paid'],
+  ['Ryan H.', 'Olive oil, 5 L', '$47', 'Packing'],
 ];
 
 export function HeroStage() {
   return (
     <div className="relative mx-auto w-full max-w-[540px] pt-6 pb-8">
-      <div aria-hidden className="absolute inset-x-6 bottom-0 h-24 rounded-full bg-brand/25 blur-3xl" />
-      <TiltCard maxTilt={9} hoverScale={1.015} className="rounded-[28px] bg-[linear-gradient(160deg,var(--card)_30%,var(--muted))] p-6 pb-10">
-        <div aria-hidden className="absolute inset-0 overflow-hidden rounded-[28px]">
+      <TiltCard maxTilt={9} hoverScale={1.015} className="rounded-2xl bg-[linear-gradient(160deg,var(--card)_30%,var(--muted))] p-6 pb-10">
+        <div aria-hidden className="absolute inset-0 overflow-hidden rounded-2xl">
           <div className="absolute -top-24 -right-20 size-72 rounded-full dx-brand-gradient opacity-20 blur-3xl" />
         </div>
         <div className="relative flex items-start justify-between">
           <div>
             <p className="text-xs text-muted-foreground">Store revenue, December</p>
-            <p className="mt-1 text-3xl font-semibold tracking-tight">৳ 12,48,900</p>
+            <p className="mt-1 text-3xl font-semibold tracking-tight">$49,956</p>
           </div>
           <Badge variant="success" className="mt-4">
             <KpiUp /> 18.2%
@@ -63,7 +62,7 @@ export function HeroStage() {
             </span>
             <div>
               <p className="text-sm font-semibold">Payment received</p>
-              <p className="text-xs text-muted-foreground">৳ 2,450 via bKash</p>
+              <p className="text-xs text-muted-foreground">$98 by card</p>
             </div>
           </div>
         </TiltLayer>

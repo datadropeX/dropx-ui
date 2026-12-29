@@ -404,7 +404,7 @@ export const api: Record<string, Api> = {
           ['value', 'number', 'required', 'The number to show'],
           ['from', 'number', '', 'Where it starts when it first comes on screen'],
           ['format', 'Intl.NumberFormatOptions', '', 'For currency, percent or a fixed number of digits'],
-          ['locale', 'string', '"en-US"', 'Sets digits and commas. "bn-BD" gives Bangla digits'],
+          ['locale', 'string', '"en-US"', 'Sets digits and commas. "ar-EG" gives Arabic digits'],
           ['prefix, suffix', 'ReactNode', '', 'What stands before and after'],
           ['variant', '"plain" | "tiles"', '"plain"', 'tiles puts each digit on a card'],
           ['tint', 'boolean', 'false', 'Green on the way up, red on the way down'],
@@ -433,7 +433,7 @@ export const api: Record<string, Api> = {
           ['variant', '"soft" | "night" | "clear"', '"soft"', 'The planet under the dots. clear is see-through'],
           ['markers', '{ lat: number; lng: number; label?: ReactNode; size?: number }[]', '[]', 'Dots that pulse, with a name beside them'],
           ['arcs', '{ from: { lat: number; lng: number }; to: { lat: number; lng: number } }[]', '[]', 'Lines of light between two places'],
-          ['center', '{ lat: number; lng: number }', 'Dhaka', 'The place in the middle at the start'],
+          ['center', '{ lat: number; lng: number }', '24, 90', 'The place in the middle at the start'],
           ['speed', 'number', '8', 'Degrees it turns each second. 0 holds it still'],
           ['density', '"sm" | "md" | "lg"', '"md"', 'How close the dots sit'],
           ['draggable', 'boolean', 'true', 'Lets people turn it by hand'],
@@ -499,13 +499,67 @@ export const api: Record<string, Api> = {
           ['children', 'string', 'required', 'The text, as plain words'],
           ['as', '"p" | "h1" | "h2" | "h3" | "h4" | "span" | "div" | "blockquote"', '"p"', 'The HTML tag'],
           ['variant', '"rise" | "blur" | "mask" | "flip" | "fade"', '"rise"', 'How each piece arrives'],
-          ['by', '"word" | "letter"', '"word"', 'Size of a piece. Joined scripts such as Bangla always go by word'],
+          ['by', '"word" | "letter"', '"word"', 'Size of a piece. Joined scripts such as Hindi always go by word'],
           ['trigger', '"view" | "load" | "scroll"', '"view"', 'When it starts. scroll lights the words as the page moves'],
           ['highlight', 'string', '', 'Words to paint in the brand gradient'],
           ['stagger', 'number', '0.06', 'Seconds between pieces. 0.025 for letters'],
           ['duration', 'number', '0.6', 'Seconds one piece takes'],
           ['delay', 'number', '0', 'Seconds before the first piece'],
           ['repeat', 'boolean', 'false', 'Plays again each time it comes back on screen'],
+        ],
+      },
+    ],
+  },
+  enter: {
+    parts: [
+      {
+        part: 'Enter', rest: 'div', props: [
+          ['from', '"below" | "left" | "right" | "depth" | "open" | "pop"', '"below"', 'Where it comes from. depth tips it up, open uncovers it, pop springs it out'],
+          ['index', 'number', '0', 'Its place in a row of siblings. Each one waits a little longer'],
+          ['stagger', 'number', '0.07', 'Seconds between two siblings'],
+          ['duration', 'number', '0.8', 'Seconds it takes'],
+          ['delay', 'number', '0', 'Seconds before it starts'],
+          ['repeat', 'boolean', 'false', 'Plays again each time it comes back on screen'],
+          ['as', '"div" | "span" | "p" | "li" | "article" | "section" | "figure" | "aside" | "nav" | "dl"', '"div"', 'The HTML tag'],
+        ],
+      },
+    ],
+  },
+  'mesh-gradient': {
+    parts: [
+      {
+        part: 'MeshGradient', rest: 'div', props: [
+          ['palette', '"iris" | "dawn" | "tide" | "ink"', '"iris"', 'Five matched colours, with their own set for the dark theme'],
+          ['colors', 'string[]', '', 'Your own hex colours, two to six, in place of a palette'],
+          ['speed', 'number', '1', 'How fast it drifts. 0 holds it still'],
+          ['interactive', 'boolean', 'true', 'One colour leans toward the pointer'],
+        ],
+      },
+    ],
+  },
+  'shader-canvas': {
+    parts: [
+      {
+        part: 'ShaderCanvas', rest: 'canvas', props: [
+          ['fragment', 'string', '', 'GLSL that sets gl_FragColor. It can use v, t, r, s, hash() and noise()'],
+          ['image', 'string', '', 'A picture the shader reads with texture2D(s, v). From another address it needs a CORS header'],
+          ['uniforms', '() => Record<string, number | [x, y] | [x, y, z]>', '', 'Your own values, read before every frame'],
+          ['fps', 'number', '30', 'Frames a second'],
+          ['maxWidth', 'number', '1600', 'The widest it draws, in pixels. Lower is lighter'],
+          ['redrawKey', 'React.Key', '', 'Change it to draw once more while motion is reduced'],
+        ],
+      },
+    ],
+  },
+  'glass-nav': {
+    parts: [
+      {
+        part: 'GlassNav', rest: 'header', props: [
+          ['brand', 'React.ReactNode', '', 'Your name or logo'],
+          ['brandHref', 'string', '"/"', 'Where the name leads'],
+          ['links', '{ label: string; href: string }[]', '', 'They move into a menu on phones'],
+          ['action', '{ label: string; href: string }', '', 'The button at the end. It stays on phones'],
+          ['brandClassName', 'string', '', 'Classes for the name, for example its font'],
         ],
       },
     ],

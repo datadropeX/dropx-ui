@@ -2,11 +2,13 @@
 
 import * as React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Calendar, ChevronLeft, ChevronRight, Clock, Sms, StoreLocator, TakaSign, type DropXIcon } from 'dropx-icons/react';
+import { Calendar, ChevronLeft, ChevronRight, Clock, Sms, StoreLocator, Wallet, type DropXIcon } from 'dropx-icons/react';
 import { ActionButton } from '@/registry/dropx/ui/action-button';
 import { Avatar, AvatarFallback } from '@/registry/dropx/ui/avatar';
 import { Button } from '@/registry/dropx/ui/button';
 import { RadioChip, RadioGroup } from '@/registry/dropx/ui/radio-group';
+import { TextReveal } from '@/registry/dropx/ui/text-reveal';
+import { Enter } from '@/registry/dropx/ui/enter';
 import { cn } from '@/registry/dropx/lib/utils';
 
 type BookingSlotsProps = {
@@ -26,8 +28,8 @@ type BookingSlotsProps = {
 };
 
 const times = ['10:00', '10:30', '11:00', '12:00', '15:00', '15:30', '16:30', '17:00', '18:30'];
-// Closed on Friday. Other days lose a few times, so the example looks used.
-const exampleSlots = (day: Date) => (day.getDay() === 5 ? [] : times.filter((_, i) => (i + day.getDate()) % 4 !== 0));
+// Closed on Sunday. Other days lose a few times, so the example looks used.
+const exampleSlots = (day: Date) => (day.getDay() === 0 ? [] : times.filter((_, i) => (i + day.getDate()) % 4 !== 0));
 const wait = () => new Promise((done) => setTimeout(done, 1200));
 const never = () => () => {};
 const midnight = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -103,8 +105,8 @@ function Picker({ getSlots, from, onBook }: Required<Pick<BookingSlotsProps, 'ge
       <div className="flex flex-col">
         <p id="booking-day" className="flex items-center gap-2 font-semibold"><Calendar size={18} /> {say(day, { weekday: 'long', day: 'numeric', month: 'short' })}</p>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={day.getTime()} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
-            <RadioGroup aria-labelledby="booking-day" value={time} onValueChange={setTime} className="mt-4 grid grid-cols-2 gap-2">{slots.map((slot) => <RadioChip key={slot} value={slot} className="tabular-nums">{clock(slot)}</RadioChip>)}</RadioGroup>
+          <motion.div key={day.getTime()} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
+            <RadioGroup aria-labelledby="booking-day" value={time} onValueChange={setTime} className="mt-4 grid grid-cols-2 gap-2">{slots.map((slot, i) => <Enter key={slot} index={i} stagger={0.045} duration={0.45} className="grid"><RadioChip value={slot} className="tabular-nums">{clock(slot)}</RadioChip></Enter>)}</RadioGroup>
           </motion.div>
         </AnimatePresence>
         <div className="mt-auto pt-6">
@@ -121,10 +123,10 @@ export function BookingSlots({
   className,
   service = 'First visit',
   text = 'A full check, cleaning, and a plan with prices. Bring old X-rays if you have them.',
-  person = { name: 'Dr. Farhana Islam', role: 'Dentist, 11 years' },
-  price = 800,
+  person = { name: 'Dr. Freya Ingram', role: 'Dentist, 11 years' },
+  price = 32,
   minutes = 45,
-  place = 'House 12, Road 5, Dhanmondi, Dhaka',
+  place = '12 Mill Road, Shoreditch, London',
   getSlots = exampleSlots,
   from,
   onBook = wait,
@@ -134,21 +136,21 @@ export function BookingSlots({
 
   return (
     <section className={cn('bg-background px-4 py-12 sm:px-6 sm:py-16', className)}>
-      <div className="mx-auto grid max-w-5xl overflow-hidden rounded-3xl border bg-card lg:grid-cols-[290px_1fr]">
+      <Enter from="depth" className="mx-auto grid max-w-5xl overflow-hidden rounded-3xl border bg-card lg:grid-cols-[290px_1fr]">
         <div className="bg-muted p-6 sm:p-7">
           <div className="flex items-center gap-3"><Avatar size="lg" ring="none"><AvatarFallback name={person.name.replace(/^Dr\. /, '')} /></Avatar><div className="text-sm"><p className="font-medium">{person.name}</p><p className="text-muted-foreground">{person.role}</p></div></div>
-          <h2 className="mt-6 text-2xl font-semibold tracking-tight">{service}</h2>
+          <TextReveal as="h2" variant="mask" className="mt-6 text-2xl font-semibold tracking-tight">{service}</TextReveal>
           <p className="mt-2 leading-relaxed text-muted-foreground">{text}</p>
           <ul className="mt-6 grid gap-3.5 text-[15px]">
             <Fact icon={Clock}>{minutes} minutes</Fact>
-            <Fact icon={TakaSign}>{price.toLocaleString('en-IN')} taka, paid at the desk</Fact>
+            <Fact icon={Wallet}>${price.toLocaleString('en-US')}, paid at the desk</Fact>
             <Fact icon={StoreLocator}>{place}</Fact>
             <Fact icon={Sms}>We remind you by SMS the day before</Fact>
           </ul>
         </div>
 
         <div className="min-h-[470px] p-5 sm:p-7">{ready && <Picker getSlots={getSlots} from={from} onBook={onBook} />}</div>
-      </div>
+      </Enter>
     </section>
   );
 }

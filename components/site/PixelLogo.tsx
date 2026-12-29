@@ -188,7 +188,6 @@ export function PixelLogo() {
 
   return (
     <figure className="relative mx-auto w-full max-w-[560px] select-none" aria-label="DataDropX logo made of tiny square pixels that react to your cursor">
-      <div aria-hidden className="pointer-events-none absolute inset-[12%] rounded-full bg-brand/[0.06] blur-[70px]" />
       <div className="relative aspect-square">
         <div aria-hidden className="pointer-events-none absolute inset-10 border border-border/60 [mask-image:linear-gradient(135deg,#000,transparent_30%,transparent_70%,#000)]" />
         <span aria-hidden className="absolute top-8 left-8 size-4 border-t border-l border-foreground/25" />

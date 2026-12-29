@@ -38,7 +38,7 @@ export function BadgeSizes() {
 
 /** Filters you can remove: onRemove adds a cross with its own name for screen readers. */
 export function BadgeFilters() {
-  const [filters, setFilters] = React.useState(['Honey', 'Under ৳ 700', 'In stock']);
+  const [filters, setFilters] = React.useState(['Honey', 'Under $28', 'In stock']);
 
   return (
     <div className="flex min-h-8 flex-wrap items-center justify-center gap-2">
@@ -48,7 +48,7 @@ export function BadgeFilters() {
         </Badge>
       ))}
       {!filters.length && (
-        <button type="button" className="text-sm font-medium text-brand" onClick={() => setFilters(['Honey', 'Under ৳ 700', 'In stock'])}>
+        <button type="button" className="text-sm font-medium text-brand" onClick={() => setFilters(['Honey', 'Under $28', 'In stock'])}>
           Bring them back
         </button>
       )}
@@ -82,7 +82,7 @@ export function BadgeWithIcon() {
 export function BadgeAsLink() {
   return (
     <Badge asChild variant="accent">
-      <Link href="/blocks/">28 blocks</Link>
+      <Link href="/blocks/">39 blocks</Link>
     </Badge>
   );
 }

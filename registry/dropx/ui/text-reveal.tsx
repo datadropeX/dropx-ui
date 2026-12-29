@@ -20,7 +20,7 @@ type TextRevealProps = Omit<React.ComponentProps<'p'>, 'children' | 'ref'> & {
   /** The HTML tag. Default "p". */
   as?: Tag;
   variant?: keyof typeof looks;
-  /** Move whole words or single letters. Joined scripts such as Bangla always move by word. */
+  /** Move whole words or single letters. Joined scripts such as Hindi always move by word. */
   by?: 'word' | 'letter';
   /** view starts when the text is on screen, load starts at once, scroll lights the words as the page moves. */
   trigger?: 'view' | 'load' | 'scroll';
@@ -36,7 +36,7 @@ type TextRevealProps = Omit<React.ComponentProps<'p'>, 'children' | 'ref'> & {
   repeat?: boolean;
 };
 
-/** Letters that stand alone, so a word can be cut into them. Bangla, Arabic and Hindi letters join up. */
+/** Letters that stand alone, so a word can be cut into them. Arabic, Hindi and Bengali letters join up. */
 const separable = /^[ -ɏͰ-ϿЀ-ӿ‐-‧₠-⃏]+$/;
 const bare = (word: string) => word.toLowerCase().replace(/[.,!?;:।"'“”‘’()]/g, '');
 

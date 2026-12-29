@@ -8,6 +8,9 @@ import { Button } from '@/registry/dropx/ui/button';
 import { Checkbox } from '@/registry/dropx/ui/checkbox';
 import { MotionField } from '@/registry/dropx/ui/motion-field';
 import { PasswordField } from '@/registry/dropx/ui/password-field';
+import { TextReveal } from '@/registry/dropx/ui/text-reveal';
+import { Enter } from '@/registry/dropx/ui/enter';
+import { MeshGradient } from '@/registry/dropx/ui/mesh-gradient';
 import { cn } from '@/registry/dropx/lib/utils';
 
 type SignInSplitProps = {
@@ -29,7 +32,7 @@ export function SignInSplit({
   brand = 'Shopfront',
   title = 'Welcome back',
   text = 'Sign in to see today’s orders.',
-  review = { quote: 'I open it with my first tea. By the time the cup is empty I know what to pack, what to buy and who still owes me.', name: 'Nusrat Jahan', role: 'Owner, Tara Home' },
+  review = { quote: 'I open it with my first tea. By the time the cup is empty I know what to pack, what to buy and who still owes me.', name: 'Nora Jensen', role: 'Owner, Tara Home' },
   onSignIn = wait,
   onOther,
 }: SignInSplitProps) {
@@ -61,7 +64,7 @@ export function SignInSplit({
       <div className="flex flex-col p-6 sm:p-10">
         <a href="#" className="flex w-fit items-center gap-2.5 font-semibold tracking-tight"><span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground"><Store size={18} /></span> {brand}</a>
         <div className="m-auto w-full max-w-sm py-12">
-          <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+          <TextReveal as="h1" variant="mask" className="text-3xl font-semibold tracking-tight">{title}</TextReveal>
           <p className="mt-2 text-muted-foreground">{text}</p>
           <form noValidate onSubmit={(event) => event.preventDefault()} className="mt-8 grid gap-4">
             <MotionField label="Email" type="email" autoComplete="email" startAdornment={<Mail />} value={email} onChange={(event) => { setEmail(event.target.value); setErrors({ ...errors, email: undefined }); }} error={errors.email} attempt={attempt} />
@@ -81,13 +84,14 @@ export function SignInSplit({
         <p className="text-sm text-muted-foreground">New here? <a href="#sign-up" className="font-medium text-foreground underline-offset-4 hover:underline">Open a shop</a></p>
       </div>
 
-      <figure className="m-3 hidden flex-col justify-between rounded-[1.75rem] bg-muted p-10 lg:flex xl:p-14">
+      <Enter as="figure" from="open" duration={1.2} className="[--muted-foreground:color-mix(in_oklab,var(--foreground)_78%,transparent)] relative isolate m-3 hidden flex-col justify-between rounded-3xl p-10 lg:flex xl:p-14">
+        <MeshGradient palette="iris" />
         <Quote size={40} variant="solid" />
         <div>
-          <blockquote className="text-3xl leading-snug font-medium tracking-tight text-balance">{review.quote}</blockquote>
+          <TextReveal as="blockquote" variant="blur" stagger={0.035} delay={0.4} className="text-3xl leading-snug font-medium tracking-tight text-balance">{review.quote}</TextReveal>
           <figcaption className="mt-8 flex items-center gap-3"><Avatar size="lg" ring="none"><AvatarFallback name={review.name} /></Avatar><span><span className="block font-medium">{review.name}</span><span className="text-sm text-muted-foreground">{review.role}</span></span></figcaption>
         </div>
-      </figure>
+      </Enter>
     </div>
   );
 }

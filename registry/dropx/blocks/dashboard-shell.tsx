@@ -1,15 +1,18 @@
 'use client';
 
 import * as React from 'react';
+import { motion } from 'motion/react';
 import {
-  ArrowRight, ArrowUpRight, ChartLine, ChevronDown, CodPending, Dashboard, DataExport, DeliveryTruck, Inventory, KpiDown, KpiUp, Menu, Notification, OrderList, Package, ReturnBox, Search, Settings, StockOut, Store, TakaSign, UsersGroup, type DropXIcon,
+  ArrowRight, ArrowUpRight, ChartLine, ChevronDown, CodPending, Dashboard, DataExport, DeliveryTruck, Inventory, KpiDown, KpiUp, Menu, Notification, OrderList, Package, ReturnBox, Search, Settings, StockOut, Store, UsersGroup, type DropXIcon,
 } from 'dropx-icons/react';
 import { Avatar, AvatarFallback } from '@/registry/dropx/ui/avatar';
-import { Badge } from '@/registry/dropx/ui/badge';
 import { Button } from '@/registry/dropx/ui/button';
 import { Input } from '@/registry/dropx/ui/input';
 import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/registry/dropx/ui/sheet';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/registry/dropx/ui/table';
+import { Enter } from '@/registry/dropx/ui/enter';
+import { RollingNumber } from '@/registry/dropx/ui/rolling-number';
+import { MeshGradient } from '@/registry/dropx/ui/mesh-gradient';
 import { cn } from '@/registry/dropx/lib/utils';
 
 type Kpi = { label: string; value: number; money?: boolean; suffix?: string; change: number; /** Set when a lower number is the good one. */ lowIsGood?: boolean };
@@ -26,15 +29,15 @@ const menu: { title?: string; links: { label: string; icon: DropXIcon; count?: n
 ];
 
 const defaultKpis: Kpi[] = [
-  { label: 'Sales', value: 482300, money: true, change: 12.4 },
+  { label: 'Sales', value: 19292, money: true, change: 12.4 },
   { label: 'Orders', value: 284, change: 8.1 },
-  { label: 'Average order', value: 1698, money: true, change: -2.3 },
+  { label: 'Average order', value: 68, money: true, change: -2.3 },
   { label: 'Returned', value: 3.1, suffix: '%', change: -0.8, lowIsGood: true },
 ];
 
 const defaultDays: Day[] = [
-  { label: 'Sat', now: 52400, before: 48100 }, { label: 'Sun', now: 61200, before: 55300 }, { label: 'Mon', now: 58900, before: 60200 }, { label: 'Tue', now: 71500, before: 58800 },
-  { label: 'Wed', now: 66300, before: 61900 }, { label: 'Thu', now: 92400, before: 74600 }, { label: 'Fri', now: 79600, before: 70100 },
+  { label: 'Sat', now: 2096, before: 1924 }, { label: 'Sun', now: 2448, before: 2212 }, { label: 'Mon', now: 2356, before: 2408 }, { label: 'Tue', now: 2860, before: 2352 },
+  { label: 'Wed', now: 2652, before: 2476 }, { label: 'Thu', now: 3696, before: 2984 }, { label: 'Fri', now: 3184, before: 2804 },
 ];
 
 const defaultTasks: Task[] = [
@@ -44,24 +47,25 @@ const defaultTasks: Task[] = [
 ];
 
 const defaultOrders: Order[] = [
-  { id: '1042', name: 'Nusrat Jahan', area: 'Dhanmondi', total: 1970, status: 'New' },
-  { id: '1041', name: 'Rafiq Hasan', area: 'Uttara', total: 1850, status: 'New' },
-  { id: '1040', name: 'Sadia Karim', area: 'Chattogram', total: 2580, status: 'Packed' },
-  { id: '1039', name: 'Tanvir Ahmed', area: 'Sylhet', total: 950, status: 'On the way' },
-  { id: '1038', name: 'Mitu Akter', area: 'Khulna', total: 2800, status: 'Delivered' },
+  { id: '1042', name: 'Nora Jensen', area: 'Shoreditch', total: 79, status: 'New' },
+  { id: '1041', name: 'Ryan Hayes', area: 'Camden', total: 74, status: 'New' },
+  { id: '1040', name: 'Sofia Keller', area: 'Berlin', total: 103, status: 'Packed' },
+  { id: '1039', name: 'Theo Adams', area: 'Paris', total: 38, status: 'On the way' },
+  { id: '1038', name: 'Maya Alvarez', area: 'Barcelona', total: 112, status: 'Delivered' },
 ];
 
-const tone = { New: 'accent', Packed: 'warning', 'On the way': 'info', Delivered: 'success' } as const;
+/** One colour family. It fades as the order gets done. */
+const dot = { New: 'bg-brand', Packed: 'bg-brand/60', 'On the way': 'bg-brand/30', Delivered: 'bg-muted-foreground/40' } as const;
 
 function Money({ amount }: { amount: number }) {
-  return <span className="whitespace-nowrap tabular-nums"><TakaSign className="mx-[-0.1em] inline size-[1.1em] align-[-0.2em]" strokeWidth={2} />{amount.toLocaleString('en-IN')}</span>;
+  return <span className="whitespace-nowrap tabular-nums">${amount.toLocaleString('en-US')}</span>;
 }
 
 function SideMenu({ shop, user }: { shop: string; user: string }) {
   return (
     <div className="flex h-full flex-col">
       <button type="button" className="flex items-center gap-2.5 rounded-xl p-2 text-left outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
-        <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground"><Store size={19} /></span>
+        <span className="dx-brand-gradient grid size-9 place-items-center rounded-lg text-brand-foreground"><Store size={19} /></span>
         <span className="min-w-0 flex-1 truncate text-sm font-semibold">{shop}</span>
         <ChevronDown size={16} />
       </button>
@@ -72,7 +76,7 @@ function SideMenu({ shop, user }: { shop: string; user: string }) {
             {links.map(({ label, icon: Icon, count }) => {
               const on = label === 'Overview';
               return (
-                <a key={label} href="#" aria-current={on ? 'page' : undefined} className={cn('flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring', on ? 'bg-muted font-medium' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground')}>
+                <a key={label} href="#" aria-current={on ? 'page' : undefined} className={cn('flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring', on ? 'bg-accent font-medium text-accent-foreground' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground')}>
                   <Icon size={18} variant={on ? 'solid' : 'outline'} /> <span className="flex-1">{label}</span>
                   {count && <span className="text-xs tabular-nums">{count}</span>}
                 </a>
@@ -92,7 +96,7 @@ function SideMenu({ shop, user }: { shop: string; user: string }) {
 /** Sales by day against the week before. Move over it, or use the arrow keys, to read a day. */
 function SalesChart({ days }: { days: Day[] }) {
   const [at, setAt] = React.useState<number>();
-  const top = Math.ceil(Math.max(...days.flatMap((day) => [day.now, day.before])) / 25000) * 25000;
+  const top = Math.ceil(Math.max(...days.flatMap((day) => [day.now, day.before])) / 1000) * 1000;
   const x = (i: number) => (i / (days.length - 1)) * 100;
   const y = (value: number) => 100 - (value / top) * 100;
   const path = (key: 'now' | 'before') => days.map((day, i) => `${i ? 'L' : 'M'}${x(i)} ${y(day[key])}`).join(' ');
@@ -126,11 +130,12 @@ function SalesChart({ days }: { days: Day[] }) {
         }}
       >
         {[0, 50, 100].map((line) => <span key={line} aria-hidden className="absolute inset-x-0 border-t" style={{ top: `${line}%` }} />)}
-        <svg data-chart viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" aria-hidden>
-          <path d={`${path('now')} L100 100 L0 100 Z`} className="fill-brand/8" />
+        <motion.svg data-chart viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" aria-hidden initial={{ clipPath: 'inset(-10% 100% -10% 0%)' }} whileInView={{ clipPath: 'inset(-10% -2% -10% 0%)' }} viewport={{ once: true }} transition={{ duration: 1.4, delay: 0.2, ease: [0.4, 0, 0.2, 1] }}>
+          <motion.path d={`${path('now')} L100 100 L0 100 Z`} fill="url(#dash-fill)" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.9 }} />
           <path d={path('before')} fill="none" className="stroke-muted-foreground/50" strokeWidth="2" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
           <path d={path('now')} fill="none" className="stroke-brand" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-        </svg>
+          <defs><linearGradient id="dash-fill" x2="0" y2="1"><stop stopColor="var(--brand)" stopOpacity="0.22" /><stop offset="1" stopColor="var(--brand-2)" stopOpacity="0" /></linearGradient></defs>
+        </motion.svg>
         {day && at !== undefined && (
           <>
             <span aria-hidden className="absolute inset-y-0 w-px bg-foreground/25" style={{ left: `${x(at)}%` }} />
@@ -151,9 +156,9 @@ function SalesChart({ days }: { days: Day[] }) {
 }
 
 /** The first screen of the day: what needs doing, how the week goes, and the latest orders. */
-export function DashboardShell({ className, shop = 'Tara Home', user = 'Adnan Hossain', kpis = defaultKpis, days = defaultDays, tasks = defaultTasks, orders = defaultOrders }: DashboardShellProps) {
+export function DashboardShell({ className, shop = 'Tara Home', user = 'Adam Hughes', kpis = defaultKpis, days = defaultDays, tasks = defaultTasks, orders = defaultOrders }: DashboardShellProps) {
   return (
-    <div className={cn('grid min-h-[860px] bg-background lg:grid-cols-[232px_1fr]', className)}>
+    <div className={cn('overflow-x-clip grid min-h-[860px] bg-background lg:grid-cols-[232px_1fr]', className)}>
       <aside className="hidden border-r p-3 lg:block"><SideMenu shop={shop} user={user} /></aside>
       <div className="min-w-0">
         <header className="flex h-16 items-center gap-3 border-b px-4 sm:px-6">
@@ -171,15 +176,16 @@ export function DashboardShell({ className, shop = 'Tara Home', user = 'Adnan Ho
         <main className="grid grid-cols-1 gap-6 p-4 sm:p-6">
           <h1 className="text-2xl font-semibold tracking-tight">This week</h1>
 
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border xl:grid-cols-4">
-            {kpis.map(({ label, value, money, suffix, change, lowIsGood }) => {
+          <dl className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+            {kpis.map(({ label, value, money, suffix, change, lowIsGood }, i) => {
               const good = change > 0 !== !!lowIsGood;
               return (
-                <div key={label} className="bg-card p-4 sm:p-5">
+                <Enter key={label} index={i} className={cn('relative isolate rounded-2xl border bg-card p-4 sm:p-5', !i && '[--muted-foreground:color-mix(in_oklab,var(--foreground)_78%,transparent)] border-transparent')}>
+                  {!i && <MeshGradient palette="iris" />}
                   <dt className="text-sm text-muted-foreground">{label}</dt>
-                  <dd className="mt-1.5 text-xl font-semibold tracking-tight sm:text-2xl">{money ? <Money amount={value} /> : <span className="tabular-nums">{value.toLocaleString('en-IN')}{suffix}</span>}</dd>
-                  <dd className={cn('mt-2 flex items-center gap-1.5 text-sm', good ? 'text-success' : 'text-destructive')}>{change > 0 ? <KpiUp size={15} /> : <KpiDown size={15} />} {Math.abs(change)}%<span className="hidden text-muted-foreground sm:inline">from last week</span></dd>
-                </div>
+                  <dd className="mt-1.5 text-xl font-semibold tracking-tight sm:text-2xl"><RollingNumber value={value} from={0} prefix={money && '$'} suffix={suffix} /></dd>
+                  <dd className={cn('mt-2 flex items-center gap-1.5 text-sm', good ? 'text-foreground' : 'text-destructive')}>{change > 0 ? <KpiUp size={15} /> : <KpiDown size={15} />} {Math.abs(change)}%<span className="hidden text-muted-foreground sm:inline">from last week</span></dd>
+                </Enter>
               );
             })}
           </dl>
@@ -196,11 +202,11 @@ export function DashboardShell({ className, shop = 'Tara Home', user = 'Adnan Ho
             <section aria-labelledby="dash-tasks" className="rounded-2xl border bg-card p-5">
               <h2 id="dash-tasks" className="font-semibold">Needs you today</h2>
               <ul className="mt-2 divide-y">
-                {tasks.map(({ title, text, action, icon: Icon }) => (
-                  <li key={title} className="flex gap-3.5 py-4 last:pb-0">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted"><Icon size={20} /></span>
-                    <div className="text-sm"><p className="font-medium">{title}</p><p className="mt-0.5 text-muted-foreground">{text}</p><button type="button" className="group mt-2 flex items-center gap-1 rounded font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring">{action} <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" /></button></div>
-                  </li>
+                {tasks.map(({ title, text, action, icon: Icon }, i) => (
+                  <Enter as="li" key={title} from="right" index={i} stagger={0.12} delay={0.2} className="flex gap-3.5 py-4 last:pb-0">
+                    <Icon size={20} className="mt-0.5 shrink-0 text-brand" />
+                    <div className="text-sm"><p className="font-medium">{title}</p><p className="mt-0.5 text-muted-foreground">{text}</p><button type="button" className="group mt-2 flex items-center gap-1 rounded font-medium text-accent-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">{action} <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" /></button></div>
+                  </Enter>
                 ))}
               </ul>
             </section>
@@ -216,7 +222,7 @@ export function DashboardShell({ className, shop = 'Tara Home', user = 'Adnan Ho
                     <TableCell className="hidden text-muted-foreground tabular-nums sm:table-cell">#{order.id}</TableCell>
                     <TableCell className="font-medium">{order.name}</TableCell>
                     <TableCell className="hidden text-muted-foreground sm:table-cell">{order.area}</TableCell>
-                    <TableCell><Badge variant={tone[order.status]}>{order.status}</Badge></TableCell>
+                    <TableCell><span className="flex items-center gap-2"><span className={cn('size-1.5 rounded-full', dot[order.status])} />{order.status}</span></TableCell>
                     <TableCell className="text-right font-medium"><Money amount={order.total} /></TableCell>
                   </TableRow>
                 ))}

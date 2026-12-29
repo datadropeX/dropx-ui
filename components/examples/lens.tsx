@@ -47,7 +47,7 @@ export function LensComponents() {
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle>Dhaka warehouse</CardTitle>
+            <CardTitle>London warehouse</CardTitle>
             <Badge variant="success" dot="pulse">Open</Badge>
           </div>
           <CardDescription>1,840 parcels today</CardDescription>
