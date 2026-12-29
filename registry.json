@@ -287,6 +287,34 @@
       ]
     },
     {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "category": "Forms",
+      "description": "One day or a range, as a field or an open calendar. Full keyboard, closed days, prices.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dropx/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "category": "Forms",
+      "description": "A place to drop files, with progress, retry and picture previews. Three looks.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/dropx/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
@@ -1430,6 +1458,193 @@
           "path": "registry/dropx/blocks/settings-profile.tsx",
           "type": "registry:component",
           "target": "components/blocks/settings-profile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-restaurant",
+      "type": "registry:block",
+      "title": "Restaurant hero",
+      "category": "Photo and motion",
+      "description": "Plates roll round a real table, and the served one tells you what it is.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/hero-restaurant.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-restaurant.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-booking",
+      "type": "registry:block",
+      "title": "Table booking",
+      "category": "Photo and motion",
+      "description": "Pick the actual table in a photo of the room. The light follows the choice.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/table-booking.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/table-booking.tsx"
+        }
+      ]
+    },
+    {
+      "name": "food-menu",
+      "type": "registry:block",
+      "title": "Food menu",
+      "category": "Shop",
+      "description": "Point at a dish and its plate rolls in. Filter by diet, then order.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/food-menu.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/food-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-estate",
+      "type": "registry:block",
+      "title": "Estate hero",
+      "category": "Photo and motion",
+      "description": "One house at every hour. Drag the sun down and the windows light up one by one.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/hero-estate.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-estate.tsx"
+        }
+      ]
+    },
+    {
+      "name": "property-map",
+      "type": "registry:block",
+      "title": "Property map",
+      "category": "Website",
+      "description": "Homes on a list and on a map that move together, with a budget and bedrooms.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/property-map.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/property-map.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hotel-rooms",
+      "type": "registry:block",
+      "title": "Hotel rooms",
+      "category": "Photo and motion",
+      "description": "The room you choose opens up, and the price follows the nights, guests and rate.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/hotel-rooms.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hotel-rooms.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gym-classes",
+      "type": "registry:block",
+      "title": "Gym classes",
+      "category": "Photo and motion",
+      "description": "A week of classes. The day stands behind the athlete in huge letters.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/gym-classes.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/gym-classes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "course-page",
+      "type": "registry:block",
+      "title": "Course page",
+      "category": "Photo and motion",
+      "description": "A potter's wheel that really turns, and lessons that set its speed.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/course-page.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/course-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-seats",
+      "type": "registry:block",
+      "title": "Event seats",
+      "category": "Photo and motion",
+      "description": "Choose seats and see the stage from each one.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/event-seats.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/event-seats.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pos-counter",
+      "type": "registry:block",
+      "title": "Shop counter",
+      "category": "Daily work",
+      "description": "Scan or tap, take cash, card or phone, and it counts the change.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/pos-counter.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pos-counter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "blog-article",
+      "type": "registry:block",
+      "title": "Article",
+      "category": "Website",
+      "description": "A wide photo, a contents list that follows the reading, and text that can grow.",
+      "dependencies": [
+        "dropx-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/dropx/blocks/blog-article.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/blog-article.tsx"
         }
       ]
     }

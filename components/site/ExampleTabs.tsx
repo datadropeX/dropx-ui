@@ -17,8 +17,8 @@ const panel = 'animate-none! outline-none focus-visible:ring-[3px] focus-visible
 export function ExampleTabs({ title, note, code, preview, children }: { title: string; note: string; code: string; preview: React.ReactNode; children: React.ReactNode }) {
   const guide = React.useContext(GuideContext);
   return (
-    <Tabs defaultValue="preview" className="mt-4 gap-0 overflow-hidden rounded-2xl border bg-card">
-      <div className="flex items-center justify-between gap-3 border-b p-2">
+    <Tabs defaultValue="preview" className="mt-4 gap-0 overflow-hidden rounded-2xl bg-muted">
+      <div className="flex items-center justify-between gap-3 p-2.5">
         <TabsList size="sm" aria-label={`${title} example`}>
           <TabsTrigger value="preview">Preview</TabsTrigger>
           <TabsTrigger value="code">Code</TabsTrigger>

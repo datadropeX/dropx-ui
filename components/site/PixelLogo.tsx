@@ -11,7 +11,7 @@ const PIXEL = 4.2;
 type Pixel = { homeX: number; homeY: number; x: number; y: number; vx: number; vy: number; part: number; shade: number };
 
 /** Sample the original vector into square pixels, then spring each one back home. */
-export function PixelLogo() {
+export function PixelLogo({ plain = false, className }: { plain?: boolean; className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -186,6 +186,7 @@ export function PixelLogo() {
     };
   }, []);
 
+  if (plain) return <canvas ref={canvasRef} width={SIZE} height={SIZE} role="img" aria-label="DropX mark made of small squares" className={className} />;
   return (
     <figure className="relative mx-auto w-full max-w-[560px] select-none" aria-label="DataDropX logo made of tiny square pixels that react to your cursor">
       <div className="relative aspect-square">

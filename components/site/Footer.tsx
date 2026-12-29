@@ -1,65 +1,32 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'dropx-icons/react';
+import { ArrowRight } from 'dropx-icons/react';
 import { Button } from '@/registry/dropx/ui/button';
-import { Logo } from './Logo';
-import { FooterWordmark } from './FooterWordmark';
 import { CookieSettings } from './CookieNotice';
+import { PixelLogo } from './PixelLogo';
 import { GITHUB_URL, ICONS_URL } from '@/lib/site';
 
-const groups = [
-  { title: 'Explore', links: [{ label: 'Components', href: '/components/' }, { label: 'Blocks', href: '/blocks/' }, { label: 'DropX Icons', href: ICONS_URL }] },
-  { title: 'Get started', links: [{ label: 'Documentation', href: '/docs/' }, { label: 'Installation', href: '/docs/installation/' }, { label: 'Build with AI', href: '/docs/ai/' }, { label: 'Your first button', href: '/components/button/' }] },
-  { title: 'Connect', links: [{ label: 'GitHub', href: GITHUB_URL }, { label: 'DataDropX', href: 'https://datadropx.net' }] },
+const links = [
+  { label: 'Blocks', href: '/blocks/' }, { label: 'Components', href: '/components/' }, { label: 'Docs', href: '/docs/' }, { label: 'Build with AI', href: '/docs/ai/' },
+  { label: 'DropX Icons', href: ICONS_URL }, { label: 'GitHub', href: GITHUB_URL }, { label: 'Privacy', href: '/privacy/' },
 ];
-
-const linkClass = 'group inline-flex items-center gap-1 text-[15px] text-muted-foreground transition-colors hover:text-foreground';
+const look = 'rounded outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring';
 
 export function Footer() {
   return (
-    <footer className="wrap pb-4 sm:pb-6">
-      <div className="@container relative overflow-hidden rounded-2xl border bg-subtle">
-        <div className="relative px-6 sm:px-10 lg:px-14">
-          <div className="grid gap-12 pt-12 pb-12 sm:pt-16 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
-            <div>
-              <Link href="/" className="brand inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight">
-                <Logo size={27} animate={false} />DropX <span className="-ml-1.5 font-normal text-muted-foreground">UI</span>
-              </Link>
-              <p className="mt-6 max-w-md text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-4xl">
-                Copy the code. Keep the code.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Button asChild variant="brand"><Link href="/components/">Pick a component <ArrowRight /></Link></Button>
-                <Button asChild variant="outline"><a href={GITHUB_URL}>View on GitHub <ArrowUpRight /></a></Button>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3">
-              {groups.map((group) => (
-                <nav key={group.title} aria-label={`Footer ${group.title}`}>
-                  <h2 className="mb-4 text-sm font-semibold">{group.title}</h2>
-                  <ul className="grid gap-3">
-                    {group.links.map(({ href, label }) => (
-                      <li key={href}>
-                        {href.startsWith('/') ? (
-                          <Link href={href} className={linkClass}>{label}</Link>
-                        ) : (
-                          <a href={href} className={linkClass}>
-                            {label}
-                            <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                          </a>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              ))}
-            </div>
+    <footer className="border-t">
+      <div className="wrap">
+        <div className="grid items-end gap-x-10 md:grid-cols-[1fr_auto]">
+          <div className="pt-14 pb-6 md:pb-14">
+            <p className="text-[clamp(34px,3.9vw,58px)] leading-[1.02] font-semibold tracking-[-0.05em]">Copy the code.<br />Keep the code.</p>
+            <Button asChild variant="brand" size="lg" className="mt-7"><Link href="/blocks/">Pick a block <ArrowRight /></Link></Button>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t py-5 text-sm text-muted-foreground">
-            <p>Made by <a href="https://datadropx.net" className="font-medium text-foreground hover:text-brand">DataDropX</a></p>
-            <p className="flex flex-wrap items-center gap-x-5 gap-y-2"><Link href="/privacy/" className="transition-colors hover:text-foreground">Privacy</Link><CookieSettings className="rounded outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring" /><span>MIT licence. Free for client and paid work.</span></p>
-          </div>
+          <PixelLogo plain className="aspect-square w-[min(460px,84vw)] max-md:-ml-12" />
         </div>
-        <FooterWordmark />
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-2.5 border-t pt-5 pb-8 text-muted-foreground">
+          {links.map(({ label, href }) => (href.startsWith('/') ? <Link key={href} href={href} className={look}>{label}</Link> : <a key={href} href={href} className={look}>{label}</a>))}
+          <CookieSettings className={look} />
+          <p className="md:ml-auto">Made by <a href="https://datadropx.net" className={`font-medium text-foreground ${look}`}>DataDropX</a>. MIT licence.</p>
+        </div>
       </div>
     </footer>
   );

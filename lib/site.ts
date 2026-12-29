@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { alsoCalled } from './catalog';
+import shots from './shots.json';
 
 export const SITE_URL = 'https://ui.datadropx.net';
 export const ICONS_URL = 'https://icon.datadropx.net';
@@ -53,9 +55,61 @@ export function getPropTypes(item: Item) {
   return start < 0 ? '' : lines.slice(start, end).join('\n').trim();
 }
 
+export type BlockCard = {
+  name: string;
+  title: string;
+  description: string;
+  category: string;
+  command: string;
+  /** Everything the search looks in. */
+  words: string;
+  /** The picture in public/shots. height is the real height at 1280px, up to 1400. */
+  shot?: { height: number; dark: boolean };
+};
+
+export function getCard({ name, title, description, category }: Item): BlockCard {
+  return { name, title, description, category, command: addCommand(name), words: `${title} ${description} ${category} ${alsoCalled[name] ?? ''}`.toLowerCase(), shot: (shots as Record<string, BlockCard['shot']>)[name] };
+}
+
+export type Editable = { name: string; value: string };
+
+/** The short texts a block takes as props, with what they say by default. */
+export function getEditable(item: Item): Editable[] {
+  const source = getSource(item);
+  const own = source.slice(source.lastIndexOf('\nexport function'));
+  const head = own.slice(0, own.indexOf(') {'));
+  return ['brand', 'shop', 'service', 'title', 'text'].flatMap((name) => {
+    const value = head.match(new RegExp(`\\b${name} = (?:'([^'\\n]*)'|"([^"\\n]*)")`));
+    return value ? [{ name, value: value[1] ?? value[2] }] : [];
+  });
+}
+
+/** Blocks whose main colour is one variable. */
+const colored: Record<string, string> = { 'hero-beauty': '--button', 'hero-serum': '--button', 'hero-dental': '--button', 'hero-spa': '--ink', 'hero-harbor': '--ink', 'hero-estate': '--ink', 'hotel-rooms': '--ink' };
+export function getColor(item: Item) {
+  const name = colored[item.name];
+  const value = name && getSource(item).match(new RegExp(`\\[${name}:(#[0-9a-f]{6})\\]`))?.[1];
+  return value ? { name, value } : undefined;
+}
+
 export const addCommand = (name: string) => `npx shadcn@latest add ${SITE_URL}/r/${name}.json`;
 
 export const usage: Record<string, string> = {
+  'date-picker': `import { Calendar, DatePicker, DateRangePicker } from "@/components/ui/date-picker"
+
+<DatePicker aria-label="Delivery day" onValueChange={setDay} />
+<DateRangePicker aria-label="Stay" onValueChange={setStay} />
+<Calendar isClosed={(day) => day.getDay() === 0} />`,
+  'file-upload': `import { FileUpload } from "@/components/ui/file-upload"
+
+<FileUpload
+  accept="image/*,.pdf"
+  maxSize={10}
+  upload={async (file, { signal }) => {
+    const response = await fetch("/api/upload", { method: "POST", body: file, signal })
+    if (!response.ok) throw new Error("upload")
+  }}
+/>`,
   button: `import { Button } from "@/components/ui/button"
 
 <Button>Get started</Button>
@@ -232,9 +286,9 @@ import { Input } from "@/components/ui/input"
 </Tooltip>`,
   "label": "import { Label } from \"@/components/ui/label\"\n\n<Label htmlFor=\"email\">Email address</Label>\n<Input id=\"email\" />",
   "textarea": "import { Textarea } from \"@/components/ui/textarea\"\n\n<Textarea placeholder=\"Note for the rider\" maxLength={120} showCount />",
-  "select": "import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\n<Select defaultValue=\"london\">\n  <SelectTrigger><SelectValue placeholder=\"Pick an area\" /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value=\"london\">London</SelectItem>\n    <SelectItem value=\"ctg\">Manchester</SelectItem>\n  </SelectContent>\n</Select>",
-  "radio-group": "import { RadioGroup, RadioGroupItem, RadioCard } from \"@/components/ui/radio-group\"\n\n<RadioGroup defaultValue=\"express\">\n  <RadioCard value=\"standard\">Standard delivery</RadioCard>\n  <RadioCard value=\"express\">Express delivery</RadioCard>\n</RadioGroup>\n\n<RadioGroup defaultValue=\"cod\" className=\"flex gap-4\">\n  <Label><RadioGroupItem value=\"cod\" /> Cash on delivery</Label>\n  <Label><RadioGroupItem value=\"bkash\" /> Wallet</Label>\n</RadioGroup>",
-  "slider": "import { Slider } from \"@/components/ui/slider\"\n\n<Slider defaultValue={[400, 1600]} max={2000} step={50} showValue format={(n) => `\u09f3 ${n}`} />",
+  "select": "import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\n<Select defaultValue=\"london\">\n  <SelectTrigger><SelectValue placeholder=\"Pick an area\" /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value=\"london\">London</SelectItem>\n    <SelectItem value=\"manchester\">Manchester</SelectItem>\n  </SelectContent>\n</Select>",
+  "radio-group": "import { RadioGroup, RadioGroupItem, RadioCard } from \"@/components/ui/radio-group\"\n\n<RadioGroup defaultValue=\"express\">\n  <RadioCard value=\"standard\">Standard delivery</RadioCard>\n  <RadioCard value=\"express\">Express delivery</RadioCard>\n</RadioGroup>\n\n<RadioGroup defaultValue=\"cod\" className=\"flex gap-4\">\n  <Label><RadioGroupItem value=\"cod\" /> Cash on delivery</Label>\n  <Label><RadioGroupItem value=\"wallet\" /> Wallet</Label>\n</RadioGroup>",
+  "slider": "import { Slider } from \"@/components/ui/slider\"\n\n<Slider defaultValue={[400, 1600]} max={2000} step={50} showValue format={(n) => `\$${n}`} />",
   "number-input": "import { NumberInput } from \"@/components/ui/number-input\"\n\n<NumberInput defaultValue={2} min={1} max={10} onValueChange={setQty} />",
   "progress": "import { Progress } from \"@/components/ui/progress\"\n\n<Progress value={68} />\n<Progress size=\"sm\" /> {/* no value: loops */}",
   "skeleton": "import { Skeleton } from \"@/components/ui/skeleton\"\n\n<Skeleton className=\"size-12 rounded-full\" />\n<Skeleton className=\"h-4 w-48\" />",
@@ -242,7 +296,7 @@ import { Input } from "@/components/ui/input"
   "toast": "import { Toaster, toast } from \"@/components/ui/toast\"\n\n// Once, near the root of your app:\n<Toaster />\n\n// Anywhere:\ntoast({ title: \"Added to cart\", variant: \"success\", action: { label: \"Undo\", onClick: undo } })\ntoast.error(\"Payment failed\", \"Try again\")",
   "avatar": "import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from \"@/components/ui/avatar\"\n\n<Avatar size=\"lg\" status=\"online\">\n  <AvatarImage src=\"/nora.jpg\" alt=\"Nora\" />\n  <AvatarFallback>NJ</AvatarFallback>\n</Avatar>\n\n<AvatarGroup max={4}>{/* avatars */}</AvatarGroup>",
   "kbd": "import { Kbd, KbdGroup } from \"@/components/ui/kbd\"\n\n<KbdGroup><Kbd>Ctrl</Kbd>+<Kbd>K</Kbd></KbdGroup>",
-  "table": "import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from \"@/components/ui/table\"\n\n<Table>\n  <TableHeader>\n    <TableRow><TableHead>Order</TableHead><TableHead>Total</TableHead></TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>#1042</TableCell><TableCell>\u09f3 1,250</TableCell></TableRow>\n  </TableBody>\n</Table>",
+  "table": "import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from \"@/components/ui/table\"\n\n<Table>\n  <TableHeader>\n    <TableRow><TableHead>Order</TableHead><TableHead>Total</TableHead></TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>#1042</TableCell><TableCell>$1,250</TableCell></TableRow>\n  </TableBody>\n</Table>",
   "separator": "import { Separator } from \"@/components/ui/separator\"\n\n<Separator />\n<Separator>or</Separator>\n<Separator orientation=\"vertical\" />",
   "accordion": "import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from \"@/components/ui/accordion\"\n\n<Accordion type=\"single\" collapsible variant=\"separated\">\n  <AccordionItem value=\"free\">\n    <AccordionTrigger>Is it really free?</AccordionTrigger>\n    <AccordionContent>Yes, MIT licence.</AccordionContent>\n  </AccordionItem>\n</Accordion>",
   "breadcrumb": "import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from \"@/components/ui/breadcrumb\"\n\n<Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem><BreadcrumbLink href=\"/\">Home</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem><BreadcrumbPage>Organic honey</BreadcrumbPage></BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>",

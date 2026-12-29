@@ -9,7 +9,7 @@ import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({ title: 'Icons', description: 'DropX Icons install with DropX UI. How to use, size, colour and animate them.', path: '/docs/icons/', picture: 'docs' });
 
-const block = 'mt-5 border bg-subtle shadow-none';
+const block = 'mt-5';
 const sample = [Cart, Bag, DeliveryTruck, CashOnDelivery, MobilePayment, Wallet, PaymentSuccess, Notification, Heart, Search, Settings, AiSparkle];
 const variants = ['outline', 'solid', 'duotone'] as const;
 
@@ -18,7 +18,7 @@ export default function IconsPage() {
     <>
       <DocHead title="Icons">500 icons drawn to match the components. There is nothing to set up: they arrive with the theme, and the components already use them.</DocHead>
 
-      <div className="divide-y rounded-xl border bg-subtle">
+      <div className="divide-y rounded-2xl bg-muted">
         {variants.map((variant) => (
           <div key={variant} className="grid gap-4 px-5 py-5 sm:grid-cols-[80px_1fr] sm:items-center">
             <p className="font-mono text-[13px] text-muted-foreground">{variant}</p>
@@ -41,7 +41,7 @@ export default function IconsPage() {
       </Section>
 
       <Section title="In blocks">
-        <P>Every block takes all its icons from this package, and the build stops if one does not. Each block page lists the icons it uses, with an import you can copy. When you add your own, pick from the same set so the line weight stays equal.</P>
+        <P>Every block takes all its icons from this package, and the build stops if one does not. Each block page shows the icons it uses. When you add your own, pick from the same set so the line weight stays equal.</P>
       </Section>
 
       <Section title="Options">
@@ -60,7 +60,7 @@ export default function IconsPage() {
 
       <Section title="Motion with the button">
         <P>An icon with <C>animate</C> moves when the pointer is on the icon. Add <C>dx-trigger</C> to the parent to play it when the whole button is hovered or focused.</P>
-        <div className="mt-5 rounded-xl border bg-subtle p-6"><Button variant="outline" className="dx-trigger"><Notification animate /> Hover this button</Button></div>
+        <div className="mt-5 rounded-2xl bg-muted p-6"><Button variant="outline" className="dx-trigger"><Notification animate /> Hover this button</Button></div>
         <CodeBlock code={`<Button variant="outline" className="dx-trigger">\n  <Notification animate /> Hover this button\n</Button>`} className={block} />
       </Section>
 

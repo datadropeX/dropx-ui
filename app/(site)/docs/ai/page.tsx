@@ -11,7 +11,7 @@ import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({ title: 'Build with AI', description: 'Use DropX UI with Claude, Cursor, Codex or VS Code: one setup message, requests to copy, and fewer tokens.', path: '/docs/ai/', picture: 'docs-ai' });
 
-const block = 'mt-5 border bg-subtle shadow-none';
+const block = 'mt-5';
 const round = (value: number) => (value > 2000 ? `${Math.round(value / 1000)}k` : (Math.round(value / 100) * 100).toLocaleString('en-US'));
 
 const uses = (...names: string[]) => names.map((name) => ({ label: (getBlock(name) ?? getItem(name))!.title, href: `/${getBlock(name) ? 'blocks' : 'components'}/${name}/` }));

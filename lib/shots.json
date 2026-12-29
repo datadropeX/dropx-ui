@@ -1,0 +1,202 @@
+{
+ "billing-plan": {
+  "height": 761,
+  "dark": true
+ },
+ "blog-article": {
+  "height": 1400,
+  "dark": true
+ },
+ "booking-slots": {
+  "height": 600,
+  "dark": true
+ },
+ "checkout-summary": {
+  "height": 951,
+  "dark": true
+ },
+ "command-palette": {
+  "height": 643,
+  "dark": true
+ },
+ "contact-form": {
+  "height": 658,
+  "dark": true
+ },
+ "course-page": {
+  "height": 1400,
+  "dark": false
+ },
+ "cta-panel": {
+  "height": 465,
+  "dark": true
+ },
+ "dashboard-shell": {
+  "height": 1037,
+  "dark": true
+ },
+ "event-seats": {
+  "height": 1164,
+  "dark": false
+ },
+ "faq-split": {
+  "height": 609,
+  "dark": true
+ },
+ "feature-bento": {
+  "height": 1162,
+  "dark": true
+ },
+ "feature-tabs": {
+  "height": 817,
+  "dark": true
+ },
+ "food-menu": {
+  "height": 1175,
+  "dark": false
+ },
+ "footer-hills": {
+  "height": 860,
+  "dark": false
+ },
+ "footer-newsletter": {
+  "height": 390,
+  "dark": true
+ },
+ "gym-classes": {
+  "height": 860,
+  "dark": false
+ },
+ "hero-beauty": {
+  "height": 860,
+  "dark": true
+ },
+ "hero-dental": {
+  "height": 850,
+  "dark": false
+ },
+ "hero-estate": {
+  "height": 900,
+  "dark": false
+ },
+ "hero-fabric": {
+  "height": 916,
+  "dark": true
+ },
+ "hero-harbor": {
+  "height": 989,
+  "dark": false
+ },
+ "hero-observatory": {
+  "height": 881,
+  "dark": false
+ },
+ "hero-planet": {
+  "height": 860,
+  "dark": false
+ },
+ "hero-product": {
+  "height": 1015,
+  "dark": true
+ },
+ "hero-restaurant": {
+  "height": 860,
+  "dark": false
+ },
+ "hero-serum": {
+  "height": 860,
+  "dark": false
+ },
+ "hero-signup": {
+  "height": 700,
+  "dark": true
+ },
+ "hero-spa": {
+  "height": 881,
+  "dark": false
+ },
+ "hotel-rooms": {
+  "height": 1089,
+  "dark": false
+ },
+ "how-it-works": {
+  "height": 797,
+  "dark": true
+ },
+ "invoice": {
+  "height": 1051,
+  "dark": true
+ },
+ "logo-cloud": {
+  "height": 411,
+  "dark": true
+ },
+ "navbar-menu": {
+  "height": 564,
+  "dark": true
+ },
+ "order-tracking": {
+  "height": 668,
+  "dark": true
+ },
+ "orders-table": {
+  "height": 854,
+  "dark": true
+ },
+ "pos-counter": {
+  "height": 820,
+  "dark": true
+ },
+ "pricing-compare": {
+  "height": 1147,
+  "dark": true
+ },
+ "pricing-membership": {
+  "height": 800,
+  "dark": true
+ },
+ "pricing-toggle": {
+  "height": 913,
+  "dark": true
+ },
+ "product-detail": {
+  "height": 988,
+  "dark": true
+ },
+ "product-grid": {
+  "height": 1140,
+  "dark": true
+ },
+ "property-map": {
+  "height": 820,
+  "dark": true
+ },
+ "settings-profile": {
+  "height": 1105,
+  "dark": true
+ },
+ "shop-bento": {
+  "height": 1018,
+  "dark": true
+ },
+ "sign-in-split": {
+  "height": 760,
+  "dark": true
+ },
+ "stats-row": {
+  "height": 404,
+  "dark": true
+ },
+ "table-booking": {
+  "height": 779,
+  "dark": false
+ },
+ "team-members": {
+  "height": 630,
+  "dark": true
+ },
+ "testimonials-grid": {
+  "height": 778,
+  "dark": true
+ }
+}

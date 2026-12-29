@@ -147,6 +147,30 @@ export const api: Record<string, Api> = {
     }],
     keys: [['← →', 'Moves one step'], ['Page Up, Page Down', 'Moves ten steps'], ['Home, End', 'Goes to the lowest or highest value']],
   },
+  'date-picker': {
+    parts: [
+      { part: 'Calendar, DatePicker', props: [['value', 'Date | null', '', 'The day, when you control it. null is empty'], ['defaultValue', 'Date', '', 'The day it starts with'], ['onValueChange', '(day?: Date) => void', '', 'Runs when a day is picked or cleared']] },
+      { part: 'RangeCalendar, DateRangePicker', props: [['value', '{ from: Date; to?: Date } | null', '', 'The range, when you control it'], ['defaultValue', '{ from: Date; to?: Date }', '', 'The range it starts with'], ['onValueChange', '(range?: DateRange) => void', '', 'Runs after each press. to is missing until the second one']] },
+      { part: 'All four', props: [['min, max', 'Date', '', 'The first and last day that can be picked'], ['isClosed', '(day: Date) => boolean', '', 'Closes a day. A range never runs over a closed day'], ['note', '(day: Date) => ReactNode', '', 'A short line under the number, like a price'], ['months', '1 | 2', '1', 'Months side by side. DateRangePicker shows 2'], ['weekStartsOn', 'number', '0', '0 is Sunday, 1 is Monday'], ['locale', 'string', '"en-US"', 'The language of days and months']] },
+      { part: 'DatePicker, DateRangePicker', props: [['placeholder', 'string', '"Pick a day"', 'Shown while it is empty'], ['clearable', 'boolean', 'false', 'Adds a cross that empties the field'], ['format', 'Intl.DateTimeFormatOptions', '', 'How the date is written in the field'], ['align', '"start" | "center" | "end"', '"start"', 'Where the calendar lines up'], ['disabled', 'boolean', 'false', 'Locks the field']] },
+    ],
+    keys: [['← → ↑ ↓', 'Moves a day or a week'], ['Home, End', 'Goes to the start or end of the week'], ['Page Up, Page Down', 'Moves a month. With Shift, a year'], ['Enter, Space', 'Picks the day'], ['Esc', 'Closes the calendar']],
+  },
+  'file-upload': {
+    parts: [{
+      part: 'FileUpload', rest: 'div', props: [
+        ['upload', '(file, { onProgress, signal }) => unknown', '', 'Sends one file. Throw to show the error. Without it, files wait in the list'],
+        ['onItemsChange', '(items: UploadItem[]) => void', '', 'Runs when the list changes'],
+        ['accept', 'string', '', 'Same as on an input, like "image/*,.pdf"'],
+        ['maxFiles', 'number', '5', 'The most files in the list'],
+        ['maxSize', 'number', '10', 'The biggest file, in megabytes'],
+        ['variant', '"box" | "row" | "tiles"', '"box"', "The look. tiles shows pictures in a grid"],
+        ['title, hint', 'ReactNode', '', 'Your own words in the drop area'],
+        ['name', 'string', '', 'Sends the files with a form'],
+      ],
+    }],
+    keys: [['Enter, Space', 'Opens the file window'], ['Ctrl + V', 'Adds a copied file'], ['Tab', 'Moves to retry and remove']],
+  },
   'number-input': {
     parts: [{
       part: 'NumberInput', rest: 'input', props: [

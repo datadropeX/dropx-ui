@@ -7,14 +7,14 @@ import { toast } from '@/registry/dropx/ui/toast';
 import { cn } from '@/registry/dropx/lib/utils';
 import { itemIn, track } from '@/lib/analytics';
 
-export function CopyButton({ value, className, label, ariaLabel = 'Copy', ai }: { value: string; className?: string; label?: string; ariaLabel?: string; ai?: boolean }) {
+export function CopyButton({ value, className, label, ariaLabel = 'Copy', ai, strong }: { value: string; className?: string; label?: string; ariaLabel?: string; ai?: boolean; /** The main action of a page. */ strong?: boolean }) {
   const [done, setDone] = React.useState(false);
   return (
     <Button
       type="button"
-      variant="outline"
+      variant={strong ? 'brand' : 'outline'}
       size={label ? 'sm' : 'icon-sm'}
-      className={cn('bg-card/90', className)}
+      className={cn(!strong && 'bg-card/90', className)}
       aria-label={done ? 'Copied' : ariaLabel}
       onClick={async () => {
         try {
@@ -29,7 +29,7 @@ export function CopyButton({ value, className, label, ariaLabel = 'Copy', ai }: 
         setTimeout(() => setDone(false), 1400);
       }}
     >
-      {done ? <Check className="text-success!" /> : ai ? <AiSparkle /> : <Copy />}
+      {done ? <Check className={strong ? '' : 'text-success!'} /> : ai ? <AiSparkle /> : <Copy />}
       {label && (done ? 'Copied' : label)}
     </Button>
   );

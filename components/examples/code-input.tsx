@@ -6,7 +6,7 @@ import { CodeInput } from '@/registry/dropx/ui/code-input';
 export function CodeInputCheck() {
   const check = (code: string) => new Promise<boolean>((resolve) => setTimeout(() => resolve(code === '123456'), 1100));
   return (
-    <div className="grid justify-items-center gap-4 text-center">
+    <div className="grid w-full grid-cols-[minmax(0,1fr)] justify-items-center gap-4 text-center">
       <CodeInput aria-label="Code from the text message" group={3} size="lg" onComplete={check} />
       <p className="text-sm text-muted-foreground">We sent 6 digits to •••• ••• 482</p>
     </div>

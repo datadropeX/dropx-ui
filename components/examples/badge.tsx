@@ -82,7 +82,7 @@ export function BadgeWithIcon() {
 export function BadgeAsLink() {
   return (
     <Badge asChild variant="accent">
-      <Link href="/blocks/">39 blocks</Link>
+      <Link href="/blocks/">50 blocks</Link>
     </Badge>
   );
 }

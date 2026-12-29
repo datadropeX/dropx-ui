@@ -75,7 +75,7 @@ export function CheckoutSummary({
   lines: start = defaultLines,
   deliveries = defaultDeliveries,
   payments = defaultPayments,
-  checkCode = (code) => (code === 'EID10' ? 0.1 : undefined),
+  checkCode = (code) => (code === 'WELCOME10' ? 0.1 : undefined),
   onPay = wait,
 }: CheckoutSummaryProps) {
   const [lines, setLines] = React.useState(start);
@@ -167,7 +167,7 @@ export function CheckoutSummary({
               <Button type="submit" variant="outline" disabled={!code.trim()}>Apply</Button>
             </form>
           )}
-          <p role="status" className="text-sm text-destructive">{codeError && <span className="mt-2 block">That code does not work. Try EID10.</span>}</p>
+          <p role="status" className="text-sm text-destructive">{codeError && <span className="mt-2 block">That code does not work. Try WELCOME10.</span>}</p>
 
           <dl className="mt-5 grid gap-2.5 text-[15px]">
             <div className="flex justify-between"><dt className="text-muted-foreground">Products</dt><dd><Money amount={subtotal} /></dd></div>

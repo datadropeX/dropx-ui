@@ -24,24 +24,10 @@
 .dark { --site-subtle: #0f1014; }
 body { font-feature-settings: 'cv11', 'ss01'; }
 .bg-subtle { background: var(--site-subtle); }
-.bg-lines {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-.fade-mask { mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 85%); }
-.fade-bottom { mask-image: linear-gradient(to bottom, #000 70%, transparent); }
-.eyebrow { font-size: 0.8125rem; font-weight: 600; color: var(--brand); letter-spacing: 0.01em; }
 
 .wrap { --gutter: 16px; width: min(1440px, 100% - 2 * var(--gutter)); margin-inline: auto; }
 @media (min-width: 640px) { .wrap { --gutter: 24px; } }
 
-.bg-dots {
-  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 11%, transparent) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
-}
 
 /* shiki dual theme */
 .code-block pre { background: transparent !important; margin: 0; }
@@ -63,7 +49,6 @@ body { font-feature-settings: 'cv11', 'ss01'; }
 @keyframes lg-t { from { transform: scale(0) rotate(-90deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .logo-anim path { animation: none; } }
 
-.site-header { background: linear-gradient(var(--background), transparent); }
 :root { color-scheme: light; }
 :root.dark { color-scheme: dark; }
 
@@ -120,42 +105,10 @@ html[data-theme-transition]::view-transition-group(root) { animation-duration: 0
 @media (prefers-reduced-motion: reduce) { #page-loader { display: none; } }
 @media print { #page-loader { display: none; } }
 
-/* Footer name, cut into square pixels by lines in the footer colour. */
-.footer-mark {
-  --px: 5px;
-  position: relative;
-  container-type: inline-size;
-  height: 17.5cqw;
-  overflow: hidden;
-  user-select: none;
-}
-.footer-mark span {
-  position: absolute;
-  inset: 0;
-  font-size: 23.5cqw;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  text-align: center;
-  white-space: nowrap;
-  color: transparent;
-  background-image:
-    linear-gradient(to right, var(--site-subtle) 1.5px, transparent 1.5px),
-    linear-gradient(to bottom, var(--site-subtle) 1.5px, transparent 1.5px),
-    linear-gradient(var(--mark), var(--mark));
-  background-size: var(--px) var(--px), var(--px) var(--px), auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  --mark: color-mix(in oklab, var(--foreground) 16%, var(--site-subtle));
-}
-.footer-mark .footer-mark-lit {
-  background-image:
-    linear-gradient(to right, var(--site-subtle) 1.5px, transparent 1.5px),
-    linear-gradient(to bottom, var(--site-subtle) 1.5px, transparent 1.5px),
-    linear-gradient(100deg, var(--brand), var(--brand-2));
-  mask-image: radial-gradient(circle 24cqw at var(--mx, 50%) var(--my, 50%), #000 10%, transparent 100%);
-  opacity: 0;
-  transition: opacity 0.35s ease-out;
-}
-.footer-mark:hover .footer-mark-lit { opacity: 1; }
-@media (min-width: 768px) { .footer-mark { --px: 8px; } }
+/* The colour slider on the home page. */
+.hue-slider { appearance: none; display: block; width: 100%; height: 56px; margin: 0; background: none; cursor: grab; outline: none; }
+.hue-slider::-webkit-slider-runnable-track { height: 22px; border-radius: 12px; border: 2px solid #fff; background: linear-gradient(90deg, oklch(0.62 0.18 0), oklch(0.62 0.18 30), oklch(0.62 0.18 60), oklch(0.62 0.18 90), oklch(0.62 0.18 120), oklch(0.62 0.18 150), oklch(0.62 0.18 180), oklch(0.62 0.18 210), oklch(0.62 0.18 240), oklch(0.62 0.18 270), oklch(0.62 0.18 300), oklch(0.62 0.18 330), oklch(0.62 0.18 360)); }
+.hue-slider::-moz-range-track { height: 20px; border-radius: 12px; border: 2px solid #fff; background: linear-gradient(90deg, oklch(0.62 0.18 0), oklch(0.62 0.18 30), oklch(0.62 0.18 60), oklch(0.62 0.18 90), oklch(0.62 0.18 120), oklch(0.62 0.18 150), oklch(0.62 0.18 180), oklch(0.62 0.18 210), oklch(0.62 0.18 240), oklch(0.62 0.18 270), oklch(0.62 0.18 300), oklch(0.62 0.18 330), oklch(0.62 0.18 360)); }
+.hue-slider::-webkit-slider-thumb { appearance: none; width: 44px; height: 44px; margin-top: -13px; border: 9px solid var(--brand); border-radius: 14px; background: #fff; box-shadow: 0 0 0 3px #fff; }
+.hue-slider::-moz-range-thumb { width: 28px; height: 28px; border: 9px solid var(--brand); border-radius: 14px; background: #fff; box-shadow: 0 0 0 3px #fff; }
+.hue-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--primary); }

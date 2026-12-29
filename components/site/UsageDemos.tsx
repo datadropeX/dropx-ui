@@ -39,7 +39,7 @@ export function FieldsDemo() {
           <Label htmlFor="use-area">Area</Label>
           <Select value={area} onValueChange={setArea}>
             <SelectTrigger id="use-area"><SelectValue placeholder="Pick an area" /></SelectTrigger>
-            <SelectContent><SelectItem value="london">London</SelectItem><SelectItem value="ctg">Manchester</SelectItem></SelectContent>
+            <SelectContent><SelectItem value="london">London</SelectItem><SelectItem value="manchester">Manchester</SelectItem></SelectContent>
           </Select>
         </div>
         <div className="grid gap-2"><Label>Jars</Label><NumberInput aria-label="Jars" value={quantity} onValueChange={setQuantity} min={1} max={10} /></div>

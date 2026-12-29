@@ -28,29 +28,29 @@ const lines = ({ brand, brand2, ring, accent, text }: Mode) => `  --brand: ${bra
 /** Pick a colour and a corner size, watch real components change, then copy the CSS. */
 export function ThemeLab() {
   const [name, setName] = React.useState('Green');
-  const [radius, setRadius] = React.useState(0.875);
+  const [radius, setRadius] = React.useState(0.625);
   const colour = colours.find((item) => item.name === name)!;
   const css = `:root {\n  --radius: ${radius}rem;\n${lines(colour.light)}\n}\n\n.dark {\n${lines(colour.dark)}\n}`;
   // The shadow under a brand button is worked out from the colour, so the sample needs its own copy.
-  const sample = (mode: Mode) => `${lines(mode)} --dx-shadow-brand: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -2px 0 rgb(0 0 0 / 0.18), 0 8px 20px -8px ${mode.brand};`;
+  const sample = (mode: Mode) => `${lines(mode)} --dx-shadow-brand: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -2px 0 rgb(0 0 0 / 0.18), 0 1px 2px rgb(13 14 17 / 0.2), 0 6px 14px -8px rgb(13 14 17 / 0.4);`;
 
   return (
-    <div className="mt-5 overflow-hidden rounded-2xl border bg-card">
+    <div className="mt-5 overflow-hidden rounded-2xl bg-muted">
       <style>{`.theme-lab {${sample(colour.light)} --radius: ${radius}rem;} .dark .theme-lab {${sample(colour.dark)}}`}</style>
-      <div className="grid gap-x-10 gap-y-6 border-b p-5 sm:grid-cols-2 sm:p-6">
+      <div className="grid gap-x-10 gap-y-6 p-5 sm:grid-cols-2 sm:p-7">
         <div>
           <p id="lab-colour" className="text-sm font-medium">Colour <span className="font-normal text-muted-foreground">{name}</span></p>
           <RadioGroup aria-labelledby="lab-colour" value={name} onValueChange={setName} className="mt-3 flex gap-3.5">{colours.map((item) => <RadioSwatch key={item.name} value={item.name} color={item.light.brand} aria-label={item.name} />)}</RadioGroup>
         </div>
         <div>
           <p className="flex justify-between text-sm font-medium">Corners <span className="font-normal text-muted-foreground tabular-nums">{radius}rem</span></p>
-          <Slider aria-label="Corners" min={0.375} max={1.25} step={0.125} value={[radius]} onValueChange={([value]) => setRadius(value)} className="mt-5" />
+          <Slider aria-label="Corners" min={0} max={1.25} step={0.125} value={[radius]} onValueChange={([value]) => setRadius(value)} className="mt-5" />
         </div>
       </div>
-      <div className="theme-lab grid gap-6 bg-subtle p-6 sm:grid-cols-2 sm:p-8">
+      <div className="theme-lab grid gap-5 px-5 pb-6 sm:grid-cols-2 sm:px-7 sm:pb-8">
         <div className="grid content-start gap-5 rounded-2xl bg-card p-5 shadow-dx-2">
           <div className="flex items-center justify-between"><p className="font-semibold">Your cart</p><Badge variant="accent">2 items</Badge></div>
-          <div className="grid gap-2"><Label htmlFor="lab-code">Discount code</Label><Input id="lab-code" placeholder="EID10" /></div>
+          <div className="grid gap-2"><Label htmlFor="lab-code">Discount code</Label><Input id="lab-code" placeholder="WELCOME10" /></div>
           <Button variant="brand"><Cart /> Check out</Button>
         </div>
         <div className="grid content-start gap-5 rounded-2xl bg-card p-5 shadow-dx-2">
@@ -60,8 +60,8 @@ export function ThemeLab() {
           <Button variant="soft">Follow the parcel</Button>
         </div>
       </div>
-      <div className="relative border-t">
-        <p className="border-b px-5 py-3 font-mono text-[13px] text-muted-foreground">app/globals.css</p>
+      <div className="relative">
+        <p className="border-t px-5 pt-4 font-mono text-[13px] text-muted-foreground">app/globals.css</p>
         <CopyButton value={css} label="Copy CSS" ariaLabel="Copy CSS" className="absolute top-1.5 right-1.5" />
         <pre className="max-h-64 overflow-auto p-5 font-mono text-[13px] leading-relaxed"><code>{css}</code></pre>
       </div>

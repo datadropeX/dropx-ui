@@ -6,7 +6,7 @@ import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({ title: 'Theming', description: 'Change the DropX UI brand colour, radius, depth and dark mode from one CSS file.', path: '/docs/theming/', picture: 'docs' });
 
-const block = 'mt-5 border bg-subtle shadow-none';
+const block = 'mt-5';
 
 const depth = [
   ['shadow-dx-1', 'Rows, fields, small cards'],
@@ -49,7 +49,7 @@ export default function ThemingPage() {
 
       <Section title="Depth">
         <P>Three shadow levels give DropX its raised look. Each has a light top edge, so it also reads in dark mode.</P>
-        <div className="mt-5 grid gap-5 rounded-xl border bg-subtle p-6 sm:grid-cols-3">
+        <div className="mt-5 grid gap-5 rounded-2xl bg-muted p-6 sm:grid-cols-3">
           {depth.map(([name, use]) => (
             <div key={name} className="rounded-xl bg-card p-5" style={{ boxShadow: `var(--dx-${name.replace('-dx', '')})` }}>
               <p className="font-mono text-[13px] font-medium">{name}</p>
@@ -62,7 +62,7 @@ export default function ThemingPage() {
 
       <Section title="Corners">
         <P><C>--radius</C> sets how round everything is. The other sizes are worked out from it.</P>
-        <CodeBlock lang="css" code={`:root {\n  --radius: 0.5rem; /* default is 0.875rem */\n}`} className={block} />
+        <CodeBlock lang="css" code={`:root {\n  --radius: 0.5rem; /* default is 0.625rem */\n}`} className={block} />
       </Section>
 
       <Section title="Dark mode">

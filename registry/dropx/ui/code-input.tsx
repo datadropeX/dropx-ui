@@ -97,17 +97,17 @@ function CodeInput({ length = 6, value: given, onValueChange, onComplete, state:
   }
 
   return (
-    <div data-slot="code-input" data-state={state} className={cn('relative w-fit', disabled && 'opacity-50', className)}>
+    <div data-slot="code-input" data-state={state} className={cn('relative w-fit max-w-full', disabled && 'opacity-50', className)}>
       <div aria-hidden className={cn('flex items-center', size === 'lg' ? 'gap-1.5 sm:gap-2.5' : 'gap-1.5 sm:gap-2')}>
         {Array.from({ length }, (_, i) => {
           const letter = value[i];
           const active = focused && !locked && state !== 'error' && i === Math.min(value.length, length - 1);
           return (
             <React.Fragment key={i}>
-              {group && i > 0 && i % group === 0 ? <span className="h-0.5 w-2 rounded-full bg-muted-foreground/40 sm:w-3" /> : null}
+              {group && i > 0 && i % group === 0 ? <span className="h-0.5 w-2 shrink-0 rounded-full bg-muted-foreground/40 sm:w-3" /> : null}
               <motion.span
                 className={cn(
-                  'relative grid place-items-center font-semibold tabular-nums transition-[background-color,border-color,color] duration-300',
+                  'relative grid min-w-0 place-items-center font-semibold tabular-nums transition-[background-color,border-color,color] duration-300',
                   boxes[variant],
                   sizes[size],
                   state === 'error' && 'text-destructive',

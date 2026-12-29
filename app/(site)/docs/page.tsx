@@ -48,9 +48,9 @@ export default function DocsPage() {
         <ul className="mt-5 grid gap-4 sm:grid-cols-2">
           {parts.map(({ name, text, href, picture }) => (
             <li key={name}>
-              <Link href={href} className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card outline-none transition-colors hover:border-foreground/25 focus-visible:ring-2 focus-visible:ring-ring">
-                <span aria-hidden inert className="grid h-28 place-items-center border-b bg-subtle">{picture}</span>
-                <span className="p-5"><span className="flex items-center gap-1.5 font-semibold">{name} <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" /></span><span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{text}</span></span>
+              <Link href={href} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-muted outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring">
+                <span aria-hidden inert className="grid h-36 place-items-center pt-3">{picture}</span>
+                <span className="p-5"><span className="flex items-center gap-1.5 text-lg font-semibold tracking-[-0.025em]">{name} <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" /></span><span className="mt-1 block leading-normal text-muted-foreground">{text}</span></span>
               </Link>
             </li>
           ))}

@@ -68,7 +68,7 @@ export function SelectPlaceholder() {
 /** Groups: Split a long list with labels and a line. */
 export function SelectGroups() {
   return (
-    <Select defaultValue="bkash">
+    <Select defaultValue="wallet">
       <SelectTrigger className="max-w-xs" aria-label="Payment method">
         <SelectValue />
       </SelectTrigger>

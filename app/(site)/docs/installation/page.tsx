@@ -13,7 +13,7 @@ import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({ title: 'Installation', description: 'Set up shadcn and DropX UI from scratch in Next.js or Vite, or add DropX UI to a project you already have.', path: '/docs/installation/', picture: 'docs' });
 
-const block = 'mt-5 border bg-subtle shadow-none';
+const block = 'mt-5';
 
 export default function InstallationPage() {
   return (
@@ -28,8 +28,8 @@ export default function InstallationPage() {
           { icon: Code, title: 'Use it', text: 'Import, and look in the browser.', href: '#use-it' },
         ]}
       />
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-subtle px-5 py-4">
-        <p className="text-[15px] text-muted-foreground"><strong className="font-semibold text-foreground">Using an AI tool?</strong> One message does all four steps.</p>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-accent px-5 py-4">
+        <p className="text-accent-foreground"><strong className="font-semibold">Using an AI tool?</strong> One message does all four steps.</p>
         <CopyButton ai value={setupPrompt} label="Copy setup message" />
       </div>
 

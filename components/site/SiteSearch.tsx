@@ -174,9 +174,9 @@ export function SiteSearch({ className }: { className?: string }) {
         aria-keyshortcuts="Control+K Meta+K /"
         title="Search (Ctrl K)"
         onPointerEnter={() => void load().catch(() => {})}
-        className={cn('grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring', className)}
+        className={cn('flex h-10 min-w-10 shrink-0 items-center justify-center gap-2.5 rounded-lg text-[15px] text-muted-foreground outline-none transition-colors hover:bg-foreground/7 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring xl:w-60 xl:justify-start xl:bg-foreground/5 xl:px-3', className)}
       >
-        <Search size={19} />
+        <Search size={18} /> <span className="hidden flex-1 text-left xl:block">Search</span> <Kbd size="sm" className="hidden xl:inline-flex">/</Kbd>
       </DialogTrigger>
       <DialogContent showClose={false} size="lg" position="top" className="block max-w-[620px] overflow-hidden p-0">
         <DialogTitle className="sr-only">Search</DialogTitle>

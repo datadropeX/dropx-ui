@@ -14,6 +14,8 @@ import * as dropdownMenu from './dropdown-menu';
 import * as input from './input';
 import * as kbd from './kbd';
 import * as label from './label';
+import * as datePicker from './date-picker';
+import * as fileUpload from './file-upload';
 import * as numberInput from './number-input';
 import * as pagination from './pagination';
 import * as popover from './popover';
@@ -65,6 +67,8 @@ const examples: Record<string, Record<string, ComponentType>> = {
   kbd,
   label,
   'number-input': numberInput,
+  'date-picker': datePicker,
+  'file-upload': fileUpload,
   pagination,
   popover,
   progress,

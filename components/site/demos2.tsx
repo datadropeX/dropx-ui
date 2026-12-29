@@ -25,6 +25,8 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrig
 import { RadioCard, RadioGroup } from '@/registry/dropx/ui/radio-group';
 import { Slider } from '@/registry/dropx/ui/slider';
 import { NumberInput } from '@/registry/dropx/ui/number-input';
+import { Calendar } from '@/registry/dropx/ui/date-picker';
+import { FileUpload } from '@/registry/dropx/ui/file-upload';
 import { Progress, ProgressRing } from '@/registry/dropx/ui/progress';
 import { Skeleton } from '@/registry/dropx/ui/skeleton';
 import { Alert, AlertActions, AlertDescription, AlertTitle } from '@/registry/dropx/ui/alert';
@@ -104,7 +106,7 @@ function SelectDemo() {
           </SelectGroup>
           <SelectGroup>
             <SelectLabel>Outside the city</SelectLabel>
-            <SelectItem value="ctg">Manchester, $5</SelectItem>
+            <SelectItem value="manchester">Manchester, $5</SelectItem>
             <SelectItem value="syl">Leeds, $5</SelectItem>
           </SelectGroup>
         </SelectContent>
@@ -141,6 +143,20 @@ function SliderDemo() {
       <Slider value={v} onValueChange={setV} min={0} max={80} step={2} showValue format={(n) => `$${n}`} />
     </div>
   );
+}
+
+function DatePickerDemo() {
+  return <Calendar isClosed={(day) => day.getDay() === 0} />;
+}
+
+function FileUploadDemo() {
+  const send = async (_file: File, { onProgress, signal }: { onProgress: (part: number) => void; signal: AbortSignal }) => {
+    for (let part = 0; part <= 1 && !signal.aborted; part += 0.08) {
+      onProgress(part);
+      await new Promise((done) => setTimeout(done, 110));
+    }
+  };
+  return <FileUpload className="max-w-sm" accept="image/*,.pdf" upload={send} />;
 }
 
 function NumberInputDemo() {
@@ -489,6 +505,8 @@ export const demos2: Record<string, React.ComponentType> = {
   'radio-group': RadioGroupDemo,
   slider: SliderDemo,
   'number-input': NumberInputDemo,
+  'date-picker': DatePickerDemo,
+  'file-upload': FileUploadDemo,
   progress: ProgressDemo,
   skeleton: SkeletonDemo,
   alert: AlertDemo,

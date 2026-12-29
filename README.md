@@ -1,9 +1,43 @@
+<a href="https://ui.datadropx.net"><img src=".github/dropx-ui-cover.jpg" alt="DropX UI, 50 blocks and 50 components for React and Tailwind"></a>
+
 # DropX UI
 
-Free MIT React components and page blocks with soft 3D depth, glass and smooth motion. By [DataDropX](https://datadropx.net).
-Matching icons: [DropX Icons](https://icon.datadropx.net).
+50 page blocks and 50 React components you copy into your own project. Free, MIT, built for Tailwind CSS v4 and the shadcn CLI. By [DataDropX](https://datadropx.net).
 
-## Run it on your computer
+[See it live](https://ui.datadropx.net) · [Blocks](https://ui.datadropx.net/blocks/) · [Components](https://ui.datadropx.net/components/) · [Docs](https://ui.datadropx.net/docs/) · [DropX Icons](https://icon.datadropx.net)
+
+<table>
+  <tr>
+    <td width="33%"><a href="https://ui.datadropx.net/blocks/hero-restaurant/"><img src="public/shots/hero-restaurant.webp" alt="Restaurant hero block"></a><br>Restaurant hero</td>
+    <td width="33%"><a href="https://ui.datadropx.net/blocks/hero-planet/"><img src="public/shots/hero-planet.webp" alt="Planet hero block"></a><br>Planet hero</td>
+    <td width="33%"><a href="https://ui.datadropx.net/blocks/hero-beauty/"><img src="public/shots/hero-beauty.webp" alt="Beauty hero block"></a><br>Beauty hero</td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="https://ui.datadropx.net/blocks/property-map/"><img src="public/shots/property-map.webp" alt="Property map block"></a><br>Property map</td>
+    <td width="33%"><a href="https://ui.datadropx.net/blocks/event-seats/"><img src="public/shots/event-seats.webp" alt="Event seats block"></a><br>Event seats</td>
+    <td width="33%"><a href="https://ui.datadropx.net/blocks/hotel-rooms/"><img src="public/shots/hotel-rooms.webp" alt="Hotel rooms block"></a><br>Hotel rooms</td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="https://ui.datadropx.net/blocks/product-detail/"><img src="public/shots/product-detail.webp" alt="Product page block"></a><br>Product page</td>
+    <td width="33%"><a href="https://ui.datadropx.net/blocks/dashboard-shell/"><img src="public/shots/dashboard-shell.webp" alt="Dashboard block"></a><br>Dashboard</td>
+    <td width="33%"><a href="https://ui.datadropx.net/blocks/pos-counter/"><img src="public/shots/pos-counter.webp" alt="Shop counter block"></a><br>Shop counter</td>
+  </tr>
+</table>
+
+## Add it to your project
+
+Works with any React app that uses Tailwind CSS v4, such as Next.js or Vite.
+
+```bash
+npx shadcn@latest init                                                       # once, if you haven't
+npx shadcn@latest registry add "@dropx=https://ui.datadropx.net/r/{name}.json"
+npx shadcn@latest add "@dropx/theme" "@dropx/button" --overwrite              # colours, depth, DropX Icons
+npx shadcn@latest add "@dropx/pricing-toggle"                                # any component or block
+```
+
+The full guide is at [ui.datadropx.net/docs/installation](https://ui.datadropx.net/docs/installation/). npm packages, DropX Icons included, are read from each file's imports when the registry is built, so there is nothing to list by hand.
+
+## Run this site on your computer
 
 You need Node.js 20 or newer.
 
@@ -26,19 +60,6 @@ Pages to look at:
 - `/components/<name>/` one component, for example `/components/button/`
 - `/blocks/<name>/` one block, for example `/blocks/pricing-toggle/`
 
-## Install into another project
-
-Works with any React app that uses Tailwind CSS v4 (Next.js, Vite and more). Once the site is hosted at ui.datadropx.net:
-
-```bash
-npx shadcn@latest init                                                       # once, if you haven't
-npx shadcn@latest registry add "@dropx=https://ui.datadropx.net/r/{name}.json"
-npx shadcn@latest add "@dropx/theme" "@dropx/button" --overwrite              # colours, depth, DropX Icons
-npx shadcn@latest add "@dropx/pricing-toggle"                                # any component or block
-```
-
-The full guide is at `/docs/installation/`. npm packages, DropX Icons included, are read from each file's imports when the registry is built, so there is nothing to list by hand.
-
 ## Use it with AI
 
 - Every component page has a **Copy for AI** button: rules, props and examples in one prompt. Each example has one too.
@@ -59,13 +80,13 @@ The code is in `lib/analytics.ts` and `components/site/CookieNotice.tsx`.
 
 ## What is inside (v0.2)
 
-48 components: Button, Motion Button, Action Button, Hold Button, Slide Button, Motion Field, Password Field, Code Input, Rolling Number, Input, Switch, Checkbox, Label, Textarea, Select, Radio Group, Slider, Number Input, Badge, Avatar, Kbd, Table, Progress, Skeleton, Alert, Toast, Card, Separator, Accordion, Tilt Card, Lens, Globe, Animated Beam, Dock, Text Reveal, Enter, Mesh Gradient, Shader Canvas, Spotlight, Glass Nav, Tabs, Breadcrumb, Pagination, Dialog, Tooltip, Dropdown Menu, Popover, Sheet.
+50 components: Button, Motion Button, Action Button, Hold Button, Slide Button, Motion Field, Password Field, Code Input, Rolling Number, Input, Switch, Checkbox, Label, Textarea, Select, Radio Group, Slider, Number Input, Date Picker, File Upload, Badge, Avatar, Kbd, Table, Progress, Skeleton, Alert, Toast, Card, Separator, Accordion, Tilt Card, Lens, Globe, Animated Beam, Dock, Text Reveal, Enter, Mesh Gradient, Shader Canvas, Spotlight, Glass Nav, Tabs, Breadcrumb, Pagination, Dialog, Tooltip, Dropdown Menu, Popover, Sheet.
 
-39 blocks:
-- Photo and motion: Beauty hero, Star trails hero, Serum hero, Hot spring hero, Dental hero, Planet hero, Harbor hero, Fabric hero, Shop day bento, Membership plans, Hillside footer
-- Website: Navbar, Product hero, Signup hero, Customer logos, Feature grid, Feature tabs, How it works, Numbers, Pricing, Plan comparison, Customer stories, FAQ, Contact form, Call to action, Footer
-- Shop: Product grid, Product page, Checkout, Order tracking
-- Daily work: Dashboard, Order list, Booking, Quick search
+50 blocks:
+- Photo and motion: Beauty hero, Star trails hero, Serum hero, Hot spring hero, Dental hero, Planet hero, Harbor hero, Fabric hero, Shop day bento, Membership plans, Hillside footer, Restaurant hero, Table booking, Estate hero, Hotel rooms, Gym classes, Course page, Event seats
+- Website: Navbar, Product hero, Signup hero, Customer logos, Feature grid, Feature tabs, How it works, Numbers, Pricing, Plan comparison, Customer stories, FAQ, Contact form, Call to action, Footer, Property map, Article
+- Shop: Product grid, Product page, Checkout, Order tracking, Food menu
+- Daily work: Dashboard, Order list, Booking, Quick search, Shop counter
 - Money: Invoice, Plan and bills
 - Account: Sign in, Team, Settings
 
@@ -87,4 +108,6 @@ Every block takes its icons from `dropx-icons/react`. `npm run build` stops when
 
 Shop names, people and numbers in the demos are made up.
 
-MIT licence.
+## Licence
+
+The code is [MIT](LICENSE), so you can use it in personal and paid work. The sample photos are there to show the blocks, so use your own in a real site. The DropX name and logo belong to DataDropX.

@@ -1,59 +1,74 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'dropx-icons/react';
-import { HomeShowcase } from '@/components/site/HomeShowcase';
-import { PixelLogo } from '@/components/site/PixelLogo';
 import { CommandLine } from '@/components/site/CopyButton';
+import { Demo } from '@/components/site/demos';
+import { HomeOwn } from '@/components/site/HomeOwn';
+import { HomeRecipes } from '@/components/site/HomeRecipes';
+import { HomeStage } from '@/components/site/HomeStage';
 import { Button } from '@/registry/dropx/ui/button';
+import { recipes } from '@/lib/catalog';
 import { pageMeta } from '@/lib/seo';
-import { addCommand, ICONS_URL } from '@/lib/site';
+import { addCommand, getBlock, getBlocks, getCard, getItems } from '@/lib/site';
 
 export const metadata = pageMeta({
-  description: 'Free MIT React components by DataDropX. Soft 3D depth, glass, smooth motion and matching DropX Icons. Copy them into your project with the shadcn CLI.',
+  description: 'Free MIT React components and page blocks by DataDropX. Real photos, smooth motion, glass and matching DropX Icons. Copy them into your project with the shadcn CLI.',
   path: '/',
 });
 
+const stage = ['hero-restaurant', 'hero-estate', 'hero-planet', 'hero-beauty', 'course-page', 'hero-harbor', 'event-seats', 'hero-spa', 'hotel-rooms', 'gym-classes', 'hero-fabric', 'pos-counter'];
+
+// Four columns on a wide screen. They fold to two, then to one.
+const wall = [
+  ['slider', 'card', 'password-field'],
+  ['date-picker', 'slide-button', 'avatar'],
+  ['radio-group', 'accordion', 'toast'],
+  ['tabs', 'file-upload', 'number-input'],
+];
+
+const card = (name: string) => getCard(getBlock(name)!);
+
 export default function Home() {
+  const items = getItems();
+  const title = new Map(items.map((item) => [item.name, item.title]));
   return (
-      <main>
-        <section className="relative overflow-hidden">
-          <div aria-hidden className="bg-lines fade-mask absolute inset-x-0 top-0 h-[560px] opacity-50" />
-          <div className="wrap relative grid items-center gap-3 pt-8 pb-8 lg:grid-cols-[1.08fr_1fr] lg:gap-8 lg:pt-6">
-            <div className="min-w-0 text-center lg:text-left">
-              <a href={ICONS_URL} className="mb-6 inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground">
-                <span className="size-1.5 rounded-full bg-brand" /> Built to work with DropX Icons <ArrowUpRight size={13} />
-              </a>
-              <h1 className="mx-auto max-w-2xl text-[40px] leading-[1.08] font-semibold tracking-[-0.04em] text-balance sm:text-6xl lg:mx-0 xl:text-[64px]">
-                React components with real depth
-              </h1>
-              <p className="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground lg:mx-0">
-                Soft 3D layers. Smooth motion. Beautiful building blocks you can copy, customise and make your own.
-              </p>
-              <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-                <Button asChild variant="brand" size="lg"><Link href="/components/">Explore components <ArrowRight /></Link></Button>
-                <Button asChild variant="outline" size="lg"><Link href="/docs/">Read the docs <ArrowUpRight /></Link></Button>
-              </div>
-              <div className="mx-auto mt-6 max-w-[520px] lg:mx-0">
-                <CommandLine command={addCommand('button')} />
-                <p className="mt-3 text-xs text-muted-foreground">React · Tailwind CSS v4 · Open source · MIT</p>
-              </div>
-            </div>
-            <PixelLogo />
+    <main>
+      <section className="wrap">
+        <div className="flex flex-col justify-between gap-x-16 gap-y-6 pt-10 pb-7 lg:flex-row lg:items-end lg:pt-14">
+          <h1 className="shrink-0 text-[clamp(38px,4.7vw,72px)] leading-none font-semibold tracking-[-0.055em]">Click around first.<br />Copy it after.</h1>
+          <div className="min-w-0 lg:w-[430px]">
+            <p className="mb-3.5 text-lg leading-normal text-muted-foreground">{getBlocks().length} blocks and {items.length} components for React and Tailwind. Free, MIT, and yours to change.</p>
+            <CommandLine command={addCommand('button')} />
           </div>
-        </section>
+        </div>
+        <HomeStage blocks={stage.map(card)} />
+      </section>
 
-        <section id="install" className="wrap scroll-mt-28">
-          <div className="flex flex-col gap-5 rounded-2xl border bg-subtle px-6 py-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="shrink-0"><p className="eyebrow">Quick start</p><h2 className="mt-1 text-lg font-semibold tracking-tight">Your first component in minutes.</h2></div>
-            <ol className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-muted-foreground">
-              {['Set up shadcn', 'Add the theme', 'Pick a component'].map((step, i) => (
-                <li key={step} className="flex items-center gap-2"><span className="grid size-6 place-items-center rounded-full border bg-card font-mono text-[10px]">0{i + 1}</span>{step}</li>
+      <section className="wrap pt-24 lg:pt-36">
+        <HomeRecipes recipes={recipes.map(({ name, blocks }) => ({ name, blocks: blocks.map(card) }))} />
+      </section>
+
+      <section className="pt-24 lg:pt-36">
+        <div className="wrap mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+          <h2 className="text-[clamp(34px,3.9vw,58px)] leading-[1.02] font-semibold tracking-[-0.05em]">Every part works. Try them.</h2>
+          <Button asChild variant="outline" size="lg"><Link href="/components/">All {items.length} components <ArrowRight /></Link></Button>
+        </div>
+        <div className="mx-auto grid max-w-[1720px] gap-3.5 px-4 sm:grid-cols-2 xl:grid-cols-4">
+          {wall.map((column, i) => (
+            <div key={i} className={`grid min-w-0 content-start gap-3.5 ${i % 2 ? 'xl:mt-10' : ''}`}>
+              {column.map((name) => (
+                <article key={name} className="flex min-w-0 flex-col rounded-2xl bg-muted transition-colors duration-300 hover:bg-[color-mix(in_oklab,var(--accent)_55%,var(--muted))]">
+                  <div className="grid min-h-36 flex-1 grid-cols-[minmax(0,1fr)] place-items-center px-5 pt-7 pb-4"><Demo name={name} /></div>
+                  <Link href={`/components/${name}/`} className="group flex items-center justify-between rounded-b-2xl px-5 pt-2 pb-4 text-[15px] font-medium text-muted-foreground outline-none transition-colors hover:text-brand focus-visible:ring-2 focus-visible:ring-ring">
+                    {title.get(name)} <ArrowUpRight size={16} />
+                  </Link>
+                </article>
               ))}
-            </ol>
-            <Link href="/docs/installation/" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand">Installation guide <ArrowRight size={16} /></Link>
-          </div>
-        </section>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <HomeShowcase />
-      </main>
+      <section className="wrap pt-24 pb-24 lg:pt-36 lg:pb-36"><HomeOwn /></section>
+    </main>
   );
 }

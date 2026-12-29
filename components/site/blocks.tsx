@@ -40,6 +40,17 @@ import { HeroFabric } from '@/registry/dropx/blocks/hero-fabric';
 import { ShopBento } from '@/registry/dropx/blocks/shop-bento';
 import { PricingMembership } from '@/registry/dropx/blocks/pricing-membership';
 import { FooterHills } from '@/registry/dropx/blocks/footer-hills';
+import { HeroRestaurant } from '@/registry/dropx/blocks/hero-restaurant';
+import { TableBooking } from '@/registry/dropx/blocks/table-booking';
+import { FoodMenu } from '@/registry/dropx/blocks/food-menu';
+import { HeroEstate } from '@/registry/dropx/blocks/hero-estate';
+import { PropertyMap } from '@/registry/dropx/blocks/property-map';
+import { HotelRooms } from '@/registry/dropx/blocks/hotel-rooms';
+import { GymClasses } from '@/registry/dropx/blocks/gym-classes';
+import { CoursePage } from '@/registry/dropx/blocks/course-page';
+import { EventSeats } from '@/registry/dropx/blocks/event-seats';
+import { PosCounter } from '@/registry/dropx/blocks/pos-counter';
+import { BlogArticle } from '@/registry/dropx/blocks/blog-article';
 
 // A header needs a page under it, or there is nothing to open over.
 function NavbarDemo() {
@@ -104,16 +115,44 @@ export const blocks: Record<string, React.ComponentType> = {
   'shop-bento': ShopBento,
   'pricing-membership': PricingMembership,
   'footer-hills': FooterHills,
+  'hero-restaurant': HeroRestaurant,
+  'table-booking': TableBooking,
+  'food-menu': FoodMenu,
+  'hero-estate': HeroEstate,
+  'property-map': PropertyMap,
+  'hotel-rooms': HotelRooms,
+  'gym-classes': GymClasses,
+  'course-page': CoursePage,
+  'event-seats': EventSeats,
+  'pos-counter': PosCounter,
+  'blog-article': BlogArticle,
 };
 
+type Edit = { props: Record<string, string>; color?: { name: string; value: string } };
+
 export function BlockView({ name }: { name: string }) {
-  const C = blocks[name];
+  const C = blocks[name] as React.ComponentType<Record<string, unknown>> | undefined;
+  const [edit, setEdit] = React.useState<Edit | null>(null);
   React.useEffect(() => {
     const sync = (e: StorageEvent) => {
       if (e.key === 'dxui-theme') document.documentElement.classList.toggle('dark', e.newValue === 'dark');
     };
+    // The block's page sends new words and a colour while someone types.
+    const read = (e: MessageEvent) => {
+      if (e.origin === location.origin && e.data && 'dropx' in Object(e.data)) setEdit(e.data.dropx);
+    };
     window.addEventListener('storage', sync);
-    return () => window.removeEventListener('storage', sync);
+    window.addEventListener('message', read);
+    return () => {
+      window.removeEventListener('storage', sync);
+      window.removeEventListener('message', read);
+    };
   }, []);
-  return C ? <C /> : null;
+  if (!C) return null;
+  return (
+    <>
+      {edit?.color && <style>{`body section{${edit.color.name}:${edit.color.value} !important}`}</style>}
+      <C {...edit?.props} />
+    </>
+  );
 }

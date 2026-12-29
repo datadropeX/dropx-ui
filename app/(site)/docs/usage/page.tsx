@@ -11,7 +11,7 @@ import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({ title: 'Usage', description: 'How to use DropX UI components: variants, links, events, forms, toasts and blocks.', path: '/docs/usage/', picture: 'docs' });
 
-const block = 'mt-5 border bg-subtle shadow-none';
+const block = 'mt-5';
 
 export default function UsagePage() {
   return (
@@ -20,7 +20,7 @@ export default function UsagePage() {
 
       <Section title="Variants and sizes">
         <P>Pick a look with <C>variant</C> and a size with <C>size</C>. Your editor lists the options as you type.</P>
-        <div className="mt-5 flex flex-wrap items-center gap-3 rounded-xl border bg-subtle p-6">
+        <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl bg-muted p-6">
           <Button>Save</Button>
           <Button variant="brand"><Plus /> New order</Button>
           <Button variant="outline">Preview</Button>
@@ -52,14 +52,14 @@ export default function UsagePage() {
       <Section title="Form fields">
         <P>Text fields take the normal HTML props. The richer ones report their value directly, so there is no event to unpack.</P>
         <Screen title="Try it"><FieldsDemo /></Screen>
-        <CodeBlock code={`const [area, setArea] = useState("london")\nconst [quantity, setQuantity] = useState(1)\n\n<Label htmlFor="phone">Phone</Label>\n<Input id="phone" type="tel" name="phone" required />\n\n<Select value={area} onValueChange={setArea}>\n  <SelectTrigger><SelectValue placeholder="Pick an area" /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value="london">London</SelectItem>\n    <SelectItem value="ctg">Manchester</SelectItem>\n  </SelectContent>\n</Select>\n\n<NumberInput value={quantity} onValueChange={setQuantity} min={1} max={10} />`} className={block} />
+        <CodeBlock code={`const [area, setArea] = useState("london")\nconst [quantity, setQuantity] = useState(1)\n\n<Label htmlFor="phone">Phone</Label>\n<Input id="phone" type="tel" name="phone" required />\n\n<Select value={area} onValueChange={setArea}>\n  <SelectTrigger><SelectValue placeholder="Pick an area" /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value="london">London</SelectItem>\n    <SelectItem value="manchester">Manchester</SelectItem>\n  </SelectContent>\n</Select>\n\n<NumberInput value={quantity} onValueChange={setQuantity} min={1} max={10} />`} className={block} />
       </Section>
 
       <Section title="Blocks">
         <P>A block is a whole section in one file, sample text included.</P>
         <Command>npx shadcn@latest add "@dropx/pricing-toggle"</Command>
         <CodeBlock title="app/pricing/page.tsx" code={`import { PricingToggle } from "@/components/blocks/pricing-toggle"\n\nexport default function PricingPage() {\n  return <PricingToggle title="Plans for my shop" />\n}`} className={block} />
-        <P>Every block shows example content until you pass your own. Its page lists the props under <strong>Your own content</strong>, and the handlers, like <C>onPay</C> or <C>onSend</C>, are where you connect your server. Anything else, you change in the file.</P>
+        <P>Every block shows example content until you pass your own. Its page lists the props on the <strong>Props</strong> tab, and the handlers, like <C>onPay</C> or <C>onSend</C>, are where you connect your server. Anything else, you change in the file.</P>
       </Section>
     </>
   );

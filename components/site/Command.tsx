@@ -47,8 +47,8 @@ export function Command({ children }: { children: string }) {
   const manager = React.useSyncExternalStore(subscribe, read, () => 'npm' as Manager);
   const text = translate(children.trim(), manager);
   return (
-    <div className="my-5 overflow-hidden rounded-xl border bg-card">
-      <div className="flex items-center justify-between border-b py-1 pr-1.5 pl-2">
+    <div className="my-5 overflow-hidden rounded-xl bg-muted">
+      <div className="flex items-center justify-between pt-2 pr-2 pl-2">
         <div role="group" aria-label="Package manager" className="flex gap-0.5">
           {managers.map((m) => (
             <button
@@ -56,7 +56,7 @@ export function Command({ children }: { children: string }) {
               type="button"
               aria-pressed={m === manager}
               onClick={() => choose(m)}
-              className={cn('rounded-md px-2.5 py-1.5 font-mono text-[13px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring', m === manager ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-foreground')}
+              className={cn('rounded-md px-2.5 py-1.5 font-mono text-[13px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring', m === manager ? 'bg-card text-foreground shadow-dx-1' : 'text-muted-foreground hover:text-foreground')}
             >
               {m}
             </button>
@@ -64,7 +64,7 @@ export function Command({ children }: { children: string }) {
         </div>
         <CopyButton value={text} ariaLabel="Copy command" className="border-0 bg-transparent shadow-none" />
       </div>
-      <pre className="overflow-x-auto px-4 py-3.5 font-mono text-[13px] leading-relaxed"><code>{text}</code></pre>
+      <pre className="overflow-x-auto px-4.5 pt-2.5 pb-4 font-mono text-[13.5px] leading-relaxed"><code>{text}</code></pre>
     </div>
   );
 }

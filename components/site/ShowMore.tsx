@@ -10,7 +10,7 @@ export function ShowMore({ lines, limit = 14, children }: { lines: number; limit
   return (
     <div className="relative">
       <div className={open ? undefined : 'max-h-72 overflow-hidden'}>{children}</div>
-      <div className={open ? 'flex justify-center border-t bg-card p-2' : 'absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-card via-card/90 to-transparent pt-16 pb-3'}>
+      <div className={open ? 'flex justify-center p-2' : 'absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-muted via-muted/90 to-transparent pt-16 pb-3'}>
         <button
           type="button"
           aria-expanded={open}

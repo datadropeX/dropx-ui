@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, ChevronRight } from 'dropx-icons/react';
+import { ArrowLeft, ArrowRight } from 'dropx-icons/react';
 import { Example } from '@/components/examples';
 import { CodeBlock } from '@/components/site/CodeBlock';
 import { Command } from '@/components/site/Command';
@@ -33,9 +33,8 @@ function FoldedCode({ code }: { code: string }) {
 /** The stage a live component stands on. */
 function Stage({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`relative grid grid-cols-[minmax(0,1fr)] place-items-center bg-subtle px-5 py-12 sm:px-10 ${className}`}>
-      <div aria-hidden className="bg-lines fade-mask pointer-events-none absolute inset-0" />
-      <div className="relative grid w-full grid-cols-[minmax(0,1fr)] place-items-center">{children}</div>
+    <div className={`grid grid-cols-[minmax(0,1fr)] place-items-center px-5 py-12 sm:px-10 ${className}`}>
+      <div className="grid w-full grid-cols-[minmax(0,1fr)] place-items-center">{children}</div>
     </div>
   );
 }
@@ -63,22 +62,22 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const source = getSource(item);
   return (
     <>
-      <main className="wrap grid gap-x-10 pt-10 pb-24 lg:grid-cols-[208px_minmax(0,1fr)] xl:grid-cols-[208px_minmax(0,1fr)_200px]">
+      <main className="wrap grid gap-x-12 pt-8 pb-28 lg:grid-cols-[208px_minmax(0,1fr)] xl:grid-cols-[208px_minmax(0,1fr)_190px]">
         <aside className="hidden lg:block">
-          <nav aria-label="Components" className="sticky top-28 grid max-h-[calc(100dvh-8rem)] gap-6 overflow-y-auto pr-2 pb-4 text-sm [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]">
+          <nav aria-label="Components" className="sticky top-24 grid max-h-[calc(100dvh-8rem)] gap-6 overflow-y-auto pr-2 pb-4 text-sm [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]">
             <ShowActive />
             {groups.map(([cat, list]) => (
               <div key={cat}>
-                <p className="mb-2 flex items-center justify-between px-3 text-[13px] font-semibold">
+                <p className="mb-1.5 flex items-center justify-between px-3 text-[15px] font-semibold tracking-[-0.01em]">
                   {cat} <span className="font-normal text-muted-foreground">{list.length}</span>
                 </p>
-                <div className="grid gap-0.5 border-l pl-1.5">
+                <div className="grid gap-0.5">
                   {list.map((i) => (
                     <Link
                       key={i.name}
                       href={`/components/${i.name}/`}
                       aria-current={i.name === slug ? 'page' : undefined}
-                      className={`rounded-md px-3 py-1.5 font-medium ${i.name === slug ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}
+                      className={`rounded-md px-3 py-1.5 font-medium ${i.name === slug ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}
                     >
                       {i.title}
                     </Link>
@@ -90,26 +89,20 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
         </aside>
 
         <article className="min-w-0">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
-            <Link href="/components/" className="hover:text-foreground">Components</Link>
-            <ChevronRight size={14} />
-            <span>{item.category}</span>
-            <ChevronRight size={14} />
-            <span className="text-brand">{item.title}</span>
-          </nav>
-          <div className="mt-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
             <div>
-              <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{item.title}</h1>
-              <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{item.description}</p>
+              <Link href="/components/" className="inline-flex h-9 items-center gap-1.5 rounded-md font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"><ArrowLeft size={17} /> Components</Link>
+              <h1 className="mt-2 text-[clamp(36px,4.2vw,62px)] leading-none font-semibold tracking-[-0.055em]">{item.title}</h1>
+              <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{item.description}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <CopyButton value={promptFor(item)} label="Copy for AI" ariaLabel="Copy for AI" ai />
-              <CopyButton value={addCommand(item.name)} label="Copy install" ariaLabel="Copy install" />
+              <CopyButton ai value={promptFor(item)} label="Copy for AI" ariaLabel="Copy for AI" className="h-11 px-4 text-[15px]" />
+              <CopyButton strong value={addCommand(item.name)} label="Copy install" ariaLabel="Copy install" className="h-11 px-4 text-[15px]" />
             </div>
           </div>
 
-          <div className="mt-8 overflow-hidden rounded-2xl border">
-            <Stage className="min-h-[360px]"><Demo name={slug} /></Stage>
+          <div className="mt-7 overflow-hidden rounded-2xl bg-muted">
+            <Stage className="min-h-[420px]"><Demo name={slug} /></Stage>
           </div>
 
           <Section title="Installation">
@@ -134,7 +127,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
                 <P>
                   Save this as <C>{`components/ui/${item.name}.tsx`}</C>. You also need the <Link href="/docs/theming/">DropX theme</Link> and the <C>cn</C> helper.
                 </P>
-                <div className="mt-5 overflow-hidden rounded-xl border bg-card">
+                <div className="mt-5 overflow-hidden rounded-xl bg-muted">
                   <FoldedCode code={source} />
                 </div>
               </TabsContent>
@@ -142,16 +135,16 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           </Section>
 
           <Section title="Usage">
-            <CodeBlock code={usage[item.name] ?? ''} className="mt-5 border bg-subtle shadow-none" />
+            <CodeBlock code={usage[item.name] ?? ''} className="mt-5" />
           </Section>
 
           {examples.length > 0 && (
             <Section title="Examples">
               <ExampleGuide guide={guideFor(item)}>
-                <div className="mt-6 grid gap-10">
+                <div className="mt-6 grid gap-12">
                   {examples.map(({ name, title, note, code }) => (
                     <section key={name} className="min-w-0">
-                      <h3 id={slugOf(title)} className="text-lg font-semibold">{title}</h3>
+                      <h3 id={slugOf(title)} className="text-[21px] font-semibold tracking-[-0.03em]">{title}</h3>
                       <p className="mt-1 leading-relaxed text-muted-foreground">{note}</p>
                       <ExampleTabs title={title} note={note} code={code} preview={<Stage className="min-h-60"><Example slug={slug} name={name} /></Stage>}>
                         <CodeBlock code={code} copy={false} className="rounded-none bg-transparent shadow-none" />
@@ -189,9 +182,9 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
           {keys && (
             <Section title="Keyboard">
-              <dl className="mt-5 divide-y rounded-xl border text-sm">
+              <dl className="mt-5 divide-y border-y">
                 {keys.map(([key, action]) => (
-                  <div key={key} className="grid grid-cols-[9.5rem_1fr] items-center gap-4 px-4 py-3">
+                  <div key={key} className="grid grid-cols-[9.5rem_1fr] items-center gap-4 py-3">
                     <dt><Kbd>{key}</Kbd></dt>
                     <dd className="text-muted-foreground">{action}</dd>
                   </div>
@@ -200,20 +193,14 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             </Section>
           )}
 
-          <div className="mt-16 grid gap-4 border-t pt-8 sm:grid-cols-2">
-            {prev ? (
-              <Link href={`/components/${prev.name}/`} className="rounded-xl border p-4 hover:bg-muted">
-                <span className="flex items-center gap-1.5 text-sm text-muted-foreground"><ArrowLeft size={15} /> Previous</span>
-                <span className="mt-1 block font-semibold">{prev.title}</span>
+          <nav aria-label="More components" className="mt-20 flex justify-between gap-6 border-t pt-7">
+            {([[prev, 'Before'], [next, 'Next']] as const).map(([other, label]) => other ? (
+              <Link key={label} href={`/components/${other.name}/`} className={`group rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring ${label === 'Next' ? 'text-right' : ''}`}>
+                <span className="block text-muted-foreground">{label}</span>
+                <span className="mt-1 flex items-center gap-2 text-[clamp(22px,2.4vw,34px)] leading-tight font-semibold tracking-[-0.045em] transition-colors group-hover:text-brand">{label === 'Before' && <ArrowLeft size={22} />}{other.title}{label === 'Next' && <ArrowRight size={22} />}</span>
               </Link>
-            ) : <span />}
-            {next && (
-              <Link href={`/components/${next.name}/`} className="rounded-xl border p-4 text-right hover:bg-muted">
-                <span className="flex items-center justify-end gap-1.5 text-sm text-muted-foreground">Next <ArrowRight size={15} /></span>
-                <span className="mt-1 block font-semibold">{next.title}</span>
-              </Link>
-            )}
-          </div>
+            ) : <span key={label} />)}
+          </nav>
         </article>
         <aside className="hidden xl:block"><DocsToc /></aside>
       </main>
